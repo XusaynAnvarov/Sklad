@@ -9,11 +9,11 @@
 //  по одному товару или сразу по нескольким. Ничего не удаляется: правка
 //  остатка это такое же движение склада и тоже попадает в журнал.
 // ========================================================================
-import { el, toast, input, confirmDialog, showLoader, hideLoader } from "../ui.js?v=20261127d";
-import { icon } from "../icons.js?v=20261127d";
-import { authHeaders, изменениеСклада } from "../db.js?v=20261127d";
-import { setStock } from "../sklad/stock.js?v=20261127d";
-import { подписьКода } from "../catalogcode.js?v=20261127d";
+import { el, toast, input, confirmDialog, showLoader, hideLoader } from "../ui.js?v=20261129a";
+import { icon } from "../icons.js?v=20261129a";
+import { authHeaders, изменениеСклада } from "../db.js?v=20261129a";
+import { setStock } from "../sklad/stock.js?v=20261129a";
+import { подписьКода } from "../catalogcode.js?v=20261129a";
 
 const когда = (d) => {
   const t = new Date(d);

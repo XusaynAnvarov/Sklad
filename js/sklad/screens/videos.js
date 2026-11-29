@@ -9,12 +9,12 @@
 //  о чём ролик. Поиск товара здесь тот же, что в продаже и приходе
 //  (js/productsearch.js), чтобы искалось одинаково везде.
 // ========================================================================
-import { el, go } from "../app.js?v=20261127d";
-import { icon } from "../../icons.js?v=20261127d";
-import { toast, modal, confirmDialog, showLoader, hideLoader } from "../../ui.js?v=20261127d";
-import { thumb } from "../../img.js?v=20261127d";
-import { подходит } from "../../productsearch.js?v=20261127d";
-import { подписьКода } from "../../catalogcode.js?v=20261127d";
+import { el, go } from "../app.js?v=20261129a";
+import { icon } from "../../icons.js?v=20261129a";
+import { toast, modal, confirmDialog, showLoader, hideLoader } from "../../ui.js?v=20261129a";
+import { thumb } from "../../img.js?v=20261129a";
+import { подходит } from "../../productsearch.js?v=20261129a";
+import { подписьКода } from "../../catalogcode.js?v=20261129a";
 
 const дата = (d) => { const t = new Date(d); return isFinite(t) ? t.toLocaleDateString("ru-RU") : "—"; };
 

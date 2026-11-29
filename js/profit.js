@@ -7,7 +7,7 @@
 //  Правила задаёт владелец в Настройках → «Прибыль по группам товаров».
 //  Хранятся в settings.profit_rules, резерв — localStorage.
 // ========================================================================
-import { toUSD } from "./fx.js?v=20261127d";
+import { toUSD } from "./fx.js?v=20261129a";
 
 const LS_KEY = "gm_profit_rules";
 

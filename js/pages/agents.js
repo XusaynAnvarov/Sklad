@@ -12,11 +12,11 @@
 //  Сервер — api/admin/agents.js и api/admin/agents-report.js.
 //  Оформление — css/agents.css, только существующие токены темы.
 // ========================================================================
-import { el, toast, modal, confirmDialog, select, input, field } from "../ui.js?v=20261127d";
-import { icon } from "../icons.js?v=20261127d";
-import { authHeaders } from "../db.js?v=20261127d";
-import { thumb } from "../img.js?v=20261127d";
-import { вТекст, ДЛИНА_МАКС } from "../post-text.js?v=20261127d";
+import { el, toast, modal, confirmDialog, select, input, field } from "../ui.js?v=20261129a";
+import { icon } from "../icons.js?v=20261129a";
+import { authHeaders } from "../db.js?v=20261129a";
+import { thumb } from "../img.js?v=20261129a";
+import { вТекст, ДЛИНА_МАКС } from "../post-text.js?v=20261129a";
 
 const API = "/api/admin/agents";
 const API_СВЕДЕНИЯ = "/api/admin/facts";
@@ -116,6 +116,7 @@ function сводкаНастроек(а) {
     части.push(c.канал ? "канал " + c.канал : "канал не задан");
     части.push(c.тест === false ? "публикует в канал" : "тестовый режим");
     if (c.цены === true) части.push("с ценами");
+    if (Number(c.вДень) > 0) части.push(`каталог: ${Number(c.вДень)} в день`);
   }
   if (c.тихо?.с && c.тихо?.до) части.push(`тихо ${c.тихо.с}–${c.тихо.до}`);
   return части.length ? части.join(" · ") : "по умолчанию";
@@ -371,7 +372,13 @@ export default async function render(page, ctx) {
           "В канале цена устаревает быстрее, чем в складе, поэтому по умолчанию выключено.",
         ])]),
       );
-      собрать.push((и) => { и.канал = канал.value; и.тест = тест.checked; и.цены = цены.checked; });
+      const вДень = input({ type: "number", min: "0", max: "30", step: "1", value: c.вДень ? String(c.вДень) : "", placeholder: "0 — выключено" });
+      части.push(
+        el("div.agent-form-h", { text: "Каталог каждый день" }),
+        el("div.agent-hint", { text: "Каждый день в 10:00 агент собирает один пост из стольких товаров с описанием, которых ещё не было в канале, — сначала ходовые. Придёт вам на одобрение одной карточкой. 0 или пусто — выключено." }),
+        field("Товаров в день", вДень),
+      );
+      собрать.push((и) => { и.канал = канал.value; и.тест = тест.checked; и.цены = цены.checked; и.вДень = вДень.value; });
     }
 
     if (а.id === "warehouse" || а.id === "design") {
@@ -481,7 +488,7 @@ export default async function render(page, ctx) {
             const к = e.currentTarget;
             к.disabled = true; к.textContent = "Собираю…";
             try {
-              const { exportPurchasePlanExcel } = await import("../xlsx-export.js?v=20261127d");
+              const { exportPurchasePlanExcel } = await import("../xlsx-export.js?v=20261129a");
               await exportPurchasePlanExcel(сЛистами.details.листы, { когда: new Date(сЛистами.started_at) });
               toast("Файл собран");
             } catch (err) {

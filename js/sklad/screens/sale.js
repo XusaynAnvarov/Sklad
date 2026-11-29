@@ -2,19 +2,19 @@
 // Сканируем наклейку за наклейкой — каждая позиция ложится в общий список.
 // Цена подставляется из прошлой продажи этого товара, остаток показывается
 // живой: отсканировали ту же наклейку после продажи — увидели новый остаток.
-import { el, go } from "../app.js?v=20261127d";
-import { icon } from "../../icons.js?v=20261127d";
-import { toast, confirmDialog, modal } from "../../ui.js?v=20261127d";
-import { fmt } from "../../fx.js?v=20261127d";
-import { LOW_STOCK } from "../../advice.js?v=20261127d";
-import { issueInvoice } from "../issue.js?v=20261127d";
-import { scanSku, canScan, resolveScan, scanFailText } from "../qr.js?v=20261127d";
-import { invoiceHtml, openPrint } from "../print.js?v=20261127d";
-import { qrSvg, skuPayload } from "../../qr.js?v=20261127d";
-import { setStock } from "../stock.js?v=20261127d";
-import { freshFirst, lastAnyMap, lastForCustomerMap, suggestPrice, priceNote, repriceItems } from "../../prices.js?v=20261127d";
-import { photoBlock } from "../photo.js?v=20261127d";
-import { подходит } from "../../productsearch.js?v=20261127d";
+import { el, go } from "../app.js?v=20261129a";
+import { icon } from "../../icons.js?v=20261129a";
+import { toast, confirmDialog, modal } from "../../ui.js?v=20261129a";
+import { fmt } from "../../fx.js?v=20261129a";
+import { LOW_STOCK } from "../../advice.js?v=20261129a";
+import { issueInvoice } from "../issue.js?v=20261129a";
+import { scanSku, canScan, resolveScan, scanFailText } from "../qr.js?v=20261129a";
+import { invoiceHtml, openPrint } from "../print.js?v=20261129a";
+import { qrSvg, skuPayload } from "../../qr.js?v=20261129a";
+import { setStock } from "../stock.js?v=20261129a";
+import { freshFirst, lastAnyMap, lastForCustomerMap, suggestPrice, priceNote, repriceItems } from "../../prices.js?v=20261129a";
+import { photoBlock } from "../photo.js?v=20261129a";
+import { подходит } from "../../productsearch.js?v=20261129a";
 
 // Сум первым — им торгуют каждый день, юань вторым, доллар последним.
 const CURS = [{ value: "som", label: "сум" }, { value: "yuan", label: "¥" }, { value: "usd", label: "$" }];
