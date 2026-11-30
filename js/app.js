@@ -6,6 +6,7 @@
 import { el, $, reveal, showLoader, hideLoader, toast, оживитьЧисла } from "./ui.js?v=20261129a";
 import { обновитьЕслиУстарело } from "./version.js?v=20261129a";
 import { icon } from "./icons.js?v=20261129a";
+import { logoHTML, ensureLogoCss } from "./shared/gm-brand.js?v=20261130a";
 import { db, rawClient } from "./db.js?v=20261129a";
 import { ensureAccess, alreadyAuthed, logout } from "./auth.js?v=20261129a";
 import { setRates } from "./fx.js?v=20261129a";
@@ -175,7 +176,9 @@ function buildShell() {
   sidebar.append(el("div.gm-rail-foot", {}, [тема, наСайт, выход]));
 
   // ---------- Стеклянная шапка ----------
-  const brand = el("div.brand", {}, [icon("box", { size: 20 }), el("span", { text: "Мой Склад" })]);
+  // Логотип 2026 «в строку» (знак + слово) и подпись раздела.
+  ensureLogoCss();
+  const brand = el("div.brand", { html: logoHTML({ tagline: false }) + `<span class="brand-sub">Склад</span>` });
   const поиск = создатьПоиск({
     placeholder: "Поиск: товар, клиент, раздел…",
     искать: искатьПоВсему,

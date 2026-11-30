@@ -13,6 +13,7 @@ import { отметитьВизит, уведомлениеОДанных } from
 import { maybeInviteTour, openTour } from "./tour.js?v=20261129a";
 // Короткий ролик при входе (js/site/intro.js) — новым посетителям
 import { maybeShowIntro } from "./intro.js?v=20261129a";
+import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261130a";
 // Кнопка «▶ Как заказать» видна, пока владелец не выключил её в складе
 export function кнопкаКакЗаказать() { try { const c = JSON.parse(localStorage.getItem("gm_intro_cfg") || "null"); return !c || c.howto_button !== false; } catch { return true; } }
 
@@ -227,7 +228,10 @@ function buildHeader() {
   const inner = document.createElement("div"); inner.className = "site-header-inner";
 
   const logo = document.createElement("a"); logo.className = "site-logo"; logo.href = "#catalog";
-  logo.innerHTML = `${logoSvg()}<span class="site-logo-text">GENERAL<span>MODERN</span></span>`;
+  logo.setAttribute("aria-label", "GENERAL MODERN");
+  ensureLogoCss();
+  // Горизонтальный логотип 2026: знак + слово + подпись (на телефоне — без подписи).
+  logo.innerHTML = logoHTML({ lang: getLang() });
 
   const nav = document.createElement("nav"); nav.className = "site-nav";
   const links = [{ hash: "#catalog", label: t("catalog") }];
@@ -806,15 +810,3 @@ if (!_isTGWebApp && "serviceWorker" in navigator && (location.protocol === "http
   });
 }
 
-function logoSvg() {
-  return `<svg class="gm-znak" width="36" height="36" viewBox="0 0 512 512" aria-hidden="true">
-    <defs>
-      <linearGradient id="hst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f2f4f9"/><stop offset="1" stop-color="#e4e9f2"/></linearGradient>
-      <linearGradient id="hzl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e9a6"/><stop offset=".42" stop-color="#e3c163"/><stop offset=".74" stop-color="#c79a33"/><stop offset="1" stop-color="#a87b1f"/></linearGradient>
-    </defs>
-    <rect width="512" height="512" rx="116" fill="url(#hst)"/>
-    <rect x="5" y="5" width="502" height="502" rx="111" fill="none" stroke="#c8cedd" stroke-width="5"/>
-    <circle class="gm-koltso" cx="256" cy="256" r="182" fill="none" stroke="url(#hzl)" stroke-width="14" stroke-linecap="round" stroke-dasharray="1062 1144"/>
-    <text x="256" y="312" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="172" font-weight="700" letter-spacing="-6" fill="#16203a">GM</text>
-  </svg>`;
-}

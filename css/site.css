@@ -141,9 +141,11 @@ html[data-site-theme="dark"] .site-nav-link.active { background: rgba(217,180,90
   transition: opacity .18s;
 }
 .site-logo:hover { opacity: .85; }
-.site-logo svg { width: 36px; height: 36px; }
-.site-logo-text { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; color: var(--navy); }
-.site-logo-text span { color: var(--brass); }
+/* Логотип 2026 — js/shared/gm-brand.js (logoHTML). Размер задаёт --gm-h. */
+.site-logo { --gm-h: 46px; }
+@media (min-width: 1200px) { .site-logo { --gm-h: 52px; } }
+/* Совсем узкий телефон: слова не влезают рядом с кнопками — остаётся знак. */
+@media (max-width: 370px) { .site-logo .gm-logo-word { display: none; } }
 
 .site-nav { display: flex; gap: 4px; align-items: center; flex: 1; }
 .site-nav-link {
@@ -492,8 +494,7 @@ select.search-input option { background: var(--white); color: var(--text); }
 /* ---------- Телефон: всё помещается и не ломается ---------- */
 @media (max-width: 600px) {
   .site-header-inner { height: auto; min-height: 3.5rem; padding: 8px 12px; flex-wrap: wrap; gap: 8px; }
-  .site-logo svg { width: 30px; height: 30px; }
-  .site-logo-text { font-size: 0.9375rem; }
+  .site-logo { --gm-h: 36px; }
   .site-header-right { gap: 6px; flex-wrap: wrap; }
   .site-header-right .btn-primary, .site-header-right .btn-navy, .site-header-right .btn-warehouse { padding: 8px 12px; font-size: 0.75rem; }
   /* таблицы: компактно + горизонтальная прокрутка вместо переноса */
@@ -638,7 +639,6 @@ html, body { min-height: 100dvh; }
   .site-nav { order: 3; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-nav-link { white-space: nowrap; }
-  .site-logo-text { font-size: 0.9375rem; }
 }
 @media (max-width: 430px) {
   .site-main { padding-left: 12px; padding-right: 12px; }
@@ -683,7 +683,6 @@ html, body { min-height: 100dvh; }
   .site-burger { display: inline-flex; }
   /* Логотип не должен выдавливать кнопки за край экрана */
   .site-logo { min-width: 0; }
-  .site-logo-text { font-size: 0.875rem; white-space: nowrap; }
 
   .site-menu {
     position: absolute; left: 12px; right: auto; top: calc(100% + 8px);
@@ -758,7 +757,7 @@ html, body { min-height: 100dvh; }
 @media (max-width: 430px) {
   /* 375 px: логотип словами + «Заказать» + «Меню» уже не помещаются,
      поэтому от логотипа остаётся знак GM — он и так ведёт на каталог. */
-  .site-logo-text { display: none; }
+  .site-logo { --gm-h: 32px; }
   .site-header-inner { padding: 0 8px; gap: 4px; }
   .site-header-right { gap: 4px; }
   .site-header-right > .btn-primary { padding: 8px 12px; }
@@ -802,9 +801,9 @@ html[data-site-theme="dark"] .site-header {
   box-shadow: 0 10px 30px rgba(0,0,0,.45);
 }
 /* Знак в шапке: кольцо поворачивается, пока страница занята. */
-.gm-znak .gm-koltso { transform-box: fill-box; transform-origin: center; }
-.site-header.zanyato .gm-znak .gm-koltso { animation: gm-koltso-hod 1.6s linear infinite; }
-@keyframes gm-koltso-hod { to { transform: rotate(360deg); } }
+/* Знак в шапке: пока страница занята, по строчке щита бежит нить. */
+.site-header.zanyato .gm-logo-mark .gm-stitch path { animation: gm-sew 1.2s linear infinite; }
+@keyframes gm-sew { to { stroke-dashoffset: -50; } }
 
 /* ---------- 3. Поверхности ---------- */
 .s-empty, .lang-dropdown, .site-burger, .cat-rail, .feature-tile {
@@ -967,7 +966,7 @@ html[data-site-theme="dark"] .loader-progress { background: rgba(255,255,255,.12
 }
 @media (prefers-reduced-motion: reduce) {
   .site-main, .product-grid.gm-smena > .product-card { animation: none; }
-  .site-header.zanyato .gm-znak .gm-koltso { animation: none; }
+  .site-header.zanyato .gm-logo-mark .gm-stitch path { animation: none; }
 }
 
 /* Переход раздела: только прозрачность и сдвиг. Анимация размытия на
@@ -1056,12 +1055,7 @@ html[data-site-theme="dark"] .auth-side {
   background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
 }
 .auth-side-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
-.auth-side-logo span {
-  width: 2.125rem; height: 2.125rem; border-radius: 10px; display: grid; place-items: center;
-  font: 600 0.75rem 'Inter', sans-serif; color: #16203a;
-  background: linear-gradient(135deg, #ffffff, #dfe4ee); border: 1px solid #c8cedd;
-}
-.auth-side-logo b { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.auth-side-logo .gm-logo { --gm-h: 38px; }
 .auth-side-title {
   margin: 0 0 12px; font-size: 1.75rem; line-height: 1.1; font-weight: 600;
   letter-spacing: -.022em; color: var(--text);

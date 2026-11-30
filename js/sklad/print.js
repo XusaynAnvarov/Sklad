@@ -2,6 +2,7 @@
 //  Печать из мини-приложения. Новые окна Telegram блокирует, поэтому
 //  лист собирается прямо на странице и уходит на принтер по window.print().
 // ========================================================================
+import { logoHTML, GM_LOGO_CSS } from "../shared/gm-brand.js?v=20261130a";
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -33,7 +34,10 @@ export function invoiceHtml({ who, date, items, totals }) {
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#111;padding:12mm;background:#fff;font-size:11pt}
   .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;margin-bottom:8mm}
-  .brand{font-family:Georgia,'Times New Roman',serif;font-size:16pt;font-weight:700}
+  .brand{line-height:0}
+  ${GM_LOGO_CSS}
+  .brand .gm-logo{--gm-h:16mm;color:#16233B}
+  @media print{.gm-logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   .meta{text-align:right;font-size:10pt;color:#444;line-height:1.6}
   .who{margin-bottom:6mm;font-size:11pt}
   .who b{font-size:12.5pt}
@@ -53,7 +57,7 @@ export function invoiceHtml({ who, date, items, totals }) {
 </style></head><body>
 <div class="noprint"><button onclick="window.print()">Печать</button></div>
 <div class="top">
-  <div class="brand">GENERAL MODERN</div>
+  <div class="brand">${logoHTML({ lang: "ru" }).replace('class="gm-logo"', 'class="gm-logo gm-logo--keep"')}</div>
   <div class="meta">Накладная<br>от ${esc(d)}</div>
 </div>
 <div class="who">Кому: <b>${who ? esc(who) : "—"}</b></div>

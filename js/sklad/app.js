@@ -9,6 +9,7 @@ import { el } from "../el.js?v=20261129a";
 import { setRates } from "../fx.js?v=20261129a";
 import { обновитьЕслиУстарело } from "../version.js?v=20261129a";
 import { icon } from "../icons.js?v=20261129a";
+import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261130a";
 import { toast } from "../ui.js?v=20261129a";
 import { кнопкаРазвернуть } from "../miniapp.js?v=20261129a";
 
@@ -249,6 +250,7 @@ async function draw() {
   if (current !== "home") {
     head.append(el("button.mini-back", { title: "Назад", onclick: () => go("home") }, [icon("arrow-left", { size: 18 })]));
   }
+  if (current === "home") { ensureLogoCss(); const лого = el("span.mini-logo"); лого.innerHTML = logoHTML({ tagline: false }); head.append(лого); }
   head.append(el("h1", { text: SCREENS[current].title }));
 
   // «Развернуть» — только для компьютера и только если версия Telegram

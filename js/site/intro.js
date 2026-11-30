@@ -17,6 +17,7 @@
 //  мини-приложении и тем, кто уже смотрел. Любая ошибка — сразу сайт.
 // ========================================================================
 import { деталь } from "./parts.js?v=20261129a";
+import { markSVG } from "../shared/gm-brand.js?v=20261130a";
 
 const ВЕРСИЯ_CSS = "20261109i3";
 const CSS_URL = new URL(`../../css/intro.css?v=${ВЕРСИЯ_CSS}`, import.meta.url).href;
@@ -49,12 +50,8 @@ const записать = (k, v) => { try { localStorage.setItem(k, JSON.stringif
 const экран = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function узел(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
-const ЗНАК = (id) => `<svg viewBox="0 0 512 512" aria-hidden="true"><defs>
-  <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f2f4f9"/><stop offset="1" stop-color="#e4e9f2"/></linearGradient>
-  <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e9a6"/><stop offset=".42" stop-color="#e3c163"/><stop offset=".74" stop-color="#c79a33"/><stop offset="1" stop-color="#a87b1f"/></linearGradient></defs>
-  <rect width="512" height="512" rx="116" fill="url(#${id}a)"/><rect x="5" y="5" width="502" height="502" rx="111" fill="none" stroke="#c8cedd" stroke-width="5"/>
-  <circle class="ring" cx="256" cy="256" r="182" fill="none" stroke="url(#${id}b)" stroke-width="14" stroke-linecap="round" transform="rotate(-96 256 256)"/>
-  <text x="256" y="312" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="172" font-weight="700" letter-spacing="-6" fill="#16203a">GM</text></svg>`;
+// Знак 2026 (щит-шеврон) — из общего модуля; квадрат 512, как у прежнего.
+const ЗНАК = (_id) => markSVG({ tight: false });
 const IC = {
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>`,
   cart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg>`,
@@ -269,7 +266,7 @@ export function playIntro(cfg = {}, opts = {}) {
   function раствориться(красиво) {
     const html = document.documentElement;
     const знак = $(".gi-hero");
-    const вШапке = !calm && красиво && сцены[4].classList.contains("logo") && document.querySelector(".site-header .site-logo svg");
+    const вШапке = !calm && красиво && сцены[4].classList.contains("logo") && document.querySelector(".site-header .site-logo .gm-logo-mark");
     html.classList.remove("gi-lock"); html.classList.add("gi-reveal");
     const длит = calm ? 350 : (красиво ? переход : Math.min(переход, 650));
     root.querySelectorAll(".gi-cap, .gi-skip, .gi-prog, .gi-cur, .gi-s").forEach(e => { if (!e.contains(знак)) { e.style.transition = `opacity ${Math.round(длит * .5)}ms ease`; e.style.opacity = "0"; } });
@@ -278,7 +275,12 @@ export function playIntro(cfg = {}, opts = {}) {
     if (вШапке) {
       const a = знак.getBoundingClientRect(), b = вШапке.getBoundingClientRect();
       if (b.width && a.width) {
-        знак.animate([{ transform: "none" }, { transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${b.width / a.width})` }],
+        // знак в ролике — квадрат 512 со щитом внутри (104…408 × 92…456),
+        // в шапке — рамка точно по щиту: совмещаем щит со щитом
+        const м = b.height / (a.height * 364 / 512);
+        const цx = a.left + a.width / 2, цy = a.top + a.height * 274 / 512;
+        знак.style.transformOrigin = "50% 53.52%";   // масштаб — вокруг центра щита
+        знак.animate([{ transform: "none" }, { transform: `translate(${b.left + b.width / 2 - цx}px, ${b.top + b.height / 2 - цy}px) scale(${м})` }],
           { duration: длит, easing: "cubic-bezier(.65,0,.2,1)", fill: "forwards" });
         вШапке.style.opacity = "0";
         setTimeout(() => { вШапке.style.transition = "opacity .25s"; вШапке.style.opacity = ""; }, длит - 60);

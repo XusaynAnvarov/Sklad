@@ -71,6 +71,9 @@ html[data-theme="light"] .bg-stars{opacity:.45;}
 .login-card{width:100%;max-width:380px;padding:40px 32px;border-radius:16px;text-align:center;
   background:var(--card);border:1px solid var(--border);backdrop-filter:blur(14px);box-shadow:var(--shadow);
   animation:rise .7s ease both;}
+/* Логотип 2026 в шапке/ящике склада (js/app.js) */
+.brand .gm-logo{--gm-h:34px}
+.brand .brand-sub{font-size:.8125rem;font-weight:600;color:var(--muted);-webkit-text-fill-color:var(--muted);padding-left:10px;margin-left:2px;border-left:1px solid var(--border);line-height:1.2}
 .login-card .logo{font-size: 1.875rem;font-weight:600;color:var(--text);margin-bottom:6px;}
 .login-card p{color:var(--muted);margin-bottom:26px;font-size: 0.875rem;}
 .login-card .inp{margin-bottom:14px;text-align:center;}
@@ -408,8 +411,9 @@ html[data-theme="light"] .lang-switch.floating{background:rgba(255,255,255,.8);}
 .gm-loader.show{opacity:1;pointer-events:auto;}
 .gm-loader-box{display:flex;flex-direction:column;align-items:center;gap:12px;}
 .gm-loader-txt{font-size: 0.8125rem;color:var(--muted);font-weight:600;letter-spacing:.2px;}
-.gm-loader .glr{transform-box:fill-box;transform-origin:center;animation:glspin 1s linear infinite;}
-@keyframes glspin{to{transform:rotate(360deg);}}
+.gm-loader-mark{width:74px;height:88px;}
+.gm-loader .gm-stitch path{animation:gm-sew 1.2s linear infinite;}
+@keyframes gm-sew{to{stroke-dashoffset:-50;}}
 
 /* ===================================================================
    СВЕТЛАЯ ТЕМА — строгий профессиональный стиль
@@ -1026,7 +1030,7 @@ html[data-theme="light"] .toast {
   .gm-loader-box { animation: none; }
   .gm-loader-bar::after { animation: none; width: 100%; left: 0; opacity: .5; }
   .toast .gm-galka { animation: none; stroke-dashoffset: 0; }
-  .gm-loader .glr { animation: none; }
+  .gm-loader .gm-stitch path { animation: none; }
 }
 
 /* ---------- Чтобы не лагало ---------- */

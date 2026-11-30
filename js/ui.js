@@ -3,6 +3,7 @@
 // ========================================================================
 // img.js ничего не импортирует, поэтому круга зависимостей не возникает.
 import { full } from "./img.js?v=20261129a";
+import { markSVG } from "./shared/gm-brand.js?v=20261130a";
 // Пружина, бросок, сопротивление на краю и ведение пальцем — js/spring.js.
 // Там только расчёт, он проверяется тестом _tools/tests/t-spring.mjs.
 import { пустить, проекция, резинка, вести } from "./spring.js?v=20261129a";
@@ -401,16 +402,7 @@ export function reveal(root = document) {
 }
 
 // ---------- Глобальный лоадер с анимированным логотипом GENERAL MODERN ----------
-const LOADER_SVG = `<svg viewBox="0 0 512 512" width="88" height="88" role="img" aria-label="Загрузка">
-  <defs>
-    <linearGradient id="glst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f2f4f9"/><stop offset="1" stop-color="#e4e9f2"/></linearGradient>
-    <linearGradient id="glzl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e9a6"/><stop offset=".42" stop-color="#e3c163"/><stop offset=".74" stop-color="#c79a33"/><stop offset="1" stop-color="#a87b1f"/></linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="url(#glst)"/>
-  <rect x="5" y="5" width="502" height="502" rx="111" fill="none" stroke="#c8cedd" stroke-width="5"/>
-  <circle class="glr" cx="256" cy="256" r="182" fill="none" stroke="url(#glzl)" stroke-width="14" stroke-linecap="round" stroke-dasharray="1062 1144"/>
-  <text x="256" y="312" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="172" font-weight="700" letter-spacing="-6" fill="#16203a">GM</text>
-</svg>`;
+const LOADER_SVG = markSVG({ cls: "gm-loader-mark", label: "Загрузка" });
 let _loaderEl = null, _loaderCount = 0, _loaderTimer = null;
 export function showLoader(text) {
   _loaderCount++;

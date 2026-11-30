@@ -36,6 +36,8 @@ body.mini::before, body.mini::after { display: none; }   /* без плаваю�
   display: flex; align-items: center; gap: 10px;
 }
 .mini-head h1 { font-size: 1.125rem; font-weight: 600; flex: 1; min-width: 0; }
+.mini-logo { display: inline-flex; --gm-h: 30px; }
+.mini-logo + h1 { font-size: .9375rem; color: var(--muted); padding-left: 10px; border-left: 1px solid var(--border); }
 .mini-back {
   width: 38px; height: 38px; flex: none; border-radius: 12px; border: 1px solid var(--border);
   background: var(--panel); color: var(--text); display: grid; place-items: center; cursor: pointer;

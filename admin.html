@@ -36,26 +36,17 @@
        стеклянном доке и всегда на месте, открывать ящик нечем и незачем. -->
   <div id="root">
     <div class="login-wrap"><div class="login-card">
-      <svg width="116" height="116" viewBox="0 0 512 512" style="margin-bottom:10px" role="img" aria-label="GENERAL MODERN">
-        <defs>
-          <linearGradient id="ast" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f2f4f9"/><stop offset="1" stop-color="#e4e9f2"/></linearGradient>
-          <linearGradient id="azl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e9a6"/><stop offset=".42" stop-color="#e3c163"/><stop offset=".74" stop-color="#c79a33"/><stop offset="1" stop-color="#a87b1f"/></linearGradient>
-          <style>
-            @keyframes apop{0%{transform:scale(.6);opacity:0}62%{transform:scale(1.04);opacity:1}100%{transform:scale(1);opacity:1}}
-            @keyframes aturn{100%{transform:rotate(360deg)}}
-            @keyframes alet{0%{opacity:0;transform:translateY(20px) scale(.9)}100%{opacity:1;transform:none}}
-            #aznak{animation:apop .62s cubic-bezier(.2,.85,.25,1) both;transform-box:fill-box;transform-origin:center}
-            #aring{stroke-dasharray:1062 1144;animation:aturn 2.6s linear infinite;transform-box:fill-box;transform-origin:center}
-            #agm{animation:alet .55s ease .4s both;transform-box:fill-box;transform-origin:center}
-            @media (prefers-reduced-motion:reduce){#aznak,#aring,#agm{animation:none}}
-          </style>
-        </defs>
-        <g id="aznak">
-          <rect width="512" height="512" rx="116" fill="url(#ast)"/>
-          <rect x="5" y="5" width="502" height="502" rx="111" fill="none" stroke="#c8cedd" stroke-width="5"/>
-          <circle id="aring" cx="256" cy="256" r="182" fill="none" stroke="url(#azl)" stroke-width="14" stroke-linecap="round" transform="rotate(-96 256 256)"/>
-          <text id="agm" x="256" y="312" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="172" font-weight="700" letter-spacing="-6" fill="#16203a">GM</text>
-        </g>
+      <svg width="97" height="116" viewBox="96 84 320 380" style="margin-bottom:10px" role="img" aria-label="GENERAL MODERN">
+        <style>
+          @keyframes apop{0%{transform:scale(.6);opacity:0}62%{transform:scale(1.04);opacity:1}100%{transform:none;opacity:1}}
+          @keyframes alet{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+          @keyframes asew{to{stroke-dashoffset:-50}}
+          .am{animation:apop .62s cubic-bezier(.34,1.56,.64,1) both;transform-box:fill-box;transform-origin:center}
+          .am .gm-letters{animation:alet .55s cubic-bezier(.2,.8,.2,1) .35s both}
+          .am .gm-stitch path{animation:asew 1.2s linear .6s infinite}
+          @media (prefers-reduced-motion:reduce){.am,.am .gm-letters,.am .gm-stitch path{animation:none}}
+        </style>
+        <g class="am"><g class="gm-shield"><path d="M104 118L206 92L256 158L306 92L408 118L408 300C408 376 346 424 256 456C166 424 104 376 104 300Z" fill="#16233B"/></g><g class="gm-stitch"><path d="M176 122L122 136L122 298C122 362 174 404 256 434C338 404 390 362 390 298L390 136L336 122" fill="none" stroke="#C9A24A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 11"/></g><g class="gm-collar-l"><path d="M206 92L256 158L230 182L176 110Z" fill="#C9A24A"/></g><g class="gm-collar-r"><path d="M306 92L256 158L282 182L336 110Z" fill="#C9A24A"/></g><g class="gm-button"><circle cx="256" cy="200" r="7" fill="#C9A24A"/></g><g class="gm-letters"><path d="M198.0 332.8Q192.3 332.8 185.6 331.4Q179.0 329.9 172.5 326.8Q166.0 323.6 160.7 318.4Q155.4 313.2 152.2 305.7Q149.0 298.3 149.0 288.2Q149.0 278.2 152.1 270.7Q155.2 263.3 160.4 258.0Q165.7 252.7 172.2 249.5Q178.6 246.2 185.5 244.7Q192.4 243.2 198.6 243.2Q210.4 243.2 218.3 245.2Q226.2 247.2 229.4 248.6L230.7 267.3Q230.8 268.4 229.5 269.0Q228.1 269.7 227.3 269.7Q227.1 269.7 227.0 269.8Q226.8 269.8 226.5 269.8Q225.3 269.8 223.8 269.4Q222.3 269.0 222.1 268.0Q220.7 263.0 218.0 258.6Q215.3 254.3 210.6 251.7Q205.9 249.0 198.5 249.0Q195.9 249.0 192.4 249.9Q189.0 250.8 185.4 253.2Q181.8 255.5 178.8 259.9Q175.7 264.3 173.9 271.2Q172.0 278.2 172.0 288.2Q172.0 299.3 174.7 306.8Q177.5 314.2 181.7 318.7Q186.0 323.1 190.6 325.1Q195.2 327.0 199.0 327.0Q204.7 327.0 207.5 325.9Q210.4 324.7 211.3 322.9Q212.3 321.1 212.3 319.2V303.3Q212.3 300.7 210.5 299.6Q208.6 298.4 206.0 298.0Q203.4 297.7 201.0 297.5Q199.8 297.4 199.3 297.0Q198.9 296.6 198.9 295.2Q198.9 294.6 199.4 293.4Q199.9 292.1 200.9 292.1H238.8Q239.8 292.1 240.3 293.4Q240.8 294.6 240.8 295.2Q240.8 297.2 238.8 297.5Q236.2 297.8 234.2 298.6Q232.2 299.4 232.2 301.4L232.3 323.5Q231.4 324.8 226.8 327.1Q222.3 329.3 214.9 331.0Q207.5 332.8 198.0 332.8ZM247.3 331.0Q246.2 331.0 245.7 329.7Q245.2 328.5 245.2 327.9Q245.2 325.9 247.2 325.6Q249.6 325.4 252.1 325.1Q254.5 324.7 256.1 323.5Q257.8 322.4 257.8 319.8V256.2Q257.8 253.6 256.0 252.5Q254.2 251.3 251.6 250.9Q249.1 250.5 246.8 250.4Q245.6 250.2 245.1 249.9Q244.7 249.5 244.7 248.1Q244.7 247.5 245.2 246.3Q245.7 245.1 246.7 245.0H285.5V245.3L305.8 301.8L325.1 250.4Q325.4 249.5 325.8 247.8Q326.2 246.0 326.2 245.0H361.1Q362.1 245.0 362.6 246.3Q363.2 247.5 363.2 248.1Q363.2 250.1 361.2 250.4Q358.1 250.6 355.2 251.4Q352.4 252.2 352.4 254.2V319.8Q352.4 322.4 353.9 323.5Q355.4 324.7 357.6 325.0Q359.7 325.4 361.5 325.6Q362.8 325.8 363.2 326.1Q363.7 326.5 363.7 327.9Q363.7 328.5 363.2 329.7Q362.7 331.0 361.6 331.0H322.6Q321.6 331.0 321.0 329.7Q320.5 328.5 320.5 327.9Q320.5 325.9 322.5 325.6Q324.5 325.4 326.7 325.1Q328.8 324.7 330.4 323.9Q331.9 323.1 331.9 321.8V253.4H330.2L301.2 331.0H297.7L266.0 253.4H263.7V319.8Q263.7 322.4 265.7 323.5Q267.7 324.7 270.4 325.1Q273.1 325.4 275.3 325.6Q276.6 325.8 277.0 326.1Q277.5 326.5 277.5 327.9Q277.5 328.5 277.0 329.7Q276.5 331.0 275.4 331.0Z" fill="#F6F1E6"/></g><g class="gm-needle"><path transform="translate(170 356)" d="M5.0 -5.0L110.4 -5.0Q153.1 -2.8 178.0 0Q153.1 2.8 110.4 5.0L5.0 5.0A5.0 5.0 0 0 1 5.0 -5.0ZM10.7 -1.7L29.3 -1.7A1.7 1.7 0 0 1 29.3 1.7L10.7 1.7A1.7 1.7 0 0 1 10.7 -1.7Z" fill="#C9A24A" fill-rule="evenodd"/></g></g>
       </svg>
       <p>Загрузка…</p></div></div>
   </div>

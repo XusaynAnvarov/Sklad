@@ -9,6 +9,7 @@
 import { esc, cut } from "./text.js";
 import { T, LANGS, prefix, HREFLANG, OG_LOCALE } from "./i18n.js";
 import { настройки } from "./store.js";
+import { logoHTML, GM_LOGO_CSS } from "../../js/shared/gm-brand.js";
 
 export const BASE = () => String(process.env.PUBLIC_URL || "https://generalmodern.uz").replace(/\/+$/, "");
 export const НА_СТРАНИЦЕ = 48;
@@ -212,23 +213,23 @@ ${altLinks}
 <meta property="og:type" content="${ogType}"><meta property="og:site_name" content="GENERAL MODERN">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(abs(path))}"><meta property="og:locale" content="${OG_LOCALE[lang]}">
-<meta property="og:image" content="${esc(abs(image || "/icon-512.png"))}">
-<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
+<meta property="og:image" content="${esc(abs(image || "/og-image-1200x630.png?v=20261130"))}">${image ? "" : `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#eef1f7">
 <script>try{var t=localStorage.getItem("gm_site_theme");document.documentElement.setAttribute("data-site-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-site-theme","light")}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/css/site.css?v=${ВЕРСИЯ}"><link rel="stylesheet" href="/css/glassos-site.css?v=${ВЕРСИЯ}">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+<link rel="icon" href="/favicon.ico?v=20261130" sizes="48x48"><link rel="icon" href="/favicon-96.png?v=20261130" type="image/png" sizes="96x96"><link rel="icon" href="/icon.svg?v=20261130" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon-180.png?v=20261130">
 ${verification()}
-<style>${CSS}</style>
+<style>${CSS}${GM_LOGO_CSS}</style>
 ${ld(graph)}
 ${analytics()}
 </head>
 <body>
 <div id="site-app">
 <header class="site-header"><div class="site-header-inner">
-<a class="site-logo" href="${uHome(lang)}"><svg class="gm-znak" width="36" height="36" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="hst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f2f4f9"/><stop offset="1" stop-color="#e4e9f2"/></linearGradient><linearGradient id="hzl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e9a6"/><stop offset=".42" stop-color="#e3c163"/><stop offset=".74" stop-color="#c79a33"/><stop offset="1" stop-color="#a87b1f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#hst)"/><rect x="5" y="5" width="502" height="502" rx="111" fill="none" stroke="#c8cedd" stroke-width="5"/><circle class="gm-koltso" cx="256" cy="256" r="182" fill="none" stroke="url(#hzl)" stroke-width="14" stroke-linecap="round" stroke-dasharray="1062 1144"/><text x="256" y="312" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="172" font-weight="700" letter-spacing="-6" fill="#16203a">GM</text></svg><span class="site-logo-text">GENERAL<span>MODERN</span></span></a>
+<a class="site-logo" href="${uHome(lang)}" aria-label="GENERAL MODERN">${logoHTML({ lang })}</a>
 <nav class="site-nav" aria-label="${esc(t.catalog)}">
 <a class="site-nav-link${active === "cats" ? " active" : ""}" href="${uCats(lang)}">${esc(t.catalog)}</a>
 <a class="site-nav-link${active === "search" ? " active" : ""}" href="${prefix(lang)}/search">${esc(t.search)}</a>

@@ -314,10 +314,10 @@ html[data-site-theme="dark"] .site-logo::before {
   transition: opacity .34s var(--gs-e-out) 420ms,
               visibility 0s linear 420ms;
 }
-.site-header.собрана .site-logo svg { width: 30px; height: 30px; }
-.site-header.собрана .site-logo-text { font-size: 0.9375rem; }
-.site-header.собрана .site-logo svg { transition: transform var(--gs-t-micro) var(--gs-e-spring); }
-.site-header.собрана .site-logo:hover svg { transform: scale(1.1); }
+.site-header.собрана .site-logo { --gm-h: 30px; }
+.site-header.собрана .site-logo .gm-logo-sub { display: none; }
+.site-header.собрана .site-logo .gm-logo-mark { transition: transform var(--gs-t-micro) var(--gs-e-spring); }
+.site-header.собрана .site-logo:hover .gm-logo-mark { transform: scale(1.1); }
 
 /* ---- ВОЗВРАЩЕНИЕ: зеркальные задержки ----
    Действуют, когда класс СНЯТ. Порядок обратный: стекло отпускает знак,

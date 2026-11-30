@@ -23,6 +23,7 @@
 //  так выбрал владелец); дальше — кнопка «▶ Как заказать» в шапке.
 // ========================================================================
 
+import { markSVG, logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261130a";
 const ВЕРСИЯ = "20261109t3";
 const CSS_URL = new URL(`../../css/tour.css?v=${ВЕРСИЯ}`, import.meta.url).href;
 const КЛЮЧ_СМОТРЕЛ = "gm_tour_seen";
@@ -125,12 +126,8 @@ function узел(tag, cls, html) { const e = document.createElement(tag); if (c
 const ждать = (мс) => new Promise(ok => setTimeout(ok, мс));
 const ЦЕНА = { ru: "•• ••• сум", uz: "•• ••• so‘m", en: "•• ••• UZS" };
 
-const ЗНАК = (id) => `<svg viewBox="0 0 512 512" aria-hidden="true"><defs>
-  <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f2f4f9"/><stop offset="1" stop-color="#e4e9f2"/></linearGradient>
-  <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e9a6"/><stop offset=".42" stop-color="#e3c163"/><stop offset=".74" stop-color="#c79a33"/><stop offset="1" stop-color="#a87b1f"/></linearGradient></defs>
-  <rect width="512" height="512" rx="116" fill="url(#${id}a)"/><rect x="5" y="5" width="502" height="502" rx="111" fill="none" stroke="#c8cedd" stroke-width="5"/>
-  <circle class="ring" cx="256" cy="256" r="182" fill="none" stroke="url(#${id}b)" stroke-width="14" stroke-linecap="round" stroke-dasharray="1062 1144" transform="rotate(-96 256 256)"/>
-  <text x="256" y="312" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="172" font-weight="700" letter-spacing="-6" fill="#16203a">GM</text></svg>`;
+// Знак 2026 (щит-шеврон) — из общего модуля, квадрат 512 как у прежнего знака.
+const ЗНАК = (_id) => markSVG({ tight: false });
 
 // Нарисованные детали — только если снимков нет (тестовый стенд без базы)
 const МЕТ = `<defs><linearGradient id="gtM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset=".5" stop-color="#9aa4b5"/><stop offset="1" stop-color="#5d6779"/></linearGradient><linearGradient id="gtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e9a6"/><stop offset=".6" stop-color="#c79a33"/><stop offset="1" stop-color="#8f6a1c"/></linearGradient></defs>`;
@@ -209,6 +206,7 @@ const картинка = (p, w = 480) => фото(p, w) ? `<img src="${экра�
 //  ПРОИГРЫВАТЕЛЬ
 // ========================================================================
 export async function openTour(opts = {}) {
+  ensureLogoCss();
   if (document.querySelector(".gt")) return null;
   const lang = язык();
   try { await подключитьCss(); } catch { return null; }
@@ -469,7 +467,7 @@ function играть(cfg, lang, opts) {
 function шапка(ui, { вошёл = false } = {}) {
   return `<header class="site-header"><div class="site-header-inner">
     <button type="button" class="site-burger">${IC.burger}<span>${экран(ui.menu)}</span></button>
-    <a class="site-logo"><svg class="gm-znak" width="36" height="36" viewBox="0 0 512 512">${ЗНАК("hd").replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg><span class="site-logo-text">GENERAL<span>MODERN</span></span></a>
+    <a class="site-logo">${logoHTML({ lang: язык() })}</a>
     <nav class="site-nav"><a class="site-nav-link active gt-n-cat">${экран(ui.catalog)}</a>${вошёл ? `<a class="site-nav-link">Видео</a><a class="site-nav-link gt-n-cab">${экран(ui.cabinet)}</a>` : ""}<button type="button" class="site-nav-link gm-howto"><span class="gm-howto-ic">${IC.play}</span><span>${экран(ui.howTo)}</span></button></nav>
     <div class="site-header-right"><button type="button" class="btn-primary gt-h-order" style="padding:8px 16px;font-size:13px;font-weight:600">${IC.cart} ${экран(ui.order)}</button>
       <div class="site-menu"><a class="site-tg-link gt-h-tg">${IC.tg}</a><button type="button" class="theme-toggle gt-h-theme">${IC.sun}</button><div class="lang-switcher"><button type="button" class="lang-btn gt-h-lang"><span>${язык().toUpperCase()}</span></button></div>

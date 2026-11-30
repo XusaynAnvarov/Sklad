@@ -3,6 +3,7 @@ import { api, saveToken, clearToken, isLoggedIn } from "./api.js?v=20261129a";
 import { sToast, openModal, closeModal } from "./app.js?v=20261129a";
 // Код из Telegram подставляется из буфера сам — см. js/kodizbufera.js
 import { следитьЗаБуфером } from "../kodizbufera.js?v=20261129a";
+import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261130a";
 
 let onAuthChange = null;
 export function setAuthChangeCallback(fn) { onAuthChange = fn; }
@@ -109,7 +110,8 @@ function buildAuthModal(start) {
     const вход = mode !== "register";
     const бок = el("div.auth-side");
     const знак = el("div.auth-side-logo");
-    знак.innerHTML = `<span>GM</span><b>GENERAL MODERN</b>`;
+    ensureLogoCss();
+    знак.innerHTML = logoHTML({ tagline: false });
     // Класс задаётся в имени тега: местный el() свойство class не читает.
     const h = el("h3.auth-side-title", { text: вход ? "С возвращением!" : "Здравствуйте!" });
     const p = el("p.auth-side-text", { text: вход
