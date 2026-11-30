@@ -1,56 +1,64 @@
-// Генерация анимированного логотипа GENERAL MODERN → brand/bot-intro.gif
-// (заставка бота «до Start» в BotFather и на /start). Запуск: node brand/render-intro.cjs
+// Анимированный знак GENERAL MODERN 2026 → brand/bot-intro.gif
+// (заставка бота на /start и Description Picture в BotFather).
+// resvg не знает pathLength — длина нити посчитана заранее (≈844 ед.).
+// Сценарий 2,4 с: золотая нить прорисовывает строчку → проявляется щит →
+// воротник складывается сверху → «щёлк» пуговица → GM поднимается →
+// игла проезжает слева направо → блик. Слои — из brand/gm-2026 (через
+// js/shared/gm-brand.js), без шрифтов. Запуск: node brand/render-intro.cjs
 const { Resvg } = require("@resvg/resvg-js");
 const { GIFEncoder, quantize, applyPalette } = require("gifenc");
 const fs = require("fs"), path = require("path");
 
-const SIZE = 240, FRAMES = 30, DUR = 2.4, DELAY = Math.round((DUR / FRAMES) * 1000);
-const RING = 2 * Math.PI * 82; // длина окружности r=82
-const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
-const cl = (x) => Math.max(0, Math.min(1, x));
+(async () => {
+  const { pathToFileURL } = require("url");
+  const { GM } = await import(pathToFileURL(path.join(__dirname, "..", "js", "shared", "gm-brand.js")).href);
+  const SIZE = 320, FPS = 15, DUR = 2.4, FRAMES = Math.round(DUR * FPS), DELAY = Math.round(1000 / FPS);
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const out3 = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const back = (x) => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const [bx, by, br] = GM.button, [nx, ny] = GM.needleAt;
+  const G = "#C9A24A";
 
-function frameSVG(t) {
-  const bop = cl(t / 0.35);
-  const scale = 0.62 + 0.38 * ease(cl(t / 0.55));
-  const ringOff = (1 - ease(cl((t - 0.25) / 1.0))) * RING;
-  const gp = ease(cl((t - 0.5) / 0.6));
-  const gmDy = (1 - gp) * 22;
-  const sp = cl((t - 1.2) / 1.15);
-  const shineX = -90 + sp * (SIZE + 200);
-  const shineOn = t >= 1.2 && t <= 2.5;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 240 240">
+  function кадр(t) {
+    const нить = out3(t / 0.75);                       // 0–0.75 с: нить
+    const щит = out3((t - 0.35) / 0.45);               // 0.35–0.8: щит
+    const строчка = cl((t - 0.7) / 0.2);               // нить → пунктир строчки
+    const ворот = back((t - 0.75) / 0.4);              // 0.75–1.15: воротник
+    const пуг = back((t - 1.1) / 0.25);                // 1.1–1.35: пуговица
+    const gm = out3((t - 1.2) / 0.4);                  // 1.2–1.6: GM
+    const игла = out3((t - 1.5) / 0.45);               // 1.5–1.95: игла
+    const блик = cl((t - 1.85) / 0.5);                 // 1.85–2.35: блик
+    const вор = (сторона) => `translate(0 ${(-70 * (1 - ворот)).toFixed(1)}) rotate(${(сторона * 35 * (1 - ворот)).toFixed(1)} 256 92)`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f7e9a6"/><stop offset=".45" stop-color="#e3c163"/>
-      <stop offset=".75" stop-color="#c79a33"/><stop offset="1" stop-color="#a87b1f"/>
-    </linearGradient>
-    <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22324F"/><stop offset="1" stop-color="#121D31"/></linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4D6" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="cp"><path d="${GM.shield}"/></clipPath>
   </defs>
-  <rect width="240" height="240" fill="#182740"/>
-  <g opacity="${bop.toFixed(3)}" transform="translate(120 120) scale(${scale.toFixed(3)}) translate(-120 -120)">
-    <circle cx="120" cy="120" r="82" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"
-            stroke-dasharray="${RING.toFixed(1)}" stroke-dashoffset="${ringOff.toFixed(1)}" transform="rotate(-96 120 120)"/>
-    <g opacity="${gp.toFixed(3)}" transform="translate(0 ${gmDy.toFixed(2)})">
-      <text x="120" y="150" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="80" font-weight="700" letter-spacing="-3" fill="url(#g)">GM</text>
-    </g>
-    ${shineOn ? `<rect x="${shineX.toFixed(1)}" y="-50" width="32" height="340" fill="url(#sh)" transform="rotate(18 120 120)"/>` : ""}
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 274) scale(1.18) translate(-256 -274)">
+    <path d="${GM.shield}" fill="#0F1828" opacity="${щит.toFixed(3)}"/>
+    <path d="${GM.thread}" fill="none" stroke="${G}" stroke-width="6" stroke-linecap="round" stroke-dasharray="846 846" stroke-dashoffset="${(846 * (1 - нить)).toFixed(1)}" opacity="${(1 - строчка).toFixed(3)}"/>
+    <path d="${GM.stitch}" fill="none" stroke="${G}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 11" opacity="${строчка.toFixed(3)}"/>
+    <g opacity="${cl(ворот * 3).toFixed(3)}"><path d="${GM.collarL}" fill="${G}" transform="${вор(-1)}"/><path d="${GM.collarR}" fill="${G}" transform="${вор(1)}"/></g>
+    <circle cx="${bx}" cy="${by}" r="${(br * Math.max(0, пуг)).toFixed(2)}" fill="${G}"/>
+    <g opacity="${gm.toFixed(3)}" transform="translate(0 ${(30 * (1 - gm)).toFixed(1)})"><path d="${GM.letters}" fill="#F6F1E6"/></g>
+    <g clip-path="url(#cp)"><path transform="translate(${(nx - 240 * (1 - игла)).toFixed(1)} ${ny})" d="${GM.needle}" fill="${G}" fill-rule="evenodd" opacity="${cl(игла * 4).toFixed(3)}"/></g>
+    ${блик > 0 && блик < 1 ? `<g clip-path="url(#cp)"><rect x="${(40 + 440 * блик).toFixed(1)}" y="40" width="60" height="460" fill="url(#sh)" transform="rotate(18 256 274)"/></g>` : ""}
   </g>
 </svg>`;
-}
+  }
 
-const gif = GIFEncoder();
-for (let f = 0; f < FRAMES; f++) {
-  const t = (f / FRAMES) * DUR;
-  const r = new Resvg(frameSVG(t), { font: { loadSystemFonts: true, defaultFontFamily: "Georgia" }, fitTo: { mode: "width", value: SIZE } });
-  const rgba = r.render().pixels; // Buffer RGBA
-  const data = new Uint8Array(rgba);
-  const palette = quantize(data, 256);
-  const index = applyPalette(data, palette);
-  gif.writeFrame(index, SIZE, SIZE, { palette, delay: DELAY });
-}
-gif.finish();
-const out = path.join(__dirname, "bot-intro.gif");
-fs.writeFileSync(out, gif.bytes());
-console.log(`✓ bot-intro.gif — ${FRAMES} кадров, ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);
+  const gif = GIFEncoder();
+  for (let f = 0; f < FRAMES; f++) {
+    const t = f / FPS;
+    const data = new Uint8Array(new Resvg(кадр(t), { fitTo: { mode: "width", value: SIZE } }).render().pixels);
+    const palette = quantize(data, 256);
+    // последний кадр держим дольше — знак «стоит»
+    gif.writeFrame(applyPalette(data, palette), SIZE, SIZE, { palette, delay: f === FRAMES - 1 ? 1200 : DELAY });
+  }
+  gif.finish();
+  const out = path.join(__dirname, "bot-intro.gif");
+  fs.writeFileSync(out, gif.bytes());
+  console.log(`✓ bot-intro.gif — ${FRAMES} кадров, ${SIZE}×${SIZE}, ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);
+})();
