@@ -2,9 +2,9 @@
 //  Service Worker — оффлайн-оболочка + быстрый старт (stale-while-revalidate).
 //  Данные (Supabase/api) НЕ кэшируем — всегда из сети.
 // ========================================================================
-const CACHE = "sklad-v294";
+const CACHE = "sklad-v295";
 const BUILD = "20261129a";   // версия кода: по ней ловим устаревшую страницу
-const SHELL = ["./", "./index.html", "./admin.html", "./catalog.html", "./sklad.html", "./css/theme.css", "./css/site.css", "./css/glassos.css", "./css/glassos-site.css", "./config.js", "./icon.svg", "./manifest.webmanifest"];
+const SHELL = ["./", "./index.html", "./admin.html", "./catalog.html", "./sklad.html", "./css/theme.css", "./css/site.css", "./css/glassos.css", "./css/glassos-site.css", "./config.js", "./icon.svg", "./favicon.svg", "./manifest.webmanifest"];
 // код (html/css/js) грузим «сеть в приоритете», чтобы изменения были видны сразу;
 // картинки/иконки/шрифты — из кэша (быстро + офлайн).
 //
