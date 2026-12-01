@@ -49,7 +49,6 @@ export const ТЕКСТЫ_ПО_УМОЛЧАНИЮ = {
 export const НАСТРОЙКИ_ПО_УМОЛЧАНИЮ = {
   enabled: true,               // короткий ролик при входе; выключается в складе
   mode: "animation",           // animation — встроенная анимация; video — загруженный ролик
-  scenario: "delivery",        // delivery — «Доставка» 2026 (~5 с, js/shared/gm-intro.js); classic — прежний 17-секундный
   frequency: "always",         // always — при каждом входе (по просьбе владельца, 01.12.2026) | session | 7d | 30d | once
   skip_show: true,             // кнопка «Пропустить»
   skip_delay: 0,               // через сколько секунд она появляется (0–3)
@@ -112,7 +111,6 @@ export function очистить(вход = {}, было = НАСТРОЙКИ_П
     s.video = v;
   }
   if (["intro", "invite", "button"].includes(вход.tour_mode)) s.tour_mode = вход.tour_mode;
-  if (["delivery", "classic"].includes(вход.scenario)) s.scenario = вход.scenario;
   if ("audio_loop" in вход) s.audio_loop = !!вход.audio_loop;
   if (Array.isArray(вход.scenes)) {
     const виден = new Set();

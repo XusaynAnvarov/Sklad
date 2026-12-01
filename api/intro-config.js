@@ -106,7 +106,6 @@ export default async function handler(req, res) {
     texts: s.texts[язык] || s.texts.ru,
     lang: язык,
     mode: s.mode,
-    scenario: s.scenario === "classic" ? "classic" : "delivery",
     video: {
       desktop: ссылкаРолика(s, "desktop", язык, rev),
       mobile: ссылкаРолика(s, "mobile", язык, rev),
