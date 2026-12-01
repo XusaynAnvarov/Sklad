@@ -4,14 +4,14 @@
 //  Цен здесь нет: цену выставляет владелец после заказа.
 //  Нет в наличии — заказать нельзя, кнопка не нажимается.
 // ========================================================================
-import { el } from "../../el.js?v=20261130a";
-import { icon } from "../../icons.js?v=20261130a";
-import { toast } from "../../ui.js?v=20261130a";
-import { идти } from "../app.js?v=20261130a";
-import { снимки, главноеФото, индексГлавного, картинка, открытьФото } from "../photo.js?v=20261130a";
-import { счётчик } from "../stepper.js?v=20261130a";
-import { подходит } from "../../productsearch.js?v=20261130a";
-import { подписьКода } from "../../catalogcode.js?v=20261130a";
+import { el } from "../../el.js?v=20261201a";
+import { icon } from "../../icons.js?v=20261201a";
+import { toast } from "../../ui.js?v=20261201a";
+import { идти } from "../app.js?v=20261201a";
+import { снимки, главноеФото, индексГлавного, картинка, открытьФото } from "../photo.js?v=20261201a";
+import { счётчик } from "../stepper.js?v=20261201a";
+import { подходит } from "../../productsearch.js?v=20261201a";
+import { подписьКода } from "../../catalogcode.js?v=20261201a";
 
 const ВСЕ = "all";
 const категория = (p) => (p.category && String(p.category).trim()) || "Без категории";

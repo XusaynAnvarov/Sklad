@@ -12,11 +12,11 @@
 //  Сервер — api/admin/agents.js и api/admin/agents-report.js.
 //  Оформление — css/agents.css, только существующие токены темы.
 // ========================================================================
-import { el, toast, modal, confirmDialog, select, input, field } from "../ui.js?v=20261130a";
-import { icon } from "../icons.js?v=20261130a";
-import { authHeaders } from "../db.js?v=20261130a";
-import { thumb } from "../img.js?v=20261130a";
-import { вТекст, ДЛИНА_МАКС } from "../post-text.js?v=20261130a";
+import { el, toast, modal, confirmDialog, select, input, field } from "../ui.js?v=20261201a";
+import { icon } from "../icons.js?v=20261201a";
+import { authHeaders } from "../db.js?v=20261201a";
+import { thumb } from "../img.js?v=20261201a";
+import { вТекст, ДЛИНА_МАКС } from "../post-text.js?v=20261201a";
 
 const API = "/api/admin/agents";
 const API_СВЕДЕНИЯ = "/api/admin/facts";
@@ -488,7 +488,7 @@ export default async function render(page, ctx) {
             const к = e.currentTarget;
             к.disabled = true; к.textContent = "Собираю…";
             try {
-              const { exportPurchasePlanExcel } = await import("../xlsx-export.js?v=20261130a");
+              const { exportPurchasePlanExcel } = await import("../xlsx-export.js?v=20261201a");
               await exportPurchasePlanExcel(сЛистами.details.листы, { когда: new Date(сЛистами.started_at) });
               toast("Файл собран");
             } catch (err) {
@@ -777,6 +777,7 @@ export default async function render(page, ctx) {
         await обновить(false);
         const такие = (и.пропущено || []).filter((п) => п.такой).length;
         const пропущено = (и.пропущено || []).filter((п) => !п.такой).map((п) => `${п.код}: ${п.причина}`);
+        if (и.всёАктуально) { toast(`Всё уже в канале с актуальным описанием — отправлять заново нечего (${такие})`); return; }
         toast(`Отправлено заново: ${(и.обновлено || []).length}`
           + (такие ? `. Уже с описанием, не тронуты: ${такие}` : "")
           + (пропущено.length ? `. Пропущено: ${пропущено.join("; ").slice(0, 300)}` : ""));

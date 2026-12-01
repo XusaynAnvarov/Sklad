@@ -1,9 +1,9 @@
 // Модуль авторизации: вход, регистрация, верификация через Telegram
-import { api, saveToken, clearToken, isLoggedIn } from "./api.js?v=20261130a";
-import { sToast, openModal, closeModal } from "./app.js?v=20261130a";
+import { api, saveToken, clearToken, isLoggedIn } from "./api.js?v=20261201a";
+import { sToast, openModal, closeModal } from "./app.js?v=20261201a";
 // Код из Telegram подставляется из буфера сам — см. js/kodizbufera.js
-import { следитьЗаБуфером } from "../kodizbufera.js?v=20261130a";
-import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261130a";
+import { следитьЗаБуфером } from "../kodizbufera.js?v=20261201a";
+import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261201a";
 
 let onAuthChange = null;
 export function setAuthChangeCallback(fn) { onAuthChange = fn; }

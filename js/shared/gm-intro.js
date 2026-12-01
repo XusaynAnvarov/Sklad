@@ -12,10 +12,10 @@
 //  и поздние анимации не перебивают ранние. Двигаются только transform,
 //  opacity и stroke-dashoffset. Любая ошибка — ролик убирается, сайт виден.
 // ========================================================================
-import { GM, logoHTML, markLayers, ensureLogoCss } from "./gm-brand.js?v=20261130a";
-import { деталь } from "../site/parts.js?v=20261130a";
+import { GM, logoHTML, markLayers, ensureLogoCss } from "./gm-brand.js?v=20261201a";
+import { деталь } from "../site/parts.js?v=20261201a";
 
-const CSS_URL = new URL("../../css/gm-intro.css?v=20261130a", import.meta.url).href;
+const CSS_URL = new URL("../../css/gm-intro.css?v=20261201a", import.meta.url).href;
 const ПОЛЁТ = "cubic-bezier(.2,.8,.2,1)", ШЛЁП = "cubic-bezier(.34,1.56,.64,1)";
 const РАЗГОН = "cubic-bezier(.55,0,.85,.35)", FLIP_EASE = "cubic-bezier(.65,0,.2,1)";
 const НИТЬ = 846;   // длина контура строчки в единицах знака (512)
@@ -310,8 +310,10 @@ export function playGmIntro(opts = {}) {
         if (tgt) for (const c of ["gm-logo-mark", "gm-logo-w1", "gm-logo-w2"]) {
           const a = $("." + c), b = tgt.querySelector("." + c);
           if (!a || !b || getComputedStyle(b).display === "none") continue;
-          const rb = b.getBoundingClientRect(); if (!виден(rb)) continue;
-          пары.push([a, b, a.getBoundingClientRect(), rb]);
+          const rb = b.getBoundingClientRect(), ra = a.getBoundingClientRect();
+          // нулевая высота дала бы scale(Infinity) — такой кусок просто гаснет
+          if (!виден(rb) || !(ra.height > 0.5) || !(rb.height > 0.5)) continue;
+          пары.push([a, b, ra, rb]);
         }
         const летят = new Set(пары.map(p => p[0]));
         for (const [a, , ra, rb] of пары) {

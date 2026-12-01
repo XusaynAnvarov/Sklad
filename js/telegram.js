@@ -2,7 +2,7 @@
 //  КЛИЕНТ TELEGRAM (вызывает serverless-функцию /api/telegram).
 //  Токен бота на бэкенде (Vercel env), здесь его НЕТ.
 // ========================================================================
-import { authHeaders } from "./db.js?v=20261130a";
+import { authHeaders } from "./db.js?v=20261201a";
 
 const cfg = window.APP_CONFIG || {};
 

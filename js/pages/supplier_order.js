@@ -3,16 +3,16 @@
 //  себестоимость) и выгрузить в PDF (с реальными фото) или Excel (с фото),
 //  чтобы отправить поставщику. Можно сохранить как «приход (в дороге)».
 // ========================================================================
-import { el, toast, field, input, select, inputList, lightbox, showLoader, hideLoader, confirmDialog } from "../ui.js?v=20261130a";
-import { fmt, CUR, convert } from "../fx.js?v=20261130a";
-import { placeholder } from "./products.js?v=20261130a";
-import { картаДороги, вДороге, подписьДороги } from "../transit.js?v=20261130a";
-import { icon } from "../icons.js?v=20261130a";
-import { authHeaders } from "../db.js?v=20261130a";
-import { exportSupplierOrderExcel } from "../xlsx-export.js?v=20261130a";
-import { downloadTemplate, parseRows, pickFile } from "../xlsx-import.js?v=20261130a";
-import { showNotFound } from "./purchases.js?v=20261130a";
-import { thumb, поставитьСнимок } from "../img.js?v=20261130a";
+import { el, toast, field, input, select, inputList, lightbox, showLoader, hideLoader, confirmDialog } from "../ui.js?v=20261201a";
+import { fmt, CUR, convert } from "../fx.js?v=20261201a";
+import { placeholder } from "./products.js?v=20261201a";
+import { картаДороги, вДороге, подписьДороги } from "../transit.js?v=20261201a";
+import { icon } from "../icons.js?v=20261201a";
+import { authHeaders } from "../db.js?v=20261201a";
+import { exportSupplierOrderExcel } from "../xlsx-export.js?v=20261201a";
+import { downloadTemplate, parseRows, pickFile } from "../xlsx-import.js?v=20261201a";
+import { showNotFound } from "./purchases.js?v=20261201a";
+import { thumb, поставитьСнимок } from "../img.js?v=20261201a";
 
 const PCUR = [{ value: "yuan", label: "Юань ¥" }, { value: "usd", label: "Доллар $" }, { value: "som", label: "Сум" }];
 

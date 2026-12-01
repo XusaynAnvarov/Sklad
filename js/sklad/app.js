@@ -4,14 +4,14 @@
 //  тот же токен склада, что и вход по паролю. Дальше работает обычный
 //  js/db.js, поэтому база ОДНА: движение с телефона сразу видно на сайте.
 // ========================================================================
-import { db } from "../db.js?v=20261130a";
-import { el } from "../el.js?v=20261130a";
-import { setRates } from "../fx.js?v=20261130a";
-import { обновитьЕслиУстарело } from "../version.js?v=20261130a";
-import { icon } from "../icons.js?v=20261130a";
-import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261130a";
-import { toast } from "../ui.js?v=20261130a";
-import { кнопкаРазвернуть } from "../miniapp.js?v=20261130a";
+import { db } from "../db.js?v=20261201a";
+import { el } from "../el.js?v=20261201a";
+import { setRates } from "../fx.js?v=20261201a";
+import { обновитьЕслиУстарело } from "../version.js?v=20261201a";
+import { icon } from "../icons.js?v=20261201a";
+import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261201a";
+import { toast } from "../ui.js?v=20261201a";
+import { кнопкаРазвернуть } from "../miniapp.js?v=20261201a";
 
 const TG = window.Telegram && window.Telegram.WebApp;
 const TOKEN_KEY = "sklad_admin_token";
@@ -25,7 +25,7 @@ export const isGuest = () => {
 
 // Помощник переехал в js/el.js — им пользуется и мини-приложение заказа,
 // которому вход в склад не нужен. Экспорт оставлен, чтобы все экраны
-// склада продолжали брать его отсюда: import { el } from "../app.js?v=20261130a".
+// склада продолжали брать его отсюда: import { el } from "../app.js?v=20261201a".
 export { el };
 
 const root = () => document.getElementById("mini-root");
@@ -95,20 +95,20 @@ export const VERSION = ((import.meta.url.split("?v=")[1] || "").split("&")[0]) |
 
 // ---------- экраны ----------
 const SCREENS = {
-  home:      { title: "Склад",              mod: () => import("./screens/home.js?v=20261130a") },
-  products:  { title: "Товары",             mod: () => import("./screens/products.js?v=20261130a") },
-  sale:      { title: "Продажа",            mod: () => import("./screens/sale.js?v=20261130a") },
-  report:    { title: "Отчёт",              mod: () => import("./screens/report.js?v=20261130a") },
-  labels:    { title: "Наклейки",           mod: () => import("./screens/labels.js?v=20261130a") },
-  clients:   { title: "Клиенты",            mod: () => import("./screens/clients.js?v=20261130a") },
-  arrival:   { title: "Приход из магазина", mod: () => import("./screens/arrival.js?v=20261130a") },
-  docs:      { title: "Накладные и оплаты", mod: () => import("./screens/docs.js?v=20261130a") },
-  more:      { title: "Ещё",                mod: () => import("./screens/more.js?v=20261130a") },
-  orders:    { title: "Заказы",             mod: () => import("./screens/orders.js?v=20261130a") },
-  purchases: { title: "Приход",             mod: () => import("./screens/purchases.js?v=20261130a") },
-  check:     { title: "Проверка склада",    mod: () => import("./screens/check.js?v=20261130a") },
-  trash:     { title: "Корзина",            mod: () => import("./screens/trash.js?v=20261130a") },
-  videos:    { title: "Видео товаров",      mod: () => import("./screens/videos.js?v=20261130a") },
+  home:      { title: "Склад",              mod: () => import("./screens/home.js?v=20261201a") },
+  products:  { title: "Товары",             mod: () => import("./screens/products.js?v=20261201a") },
+  sale:      { title: "Продажа",            mod: () => import("./screens/sale.js?v=20261201a") },
+  report:    { title: "Отчёт",              mod: () => import("./screens/report.js?v=20261201a") },
+  labels:    { title: "Наклейки",           mod: () => import("./screens/labels.js?v=20261201a") },
+  clients:   { title: "Клиенты",            mod: () => import("./screens/clients.js?v=20261201a") },
+  arrival:   { title: "Приход из магазина", mod: () => import("./screens/arrival.js?v=20261201a") },
+  docs:      { title: "Накладные и оплаты", mod: () => import("./screens/docs.js?v=20261201a") },
+  more:      { title: "Ещё",                mod: () => import("./screens/more.js?v=20261201a") },
+  orders:    { title: "Заказы",             mod: () => import("./screens/orders.js?v=20261201a") },
+  purchases: { title: "Приход",             mod: () => import("./screens/purchases.js?v=20261201a") },
+  check:     { title: "Проверка склада",    mod: () => import("./screens/check.js?v=20261201a") },
+  trash:     { title: "Корзина",            mod: () => import("./screens/trash.js?v=20261201a") },
+  videos:    { title: "Видео товаров",      mod: () => import("./screens/videos.js?v=20261201a") },
 };
 
 // Меню в шапке: отсюда достаётся ЛЮБОЙ раздел, не возвращаясь на главную.
@@ -268,7 +268,7 @@ async function draw() {
     body.innerHTML = "";
     await mod.default(body, { db, go, params });
     // Крупные числа набегают от нуля — как на дашборде в браузере.
-    const { оживитьЧисла } = await import("../ui.js?v=20261130a");
+    const { оживитьЧисла } = await import("../ui.js?v=20261201a");
     оживитьЧисла(body);
   } catch (e) {
     console.error(e);
@@ -305,9 +305,10 @@ export async function boot() {
 
   window.addEventListener("hashchange", draw);
   await draw();
-  // Ролик «Доставка» (5,2 с) — при каждом входе, только с главного экрана
-  if (!openId && (!location.hash || location.hash === "#home"))
-    import("../shared/gm-intro.js?v=20261130a")
+  // Ролик «Доставка» (5,2 с) — при каждом входе (кроме открытия по
+  // наклейке товара: там человек ждёт карточку сразу)
+  if (!openId)
+    import("../shared/gm-intro.js?v=20261201a")
       .then(m => m.maybeShowSkladIntro(() => document.querySelector(".mini-logo .gm-logo")))
       .catch(() => { });
 }

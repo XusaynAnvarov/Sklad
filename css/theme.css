@@ -74,6 +74,9 @@ html[data-theme="light"] .bg-stars{opacity:.45;}
 /* Логотип 2026 в шапке/ящике склада (js/app.js) */
 .brand .gm-logo{--gm-h:34px}
 .sidebar .brand .brand-sub{display:none}
+/* Телефон: полоса с логотипом сверху (шапка .gm-head там скрыта) */
+.gm-phone-brand{display:none}
+@media (max-width:860px){.gm-phone-brand{display:flex;align-items:center;gap:10px;min-height:44px;padding:16px 16px 0 72px}.gm-phone-brand .gm-logo{--gm-h:30px}}
 .brand .brand-sub{font-size:.8125rem;font-weight:600;color:var(--muted);-webkit-text-fill-color:var(--muted);padding-left:10px;margin-left:2px;border-left:1px solid var(--border);line-height:1.2}
 .login-card .logo{font-size: 1.875rem;font-weight:600;color:var(--text);margin-bottom:6px;}
 .login-card p{color:var(--muted);margin-bottom:26px;font-size: 0.875rem;}
