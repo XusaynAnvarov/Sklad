@@ -23,7 +23,9 @@ import { playGmIntro, подключитьCssРолика } from "../shared/gm-i
 const ВЕРСИЯ_CSS = "20261109i3";
 const CSS_URL = new URL(`../../css/intro.css?v=${ВЕРСИЯ_CSS}`, import.meta.url).href;
 const КЛЮЧ_СМОТРЕЛ = "gm_intro_seen";
-const КЛЮЧ_НАСТРОЕК = "gm_intro_cfg";
+// v2: прежние сохранённые настройки (частота «один раз») не должны
+// задерживать новый показ «каждый раз при входе».
+const КЛЮЧ_НАСТРОЕК = "gm_intro_cfg2";
 const ДЕНЬ = 864e5;
 
 export const ТЕКСТЫ_РОЛИКА = {
@@ -337,6 +339,7 @@ function подходит() {
   } catch { return false; }
 }
 function уже(cfg) {
+  if (cfg.frequency === "always") return false;          // каждый раз при входе
   if (cfg.frequency === "session") { try { return sessionStorage.getItem("gm_intro_s") === "1"; } catch { return false; } }
   const r = прочитать(КЛЮЧ_СМОТРЕЛ);
   if (!r || (Number(r.v) || 0) < (Number(cfg.seen_version) || 1)) return false;

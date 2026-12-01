@@ -368,18 +368,16 @@ export function playGmIntro(opts = {}) {
 }
 
 // ========================================================================
-//  СКЛАД: короткий ролик один раз за сессию (sessionStorage), не мешает
-//  работе — без ожиданий сети, пропуск кликом/Esc.
+//  СКЛАД: полный ролик «Доставка» при каждом входе в склад (по просьбе
+//  владельца). Без ожиданий сети; пропуск кнопкой, Esc или кликом по фону.
 // ========================================================================
 export async function maybeShowSkladIntro(target) {
   try {
-    if (sessionStorage.getItem("gm_intro_sklad") === "1") return false;
     const q = new URLSearchParams(location.search);
     if (q.get("intro") === "0" || navigator.webdriver && q.get("intro") !== "1") return false;
-    sessionStorage.setItem("gm_intro_sklad", "1");
     await подключитьCssРолика();
     let lang = "ru"; try { const l = localStorage.getItem("gm_lang"); if (UI[l]) lang = l; } catch { }
-    playGmIntro({ variant: "short", lang, target });
+    playGmIntro({ variant: "full", lang, target });
     return true;
   } catch { return false; }
 }

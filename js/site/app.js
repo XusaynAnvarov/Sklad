@@ -15,7 +15,7 @@ import { maybeInviteTour, openTour } from "./tour.js?v=20261130a";
 import { maybeShowIntro } from "./intro.js?v=20261130a";
 import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261130a";
 // Кнопка «▶ Как заказать» видна, пока владелец не выключил её в складе
-export function кнопкаКакЗаказать() { try { const c = JSON.parse(localStorage.getItem("gm_intro_cfg") || "null"); return !c || c.howto_button !== false; } catch { return true; } }
+export function кнопкаКакЗаказать() { try { const c = JSON.parse(localStorage.getItem("gm_intro_cfg2") || localStorage.getItem("gm_intro_cfg") || "null"); return !c || c.howto_button !== false; } catch { return true; } }
 
 // ---- Translations ----
 const TRANSLATIONS = {

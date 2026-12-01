@@ -50,7 +50,7 @@ export const НАСТРОЙКИ_ПО_УМОЛЧАНИЮ = {
   enabled: true,               // короткий ролик при входе; выключается в складе
   mode: "animation",           // animation — встроенная анимация; video — загруженный ролик
   scenario: "delivery",        // delivery — «Доставка» 2026 (~5 с, js/shared/gm-intro.js); classic — прежний 17-секундный
-  frequency: "once",           // once | 30d | 7d | session
+  frequency: "always",         // always — при каждом входе (по просьбе владельца, 01.12.2026) | session | 7d | 30d | once
   skip_show: true,             // кнопка «Пропустить»
   skip_delay: 0,               // через сколько секунд она появляется (0–3)
   sound: false,                // звук в ролике (по умолчанию ролик всё равно стартует без звука)
@@ -88,7 +88,7 @@ export function очистить(вход = {}, было = НАСТРОЙКИ_П
   const b = (k) => { if (k in вход) s[k] = !!вход[k]; };
   b("enabled"); b("skip_show"); b("sound"); b("howto_button");
   if (["animation", "video"].includes(вход.mode)) s.mode = вход.mode;
-  if (["once", "30d", "7d", "session"].includes(вход.frequency)) s.frequency = вход.frequency;
+  if (["always", "once", "30d", "7d", "session"].includes(вход.frequency)) s.frequency = вход.frequency;
   if ("skip_delay" in вход) s.skip_delay = Math.max(0, Math.min(3, Math.round(Number(вход.skip_delay) || 0)));
   if ("transition_ms" in вход) s.transition_ms = Math.max(300, Math.min(2500, Math.round(Number(вход.transition_ms) || 900)));
   if ("logo_url" in вход) s.logo_url = ссылкаКартинки(вход.logo_url);
