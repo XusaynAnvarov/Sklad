@@ -1,18 +1,18 @@
 // SPA-роутер публичного сайта: шапка, темы, языки, панель
-import { isLoggedIn, clearToken as _clearToken, saveToken as _saveToken, api } from "./api.js?v=20261129a";
-import { renderCatalog } from "./catalog.js?v=20261129a";
-import { renderVideos } from "./videos.js?v=20261129a";
-import { renderCabinet } from "./cabinet.js?v=20261129a";
-import { renderAdminPanel } from "./admin-panel.js?v=20261129a";
-import { renderOrder } from "./order.js?v=20261129a";
-import { setAuthChangeCallback, openLogin, logout as _logout, pendingAuth, clearPendingAuth } from "./auth.js?v=20261129a";
-import { сменитьТемуВолной, безПереходов } from "../temavolna.js?v=20261129a";
-import { обновитьЕслиУстарело } from "../version.js?v=20261129a";
-import { отметитьВизит, уведомлениеОДанных } from "./visit.js?v=20261129a";
+import { isLoggedIn, clearToken as _clearToken, saveToken as _saveToken, api } from "./api.js?v=20261130a";
+import { renderCatalog } from "./catalog.js?v=20261130a";
+import { renderVideos } from "./videos.js?v=20261130a";
+import { renderCabinet } from "./cabinet.js?v=20261130a";
+import { renderAdminPanel } from "./admin-panel.js?v=20261130a";
+import { renderOrder } from "./order.js?v=20261130a";
+import { setAuthChangeCallback, openLogin, logout as _logout, pendingAuth, clearPendingAuth } from "./auth.js?v=20261130a";
+import { сменитьТемуВолной, безПереходов } from "../temavolna.js?v=20261130a";
+import { обновитьЕслиУстарело } from "../version.js?v=20261130a";
+import { отметитьВизит, уведомлениеОДанных } from "./visit.js?v=20261130a";
 // Экскурсия по сайту: приглашение новым посетителям и кнопка «▶ Как заказать»
-import { maybeInviteTour, openTour } from "./tour.js?v=20261129a";
+import { maybeInviteTour, openTour } from "./tour.js?v=20261130a";
 // Короткий ролик при входе (js/site/intro.js) — новым посетителям
-import { maybeShowIntro } from "./intro.js?v=20261129a";
+import { maybeShowIntro } from "./intro.js?v=20261130a";
 import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261130a";
 // Кнопка «▶ Как заказать» видна, пока владелец не выключил её в складе
 export function кнопкаКакЗаказать() { try { const c = JSON.parse(localStorage.getItem("gm_intro_cfg") || "null"); return !c || c.howto_button !== false; } catch { return true; } }
