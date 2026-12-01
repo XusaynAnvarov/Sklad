@@ -305,4 +305,9 @@ export async function boot() {
 
   window.addEventListener("hashchange", draw);
   await draw();
+  // Короткий ролик «Доставка» — один раз за сессию, только с главного экрана
+  if (!openId && (!location.hash || location.hash === "#home"))
+    import("../shared/gm-intro.js?v=20261130a")
+      .then(m => m.maybeShowSkladIntro(() => document.querySelector(".mini-logo .gm-logo")))
+      .catch(() => { });
 }

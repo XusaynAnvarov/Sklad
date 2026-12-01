@@ -18,6 +18,7 @@
 // ========================================================================
 import { деталь } from "./parts.js?v=20261129a";
 import { markSVG } from "../shared/gm-brand.js?v=20261130a";
+import { playGmIntro, подключитьCssРолика } from "../shared/gm-intro.js?v=20261130a";
 
 const ВЕРСИЯ_CSS = "20261109i3";
 const CSS_URL = new URL(`../../css/intro.css?v=${ВЕРСИЯ_CSS}`, import.meta.url).href;
@@ -90,7 +91,7 @@ async function загрузитьНастройки(lang, мс = 2500) {
   } finally { clearTimeout(t); }
 }
 function запомнитьНастройки(c) {
-  записать(КЛЮЧ_НАСТРОЕК, { enabled: c.enabled !== false, frequency: c.frequency, seen_version: c.seen_version, howto_button: c.howto_button !== false, tour_mode: c.tour_mode || "intro", at: Date.now() });
+  записать(КЛЮЧ_НАСТРОЕК, { enabled: c.enabled !== false, frequency: c.frequency, seen_version: c.seen_version, howto_button: c.howto_button !== false, tour_mode: c.tour_mode || "intro", scenario: c.scenario === "classic" ? "classic" : "delivery", at: Date.now() });
 }
 function отметить(event, extra = {}) {
   try {
@@ -328,7 +329,8 @@ function подходит() {
     if (h && h !== "catalog") return false;
     const q = new URLSearchParams(location.search);
     if (q.has("reg") || q.has("tour")) return false;
-    if (меньшеДвижения()) return false;
+    // «меньше движения» решаем после настроек: «Доставка» показывает
+    // спокойный вариант (знак проявляется 0,6 с), классический — нет.
     const c = navigator.connection;
     if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return false;
     return true;
@@ -341,6 +343,10 @@ function уже(cfg) {
   if (!cfg.frequency || cfg.frequency === "once") return true;
   return Date.now() - (Number(r.at) || 0) < (cfg.frequency === "7d" ? 7 : 30) * ДЕНЬ;
 }
+// Сценарий ролика: «delivery» (по умолчанию, js/shared/gm-intro.js) или
+// прежний 17-секундный «classic».
+const сценарий = (c) => (c && c.scenario === "classic" ? "classic" : "delivery");
+const логотипШапки = () => document.querySelector(".site-header .site-logo .gm-logo");
 const показывать = (c) => c && c.enabled !== false && (c.tour_mode || "intro") === "intro";
 function отметитьПросмотр(cfg) {
   записать(КЛЮЧ_СМОТРЕЛ, { v: Number(cfg.seen_version) || 1, at: Date.now() });
@@ -354,15 +360,21 @@ export async function maybeShowIntro() {
   const lang = язык();
   // ?intro=1 — показать опубликованный, ?intro=draft — черновик из склада
   if (режим === "1" || режим === "draft") {
-    try { await подключитьCss(); } catch { return false; }
     let cfg = {}; try { cfg = await загрузитьНастройки(lang); } catch { }
-    if (режим === "draft") { const d = прочитать("gm_intro_draft"); if (d?.texts) cfg.texts = d.texts[lang] || cfg.texts; }
-    playIntro({ ...cfg, lang }, { preview: true });
+    if (режим === "draft") { const d = прочитать("gm_intro_draft"); if (d?.texts) cfg.texts = d.texts[lang] || cfg.texts; if (d?.scenario) cfg.scenario = d.scenario; }
+    if (["classic", "delivery"].includes(q.get("scenario"))) cfg.scenario = q.get("scenario");
+    if (сценарий(cfg) === "classic") {
+      try { await подключитьCss(); } catch { return false; }
+      playIntro({ ...cfg, lang }, { preview: true });
+    } else {
+      try { await подключитьCssРолика(); } catch { return false; }
+      playGmIntro({ variant: "full", lang, preview: true, target: логотипШапки });
+    }
     return true;
   }
   if (!подходит()) return false;
   const сохр = прочитать(КЛЮЧ_НАСТРОЕК);
-  if (сохр && (!показывать(сохр) || уже(сохр))) {
+  if (сохр && (!показывать(сохр) || уже(сохр) || (сценарий(сохр) === "classic" && меньшеДвижения()))) {
     if (Date.now() - (Number(сохр.at) || 0) > 3600e3) (window.requestIdleCallback || setTimeout)(() => загрузитьНастройки(lang, 6000).then(запомнитьНастройки).catch(() => { }), 3000);
     return false;
   }
@@ -370,13 +382,26 @@ export async function maybeShowIntro() {
   const html = document.documentElement;
   const щит = узел("div", "", `<div style="width:96px;height:96px;filter:drop-shadow(0 16px 30px rgba(28,43,74,.2))">${ЗНАК("sh")}</div>`);
   щит.setAttribute("aria-hidden", "true");
-  щит.style.cssText = "position:fixed;inset:0;z-index:10001;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#f7f8fc 0%,#eef1f7 55%,#e6eaf3 100%);transition:opacity .4s ease";
+  // «Доставка» начинается на глубоком синем — подложка того же цвета, без вспышки
+  const тёмный = !сохр || сценарий(сохр) !== "classic";
+  щит.style.cssText = "position:fixed;inset:0;z-index:10001;display:grid;place-items:center;transition:opacity .4s ease;background:" +
+    (тёмный ? "#0F1828" : "radial-gradient(120% 90% at 50% 0%,#f7f8fc 0%,#eef1f7 55%,#e6eaf3 100%)");
+  if (тёмный) щит.firstElementChild.style.opacity = "0";
   document.body.append(щит); html.classList.add("gi-lock");
   const снятьЩит = () => { щит.style.opacity = "0"; setTimeout(() => щит.remove(), 420); };
   let cfg = null;
-  try { [cfg] = await Promise.all([загрузитьНастройки(lang), подключитьCss()]); запомнитьНастройки(cfg); } catch { cfg = null; }
-  if (!cfg || !показывать(cfg) || уже(cfg)) { html.classList.remove("gi-lock"); снятьЩит(); return false; }
-  try { playIntro({ ...cfg, lang }, { onEnd: () => отметитьПросмотр(cfg) }); }
+  try {
+    cfg = await загрузитьНастройки(lang); запомнитьНастройки(cfg);
+    await (сценарий(cfg) === "classic" ? подключитьCss() : подключитьCssРолика());
+  } catch { cfg = null; }
+  if (!cfg || !показывать(cfg) || уже(cfg) || (сценарий(cfg) === "classic" && меньшеДвижения())) { html.classList.remove("gi-lock"); снятьЩит(); return false; }
+  try {
+    if (сценарий(cfg) === "classic") playIntro({ ...cfg, lang }, { onEnd: () => отметитьПросмотр(cfg) });
+    else {
+      html.classList.remove("gi-lock");
+      playGmIntro({ variant: "full", lang, target: логотипШапки, onStat: отметить, onEnd: () => отметитьПросмотр(cfg) });
+    }
+  }
   catch (e) { console.warn("[intro]", e); html.classList.remove("gi-lock"); }
   снятьЩит();
   return true;

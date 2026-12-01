@@ -106,6 +106,15 @@ async function boot() {
   } catch (e) { console.warn(e); }
   buildShell();
   route();
+  // Короткий ролик «Доставка» — один раз за сессию, только на главной склада
+  // (по прямой ссылке на раздел не мешаем). Модуль грузится лениво.
+  {
+    const раздел = location.hash.replace(/^#\/?/, "").split("?")[0];
+    if (!раздел || раздел === "dashboard")
+      import("./shared/gm-intro.js?v=20261130a")
+        .then(m => m.maybeShowSkladIntro(() => document.querySelector(".gm-head .brand .gm-logo") || document.querySelector(".brand .gm-logo")))
+        .catch(() => { });
+  }
   // счётчик новых заказов из бота
   try { const sales = await db.sales.list(); ctx.setNavBadge("orders", sales.filter(s => s.status === "order").length); } catch {}
 }

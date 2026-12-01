@@ -23,8 +23,9 @@ async function api(method, query = "", body) {
 }
 
 const ЯЗЫКИ = [["ru", "Русский"], ["uz", "O‘zbekcha"], ["en", "English"]];
-const РЕЖИМЫ = [["intro", "Короткий ролик (≈17 с) — рекомендуется"], ["invite", "Приглашение «Посмотреть экскурсию»"], ["button", "Ничего — только кнопка «▶ Как заказать»"]];
+const РЕЖИМЫ = [["intro", "Короткий ролик при входе (сценарий — ниже) — рекомендуется"], ["invite", "Приглашение «Посмотреть экскурсию»"], ["button", "Ничего — только кнопка «▶ Как заказать»"]];
 const ПОЛЯ_РОЛИКА = [["s1", "Сцена 1 — знак и детали"], ["s2", "Сцена 2 — выбор детали"], ["s3", "Сцена 3 — цена и подтверждение"], ["s4", "Сцена 4 — сборка и доставка"], ["s5", "Сцена 5 — финал"]];
+const СЦЕНАРИИ = [["delivery", "«Доставка» 2026 — знак, коробка, фургон (≈5 с) — рекомендуется"], ["classic", "Классический — 5 сцен о заказе (≈17 с)"]];
 const ЧАСТОТА = [["once", "Один раз на устройстве"], ["30d", "Раз в 30 дней"], ["7d", "Раз в 7 дней"], ["session", "При каждом новом визите"]];
 const ТЕМП = [["0.7", "Быстрее"], ["1", "Обычно"], ["1.3", "Медленнее"], ["1.6", "Очень медленно"]];
 const дата = (s) => s ? new Date(s).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
@@ -100,14 +101,15 @@ export default async function renderIntroAdmin(page, ctx) {
   }
   ЯЗЫКИ.forEach(([l, t]) => вкладкиРолика.append(el("button.btn.btn-outline", { type: "button", text: t, "data-l": l, onclick: () => { языкРолика = l; нарисоватьРолик(); } })));
   нарисоватьРолик();
+  const fScenario = выбор(СЦЕНАРИИ, d.scenario === "classic" ? "classic" : "delivery");
   const кнопкиРолика = el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } }, [
     el("button.btn.btn-outline", { type: "button", onclick: () => {
-      try { localStorage.setItem("gm_intro_draft", JSON.stringify({ texts: d.texts })); } catch { }
+      try { localStorage.setItem("gm_intro_draft", JSON.stringify({ texts: d.texts, scenario: fScenario.value })); } catch { }
       window.open("/?intro=draft", "_blank", "noopener");
     } }, [icon("broadcast", { size: 16 }), "Предпросмотр ролика"]),
     el("a.btn.btn-outline", { href: "/?intro=1", target: "_blank", rel: "noopener" }, [icon("globe", { size: 16 }), "Опубликованный ролик"]),
   ]);
-  host.append(карточка("Короткий ролик при входе", [вкладкиРолика, роликТексты, кнопкиРолика],
+  host.append(карточка("Короткий ролик при входе", [поле("Сценарий ролика", fScenario, "Тексты ниже — для классического сценария. В «Доставке» только слоган: «Детали для шитья. Одежда для работы.» (ru/uz/en)."), вкладкиРолика, роликТексты, кнопкиРолика],
     "Пять сцен: знак и детали → выбор детали → цена и подтверждение в Telegram → сборка и доставка (Яндекс / BTS) → посылка у вас. Детали нарисованы, а не взяты с фото. Пустое поле — текст по умолчанию (виден серым)."));
 
   // ---------------- сцены ----------------
@@ -176,7 +178,7 @@ export default async function renderIntroAdmin(page, ctx) {
 
   // ---------------- кнопки ----------------
   function собрать() {
-    return { ...d, enabled: fEnabled.input.checked, tour_mode: fMode.value, frequency: fFreq.value, howto_button: fHow.input.checked, audio_loop: fLoop.input.checked, scenes: сцены.map(s => ({ id: s.id, on: s.on !== false, k: s.k || 1 })) };
+    return { ...d, enabled: fEnabled.input.checked, scenario: fScenario.value, tour_mode: fMode.value, frequency: fFreq.value, howto_button: fHow.input.checked, audio_loop: fLoop.input.checked, scenes: сцены.map(s => ({ id: s.id, on: s.on !== false, k: s.k || 1 })) };
   }
   function предпросмотр(start = 0) {
     const s = собрать();

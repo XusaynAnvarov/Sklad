@@ -1,0 +1,65 @@
+/* ========================================================================
+   Ролик «Доставка» (js/shared/gm-intro.js). Всё движение — transform,
+   opacity и stroke-dashoffset; раскладка только через transform.
+   ======================================================================== */
+html.gmi-lock { overflow: hidden; }
+
+.gmi {
+  position: fixed; inset: 0; z-index: 10050;
+  overflow: hidden; contain: strict;
+  font-family: Montserrat, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+}
+.gmi-bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 42%, #1F3050 0%, #16233B 55%, #101A2C 100%); }
+.gmi-bg2 { position: absolute; inset: 0; background: #0F1828; }
+
+.gmi-fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.gmi-fx path {
+  fill: none; stroke: #C9A24A; stroke-width: 2.5; stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(201, 162, 74, .75));
+}
+
+.gmi-stage { position: absolute; inset: 0; pointer-events: none; }
+.gmi-el { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+.gmi-el > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* слои: фургон — дальний план, детали ныряют ЗА борт коробки, знак сверху */
+.gmi-van  { z-index: 1; }
+.gmi-item { z-index: 2; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); }
+.gmi-box  { z-index: 3; filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .4)); }
+.gmi-logo { z-index: 4; }
+
+.gmi-logo .gm-logo { color: #F6F1E6; --gm-tag: #C9CFDA; }
+/* только анимируемые группы: transform-origin действует и на атрибут transform,
+   поэтому статичные группы со scale (эмблемы) это правило трогать не должно */
+.gmi .gm-logo-mark > g, .gmi-seal, .gmi-wheel, .gmi-van-body, .gmi-door, .gmi-speed { transform-box: fill-box; transform-origin: 50% 50%; }
+.gmi-thread { filter: drop-shadow(0 0 6px rgba(201, 162, 74, .85)); }
+
+/* створки крышки вращаются вокруг внешних углов корпуса */
+.gmi-box .gmi-flap-l { transform-box: view-box; transform-origin: 10px 62px; }
+.gmi-box .gmi-flap-r { transform-box: view-box; transform-origin: 190px 62px; }
+.gmi-van .gmi-door { transform-origin: 100% 50%; }
+
+.gmi-slogan {
+  position: absolute; left: 6vw; right: 6vw; z-index: 4;
+  bottom: max(7vh, calc(env(safe-area-inset-bottom) + 28px));
+  margin: 0; text-align: center; color: #F6F1E6;
+  font: 500 clamp(16px, 1vw + 10px, 26px)/1.35 Lora, Cambria, "Times New Roman", serif;
+  letter-spacing: .01em; text-wrap: balance; pointer-events: none;
+}
+
+.gmi-skip {
+  position: absolute; z-index: 6;
+  top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right));
+  min-height: 40px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid rgba(246, 241, 230, .3); background: rgba(15, 24, 40, .6);
+  color: #F6F1E6; font: 600 14px/1 Inter, system-ui, sans-serif; letter-spacing: .01em;
+  cursor: pointer; transition: background-color .2s, border-color .2s;
+}
+.gmi-skip:hover { background: rgba(201, 162, 74, .22); border-color: rgba(201, 162, 74, .6); }
+.gmi-skip:focus-visible { outline: 2px solid #C9A24A; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gmi-fx path, .gmi-thread, .gmi-item, .gmi-box { filter: none; }
+}
