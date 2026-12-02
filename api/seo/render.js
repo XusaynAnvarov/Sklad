@@ -215,7 +215,7 @@ ${altLinks}
 <meta property="og:url" content="${esc(abs(path))}"><meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta property="og:image" content="${esc(abs(image || "/og-image-1200x630.png?v=20261130"))}">${image ? "" : `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eef1f7">
+<meta name="theme-color" content="#F6F1E6">
 <script>try{var t=localStorage.getItem("gm_site_theme");document.documentElement.setAttribute("data-site-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-site-theme","light")}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">

@@ -54,7 +54,7 @@ export function уведомлениеОДанных(lang = "ru") {
   p.append(a);
   const b = document.createElement("button");
   b.type = "button"; b.textContent = ок;
-  b.style.cssText = "flex:0 0 auto;border:0;border-radius:8px;padding:8px 14px;background:#d9b45a;color:#1a1a1a;font-weight:600;cursor:pointer;min-height:36px";
+  b.style.cssText = "flex:0 0 auto;border:0;border-radius:8px;padding:8px 14px;background:#C9A24A;color:#1a1a1a;font-weight:600;cursor:pointer;min-height:36px";
   b.onclick = () => { try { localStorage.setItem(NOTICE_KEY, new Date().toISOString()); } catch {} box.style.opacity = "0"; box.style.transform = "translateY(8px)"; setTimeout(() => box.remove(), 260); };
   box.append(p, b);
   document.body.append(box);

@@ -1,5 +1,5 @@
 // Панель администратора на публичном сайте
-import { req, saveToken } from "./api.js?v=20261201a";
+import { req, saveToken } from "./api.js?v=20261202a";
 
 function apToast(msg, type = "") {
   let wrap = document.querySelector(".s-toasts");
@@ -396,7 +396,7 @@ export async function renderAdminPanel(container) {
 
     // Баннер: это «кабинет клиента» — то, что видит сам клиент
     const banner = mkEl("div");
-    banner.style.cssText = "display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy);background:rgba(28,43,74,.06);border-radius:8px;padding:8px 12px;margin-bottom:12px";
+    banner.style.cssText = "display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy);background:rgba(22, 35, 59,.06);border-radius:8px;padding:8px 12px;margin-bottom:12px";
     banner.textContent = "Кабинет клиента — то, что видит сам клиент (долг, заказы, оплаты, накладные)";
     box.append(banner);
 

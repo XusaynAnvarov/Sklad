@@ -1,9 +1,9 @@
 // Модуль авторизации: вход, регистрация, верификация через Telegram
-import { api, saveToken, clearToken, isLoggedIn } from "./api.js?v=20261201a";
-import { sToast, openModal, closeModal } from "./app.js?v=20261201a";
+import { api, saveToken, clearToken, isLoggedIn } from "./api.js?v=20261202a";
+import { sToast, openModal, closeModal } from "./app.js?v=20261202a";
 // Код из Telegram подставляется из буфера сам — см. js/kodizbufera.js
-import { следитьЗаБуфером } from "../kodizbufera.js?v=20261201a";
-import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261201a";
+import { следитьЗаБуфером } from "../kodizbufera.js?v=20261202a";
+import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261202a";
 
 let onAuthChange = null;
 export function setAuthChangeCallback(fn) { onAuthChange = fn; }
@@ -70,7 +70,7 @@ export function openGuide() {
   img.style.cssText = "max-width:min(92vw,420px);max-height:78vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)";
   const btn = document.createElement("button");
   btn.textContent = T.close;
-  btn.style.cssText = "background:#e3c163;color:#1c2b4a;border:none;border-radius:10px;padding:10px 24px;font-weight:700;font-size:15px;cursor:pointer";
+  btn.style.cssText = "background:#DDBA5C;color:#16233B;border:none;border-radius:10px;padding:10px 24px;font-weight:700;font-size:15px;cursor:pointer";
   btn.addEventListener("click", () => ov.remove());
   ov.addEventListener("click", (e) => { if (e.target === ov) ov.remove(); });
   document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { ov.remove(); document.removeEventListener("keydown", esc); } });
@@ -83,7 +83,7 @@ function guideLink() {
   d.style.cssText = "text-align:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border,#e6e2d8)";
   const a = document.createElement("a");
   a.href = "#"; a.textContent = T.link;
-  a.style.cssText = "font-size:13px;color:var(--navy,#1c2b4a);font-weight:600;text-decoration:none";
+  a.style.cssText = "font-size:13px;color:var(--navy,#16233B);font-weight:600;text-decoration:none";
   a.addEventListener("click", (e) => { e.preventDefault(); openGuide(); });
   d.append(a);
   return d;

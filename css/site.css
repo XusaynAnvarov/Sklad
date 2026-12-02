@@ -17,7 +17,9 @@ body {
   transition: background .3s, color .3s;
 }
 
-/* ---------- CSS Tokens (light) ---------- */
+/* ---------- CSS Tokens (light) — палитра BRAND.md 2026 ----------
+   тёмно-синий #16233B · золото #C9A24A · слоновая кость #F6F1E6 ·
+   глубокий синий #0F1828 · сигнальный оранжевый #D9622B (акции, предупреждения) */
 :root {
   /* СИСТЕМНЫЕ ЭЛЕМЕНТЫ ДОЛЖНЫ ЗНАТЬ ПРО ТЕМУ.
      Выпадающий список у <select>, полосы прокрутки, стрелки у полей с
@@ -27,33 +29,33 @@ body {
      <select> при этом выглядел правильно, потому что его оформляет CSS,
      а список — нет. Одна строка лечит заодно прокрутку и поля с числом. */
   color-scheme: light;
-  --navy:      #1c2b4a;
-  --navy-d:    #141f33;
-  --navy-l:    #243558;
-  --gold:      #c9a84c;
-  --gold-l:    #e3c163;
-  --gold-d:    #a07828;
-  --accent:    #2563eb;
+  --navy:      #16233B;
+  --navy-d:    #0F1828;
+  --navy-l:    #22324F;
+  --gold:      #C9A24A;
+  --gold-l:    #DDBA5C;
+  --gold-d:    #A57A22;
+  --accent:    #D9622B;
   --radius:    16px;
   --radius-sm: 10px;
-  --shadow:    0 4px 24px rgba(28,43,74,.10);
-  --shadow-lg: 0 8px 40px rgba(28,43,74,.16);
+  --shadow:    0 4px 24px rgba(22,35,59,.10);
+  --shadow-lg: 0 8px 40px rgba(22,35,59,.16);
   --white:     #ffffff;
-  --bg:        #f0f2f8;
-  --bg2:       #e6e9f2;
-  --border:    #dde1ea;
-  --text:      #1a1f2e;
-  --muted:     #556070;   /* ≥ 4.5:1 и на белом, и на --bg */
+  --bg:        #F6F1E6;
+  --bg2:       #EDE5D3;
+  --border:    #E2D9C6;
+  --text:      #16233B;
+  --muted:     #5A6578;   /* ≥ 4.5:1 и на белом, и на --bg */
   --success:   #22c55e;
   --danger:    #ef4444;
-  --warn:      #f59e0b;
+  --warn:      #D9622B;
   /* Линии, фон под фото, статусы, движение — одна система на весь сайт */
-  --line:        rgba(16,24,40,.08);
-  --line-strong: rgba(16,24,40,.16);
-  --img-bg:      #f3f4f6;
+  --line:        rgba(22,35,59,.10);
+  --line-strong: rgba(22,35,59,.18);
+  --img-bg:      #F4F0E7;
   --ok:          #15803d;
-  --soon:        #b45309;
-  --brass:       #8a6a1f;   /* золото как текст на светлом: 5:1 */
+  --soon:        #B4501F;
+  --brass:       #7F611C;   /* золото как текст на светлом: 5,1:1 на слоновой кости, 5,8:1 на белом */
   --mono:        ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --ease:        cubic-bezier(.2,.8,.2,1);
   --t-fast:      150ms;
@@ -61,33 +63,33 @@ body {
 }
 
 /* ---------- CSS Tokens (dark) ---------- */
-/* Тёмная тема сайта — «чёрный и золото»: чистый чёрный фон, золото как главный акцент */
+/* Тёмная тема сайта — фирменная 2026: глубокий синий #0F1828, золото #C9A24A как акцент, слоновая кость — текст */
 html[data-site-theme="dark"] {
   color-scheme: dark;     /* см. :root выше — системные списки и прокрутка */
-  --navy:      #d9b45a;   /* акцент = золото (кнопки, ссылки, активные элементы) */
-  --navy-d:    #0b0b0d;
-  --navy-l:    #e8cd86;
-  --gold:      #d9b45a;
-  --gold-l:    #f0dca4;
-  --gold-d:    #a8873c;
-  --accent:    #d9b45a;
+  --navy:      #C9A24A;   /* акцент = золото (кнопки, ссылки, активные элементы) */
+  --navy-d:    #0F1828;
+  --navy-l:    #DDBA5C;
+  --gold:      #C9A24A;
+  --gold-l:    #F3E2A0;
+  --gold-d:    #A57A22;
+  --accent:    #D9622B;
   --shadow:    0 6px 26px rgba(0,0,0,.55);
   --shadow-lg: 0 14px 48px rgba(0,0,0,.7);
-  --white:     #141419;   /* поверхность карточек */
-  --bg:        #0b0b0d;   /* фон страницы — чёрный */
-  --bg2:       #1a1a20;
-  --border:    #23232b;
-  --text:      #f2f2f5;
-  --muted:     #8a8a95;
+  --white:     #16233B;   /* поверхность карточек */
+  --bg:        #0F1828;   /* фон страницы — глубокий синий */
+  --bg2:       #1B2A45;
+  --border:    #253552;
+  --text:      #F6F1E6;
+  --muted:     #A9B3C4;
   --success:   #4ade80;
   --danger:    #f87171;
-  --warn:      #fbbf24;
-  --line:        rgba(255,255,255,.08);
-  --line-strong: rgba(255,255,255,.16);
-  --img-bg:      #1b1b20;
+  --warn:      #E8834F;
+  --line:        rgba(246,241,230,.08);
+  --line-strong: rgba(246,241,230,.16);
+  --img-bg:      #18243A;
   --ok:          #4ade80;
-  --soon:        #fbbf24;
-  --brass:       #d9b45a;
+  --soon:        #E8834F;
+  --brass:       #DDBA5C;
 }
 
 /* На золотом фоне текст должен быть ТЁМНЫМ — иначе не читается.
@@ -104,10 +106,10 @@ html[data-site-theme="dark"] .btn-navy svg,
 html[data-site-theme="dark"] .btn-primary svg,
 html[data-site-theme="dark"] .btn-add-cart.available svg { color: #17140c; }
 /* «Новинка»/золотые бейджи и подчёркивания оставляем золотыми на тёмном */
-html[data-site-theme="dark"] .order-badge.final { background: rgba(217,180,90,.14); color: var(--gold-l); }
-html[data-site-theme="dark"] .btn-warehouse { background: rgba(217,180,90,.10); border-color: rgba(217,180,90,.22); }
+html[data-site-theme="dark"] .order-badge.final { background: rgba(201, 162, 74,.14); color: var(--gold-l); }
+html[data-site-theme="dark"] .btn-warehouse { background: rgba(201, 162, 74,.10); border-color: rgba(201, 162, 74,.22); }
 html[data-site-theme="dark"] .site-nav-link:hover,
-html[data-site-theme="dark"] .site-nav-link.active { background: rgba(217,180,90,.10); }
+html[data-site-theme="dark"] .site-nav-link.active { background: rgba(201, 162, 74,.10); }
 
 /* ---------- GM Loader (SVG анимированный логотип) ---------- */
 #gm-loader {
@@ -125,7 +127,7 @@ html[data-site-theme="dark"] .site-nav-link.active { background: rgba(217,180,90
   background: var(--white);
   border-bottom: 1px solid var(--border);
   position: sticky; top: 0; z-index: 100;
-  box-shadow: 0 2px 12px rgba(28,43,74,.07);
+  box-shadow: 0 2px 12px rgba(22, 35, 59,.07);
   transition: background .3s, border-color .3s;
 }
 .site-header-inner {
@@ -154,8 +156,8 @@ html[data-site-theme="dark"] .site-nav-link.active { background: rgba(217,180,90
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
   display: flex; align-items: center; gap: 8px;
 }
-.site-nav-link:hover { background: rgba(28,43,74,.06); color: var(--navy); }
-.site-nav-link.active { background: rgba(28,43,74,.06); color: var(--navy); font-weight: 500; }
+.site-nav-link:hover { background: rgba(22, 35, 59,.06); color: var(--navy); }
+.site-nav-link.active { background: rgba(22, 35, 59,.06); color: var(--navy); font-weight: 500; }
 
 .site-header-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .site-tg-link { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; color: #1c7fb0; background: rgba(34,158,217,.10); transition: background-color var(--t-fast) var(--ease); text-decoration: none; }
@@ -169,7 +171,7 @@ html[data-site-theme="dark"] .site-nav-link.active { background: rgba(217,180,90
   transition: background-color var(--t-fast) var(--ease);
 }
 .site-phone svg { color: var(--muted); flex: none; }
-.site-phone:hover { background: rgba(28,43,74,.06); }
+.site-phone:hover { background: rgba(22, 35, 59,.06); }
 html[data-site-theme="dark"] .site-phone:hover { background: rgba(255,255,255,.06); }
 @media (max-width: 1180px) {
   .site-phone { width: 36px; padding: 0; justify-content: center; border: 1px solid var(--border); }
@@ -229,7 +231,7 @@ html[data-site-theme="dark"]  .theme-toggle .icon-moon { opacity: 1;  transform:
   transition: background .12s, color .12s;
 }
 .lang-option:hover { background: var(--bg); color: var(--navy); }
-.lang-option.active { color: var(--navy); background: rgba(28,43,74,.05); }
+.lang-option.active { color: var(--navy); background: rgba(22, 35, 59,.05); }
 
 /* ---------- Основной контейнер ---------- */
 .site-main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
@@ -276,8 +278,8 @@ html[data-site-theme="dark"]  .theme-toggle .icon-moon { opacity: 1;  transform:
 
 /* ---------- Склад button (admin only) ---------- */
 .btn-warehouse {
-  background: rgba(28,43,74,.07); color: var(--navy);
-  border: 1px solid rgba(28,43,74,.15); border-radius: var(--radius-sm);
+  background: rgba(22, 35, 59,.07); color: var(--navy);
+  border: 1px solid rgba(22, 35, 59,.15); border-radius: var(--radius-sm);
   padding: 8px 14px; font-size: 0.8125rem; font-weight: 600; cursor: pointer;
   text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
@@ -298,7 +300,7 @@ html[data-site-theme="dark"] .btn-warehouse {
   font-size: 0.875rem; background: var(--white); color: var(--text);
   outline: none; transition: border-color .18s, box-shadow .18s, background .3s, color .3s;
 }
-.search-input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(28,43,74,.1); }
+.search-input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(22, 35, 59,.1); }
 .search-input::placeholder { color: var(--muted); }
 /* Запасной вариант к color-scheme (см. :root): Windows-браузеры красят
    пункты списка по этим правилам, а те, что рисуют список системно, их
@@ -370,7 +372,7 @@ select.search-input option { background: var(--white); color: var(--text); }
   font-size: 0.875rem; color: var(--text); background: var(--white);
   outline: none; transition: border-color .18s, box-shadow .18s, background .3s, color .3s; font-family: inherit;
 }
-.s-input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(28,43,74,.1); }
+.s-input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(22, 35, 59,.1); }
 .s-input::placeholder { color: var(--muted); }
 .s-hint { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
 .s-hint a { color: var(--navy); text-decoration: underline; }
@@ -402,7 +404,7 @@ select.search-input option { background: var(--white); color: var(--text); }
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .cabinet-nav-item:hover { background: var(--bg); color: var(--text); }
-.cabinet-nav-item.active { background: rgba(28,43,74,.07); color: var(--navy); font-weight: 600; }
+.cabinet-nav-item.active { background: rgba(22, 35, 59,.07); color: var(--navy); font-weight: 600; }
 .cabinet-content { flex: 1; min-width: 0; }
 .cabinet-card {
   background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
@@ -451,7 +453,7 @@ select.search-input option { background: var(--white); color: var(--text); }
 .order-badge.order     { background: rgba(37,99,235,.1); color: #1d4ed8; }
 .order-badge.pending   { background: rgba(245,158,11,.12); color: #b45309; }
 .order-badge.confirmed { background: rgba(34,197,94,.12); color: #15803d; }
-.order-badge.final     { background: rgba(28,43,74,.08); color: var(--navy); }
+.order-badge.final     { background: rgba(22, 35, 59,.08); color: var(--navy); }
 
 /* ---------- Верификация (шаги) ---------- */
 .verify-steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
@@ -462,7 +464,7 @@ select.search-input option { background: var(--white); color: var(--text); }
   transition: background .2s, border-color .2s;
 }
 .verify-step.done   { border-color: var(--success); background: rgba(34,197,94,.05); }
-.verify-step.active { border-color: var(--navy); background: rgba(28,43,74,.04); }
+.verify-step.active { border-color: var(--navy); background: rgba(22, 35, 59,.04); }
 .verify-step-num {
   width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
   background: var(--border); color: var(--muted);
@@ -662,7 +664,7 @@ html, body { min-height: 100dvh; }
   background: var(--white); color: var(--navy);
   cursor: pointer; transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
-.site-burger:hover { background: rgba(28,43,74,.06); }
+.site-burger:hover { background: rgba(22, 35, 59,.06); }
 .site-burger:active { transform: scale(.96); }
 .site-burger.open { background: var(--bg2); border-color: var(--navy); }
 .site-burger .site-burger-arrow { transition: transform .2s; }
@@ -689,7 +691,7 @@ html, body { min-height: 100dvh; }
     display: flex; flex-direction: column; align-items: stretch; gap: 6px;
     min-width: 240px; padding: 8px;
     background: var(--white); border: 1px solid var(--border);
-    border-radius: 16px; box-shadow: 0 18px 44px rgba(28,43,74,.20);
+    border-radius: 16px; box-shadow: 0 18px 44px rgba(22, 35, 59,.20);
     z-index: 120;
     /* Появляется плавно: было резкое «моргание» списка. Пока закрыт —
        visibility:hidden, чтобы по нему нельзя было случайно попасть. */
@@ -764,7 +766,7 @@ html, body { min-height: 100dvh; }
   .site-burger { padding: 0 8px; }
 }
 html[data-site-theme="dark"] .site-burger { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12); color: #e8ecf4; }
-html[data-site-theme="dark"] .site-menu { background: #141419; border-color: rgba(255,255,255,.12); }
+html[data-site-theme="dark"] .site-menu { background: #16233B; border-color: rgba(255,255,255,.12); }
 html[data-site-theme="dark"] .site-menu .site-tg-link::after,
 html[data-site-theme="dark"] .site-menu .theme-toggle::after { color: #e8ecf4; }
 
@@ -793,10 +795,10 @@ html[data-site-theme="dark"] .site-menu .theme-toggle::after { color: #e8ecf4; }
   border-bottom: 1px solid rgba(255,255,255,.80);
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
-  box-shadow: 0 10px 30px rgba(28,43,74,.08);
+  box-shadow: 0 10px 30px rgba(22, 35, 59,.08);
 }
 html[data-site-theme="dark"] .site-header {
-  background: rgba(14,14,18,.55);
+  background: rgba(15, 24, 40,.55);
   border-bottom-color: rgba(255,255,255,.10);
   box-shadow: 0 10px 30px rgba(0,0,0,.45);
 }
@@ -811,7 +813,7 @@ html[data-site-theme="dark"] .site-header {
   border: 1px solid rgba(255,255,255,.88);
   backdrop-filter: blur(18px) saturate(155%);
   -webkit-backdrop-filter: blur(18px) saturate(155%);
-  box-shadow: 0 16px 36px rgba(28,43,74,.12), inset 0 1px 0 rgba(255,255,255,.96);
+  box-shadow: 0 16px 36px rgba(22, 35, 59,.12), inset 0 1px 0 rgba(255,255,255,.96);
 }
 html[data-site-theme="dark"] .s-empty,
 html[data-site-theme="dark"] .lang-dropdown,
@@ -854,10 +856,10 @@ html[data-site-theme="dark"] .search-input:focus { background: rgba(255,255,255,
   background: none; cursor: pointer; text-align: left;
   transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
-.rail-item:hover { background: rgba(28,43,74,.05); }
+.rail-item:hover { background: rgba(22, 35, 59,.05); }
 html[data-site-theme="dark"] .rail-item:hover { background: rgba(255,255,255,.06); }
 .rail-item.active { background: rgba(201,168,76,.16); border-color: rgba(160,120,40,.30); }
-html[data-site-theme="dark"] .rail-item.active { background: rgba(217,180,90,.14); border-color: rgba(217,180,90,.30); }
+html[data-site-theme="dark"] .rail-item.active { background: rgba(201, 162, 74,.14); border-color: rgba(201, 162, 74,.30); }
 .rail-count { font-size: 0.75rem; font-weight: 500; color: var(--muted); flex: none; font-variant-numeric: tabular-nums; }
 .rail-item.active .rail-count { color: var(--brass); }
 html[data-site-theme="dark"] .rail-item.active .rail-count { color: var(--gold-l); }
@@ -894,10 +896,10 @@ html[data-site-theme="dark"] .rail-item.active .rail-count { color: var(--gold-l
 #gm-loader {
   position: fixed; inset: 0; z-index: 9999;
   display: flex; align-items: center; justify-content: center;
-  background: #eef1f7;
+  background: #F6F1E6;
   transition: opacity .45s, visibility .45s;
 }
-html[data-site-theme="dark"] #gm-loader { background: #09090b; }
+html[data-site-theme="dark"] #gm-loader { background: #0B1220; }
 #gm-loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 .gm-loader-card {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px;
@@ -905,12 +907,12 @@ html[data-site-theme="dark"] #gm-loader { background: #09090b; }
   background: #fff; border: 1px solid var(--line);
   box-shadow: 0 12px 32px rgba(16,24,40,.08);
 }
-html[data-site-theme="dark"] .gm-loader-card { background: #141419; border-color: rgba(255,255,255,.10); box-shadow: none; }
+html[data-site-theme="dark"] .gm-loader-card { background: #16233B; border-color: rgba(255,255,255,.10); box-shadow: none; }
 #gm-loader .loader-text { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
 html[data-site-theme="dark"] #gm-loader .loader-text { color: rgba(255,255,255,.55); }
 .loader-progress {
   width: 150px; height: 3px; border-radius: 3px; overflow: hidden;
-  background: rgba(28,43,74,.10); position: relative;
+  background: rgba(22, 35, 59,.10); position: relative;
 }
 html[data-site-theme="dark"] .loader-progress { background: rgba(255,255,255,.12); }
 .loader-progress::after {
@@ -931,7 +933,7 @@ html[data-site-theme="dark"] .loader-progress { background: rgba(255,255,255,.12
   .cat-rail-title { display: none; }
   .rail-item { width: auto; flex: none; margin: 0; padding: 8px 12px; }
   .site-menu { background: var(--white); border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(16,24,40,.16); }
-  html[data-site-theme="dark"] .site-menu { background: #141419; border-color: rgba(255,255,255,.12); box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+  html[data-site-theme="dark"] .site-menu { background: #16233B; border-color: rgba(255,255,255,.12); box-shadow: 0 16px 40px rgba(0,0,0,.6); }
 }
 /* Телефон: размытие — самое дорогое, что есть в CSS. Под полосой категорий
    (её листают пальцем), плашкой, поиском и бургером лежит ровный фон, и
@@ -1023,7 +1025,7 @@ html[data-site-theme="dark"] .loader-progress { background: rgba(255,255,255,.12
   border: 1px solid rgba(255,255,255,.9);
   backdrop-filter: blur(26px) saturate(160%);
   -webkit-backdrop-filter: blur(26px) saturate(160%);
-  box-shadow: 0 34px 80px rgba(28,43,74,.22), inset 0 1px 0 #fff;
+  box-shadow: 0 34px 80px rgba(22, 35, 59,.22), inset 0 1px 0 #fff;
 }
 html[data-site-theme="dark"] #mo-auth-modal .s-modal {
   background:
@@ -1161,7 +1163,7 @@ html:active-view-transition { cursor: default; }
 .gm-howto-ic {
   width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto;
   display: inline-grid; place-items: center;
-  background: var(--gold); color: #1c2b4a;
+  background: var(--gold); color: #16233B;
 }
 .gm-howto-ic svg { width: 9px; height: 9px; margin-left: 1px; }
 .site-menu > .gm-howto { border: 1px solid var(--border); text-align: left; }

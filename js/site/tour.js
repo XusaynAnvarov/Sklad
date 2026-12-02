@@ -23,7 +23,7 @@
 //  так выбрал владелец); дальше — кнопка «▶ Как заказать» в шапке.
 // ========================================================================
 
-import { markSVG, logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261201a";
+import { markSVG, logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261202a";
 const ВЕРСИЯ = "20261109t3";
 const CSS_URL = new URL(`../../css/tour.css?v=${ВЕРСИЯ}`, import.meta.url).href;
 const КЛЮЧ_СМОТРЕЛ = "gm_tour_seen";
@@ -134,7 +134,7 @@ const МЕТ = `<defs><linearGradient id="gtM" x1="0" y1="0" x2="1" y2="1"><stop
 const РИС = [
   `<svg viewBox="0 0 64 64">${МЕТ}<rect x="27" y="6" width="10" height="26" rx="3" fill="url(#gtM)"/><path d="M12 38h40a4 4 0 0 1 4 4v6a6 6 0 0 1-6 6H18a8 8 0 0 1-8-8v-6a2 2 0 0 1 2-2z" fill="url(#gtM)"/><rect x="22" y="30" width="20" height="10" rx="2" fill="#7c879a"/></svg>`,
   `<svg viewBox="0 0 64 64">${МЕТ}<circle cx="32" cy="34" r="20" fill="url(#gtM)"/><path d="M14 30Q28 6 54 18Q38 16 24 30z" fill="url(#gtG)"/><circle cx="32" cy="34" r="9" fill="#d5dae3"/></svg>`,
-  `<svg viewBox="0 0 64 64">${МЕТ}<circle cx="32" cy="32" r="22" fill="url(#gtM)"/><circle cx="32" cy="32" r="13" fill="none" stroke="#e3c163" stroke-width="4" stroke-dasharray="3 2"/><circle cx="32" cy="32" r="5" fill="#5d6779"/></svg>`,
+  `<svg viewBox="0 0 64 64">${МЕТ}<circle cx="32" cy="32" r="22" fill="url(#gtM)"/><circle cx="32" cy="32" r="13" fill="none" stroke="#DDBA5C" stroke-width="4" stroke-dasharray="3 2"/><circle cx="32" cy="32" r="5" fill="#5d6779"/></svg>`,
   `<svg viewBox="0 0 64 64">${МЕТ}<path d="M14 52L48 10l3 2L19 55z" fill="url(#gtM)"/><rect x="10" y="49" width="10" height="7" rx="2" transform="rotate(-51 15 52)" fill="url(#gtG)"/></svg>`,
   `<svg viewBox="0 0 64 64">${МЕТ}<path d="M8 40L44 12Q56 6 56 18L22 50z" fill="url(#gtM)"/><path d="M8 40L22 50L18 56L4 46z" fill="url(#gtG)"/></svg>`,
 ];
@@ -234,7 +234,7 @@ function играть(cfg, lang, opts) {
   root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", ui.tour);
   root.innerHTML = `
     <div class="gt-stage"><div class="gt-cam"><div class="gt-page"></div></div></div>
-    <div class="gt-fx" aria-hidden="true"><div class="gt-spot"></div><div class="gt-cursor"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14 8-6 1.6L10 19z" fill="#16203a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i></i></div></div>
+    <div class="gt-fx" aria-hidden="true"><div class="gt-spot"></div><div class="gt-cursor"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14 8-6 1.6L10 19z" fill="#16233B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i></i></div></div>
     <div class="gt-cap" aria-live="polite"><span class="gt-cap-n"></span><b class="gt-cap-t"></b><span class="gt-cap-d"></span></div>
     <button type="button" class="gt-skip">${экран(ui.skip)} ${IC.x}</button>
     <div class="gt-bar">
