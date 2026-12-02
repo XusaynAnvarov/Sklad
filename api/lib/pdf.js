@@ -11,14 +11,35 @@ import { снимок } from "./imgproxy.js";
 // Правило общее с браузером — один модуль на всех: js/photo.js.
 import { главноеФото } from "../../js/photo.js";
 import { поКоробкам, видКоробки, местВсего, таЖеКоробка } from "../../js/boxes.js";
+// Знак GENERAL MODERN 2026 — пути из фирменного пакета (brand/gm-2026)
+import { GM } from "../../js/shared/gm-brand.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SIGN = { yuan: "¥", usd: "$", som: "сум" };
-const ACCENT = rgb(0.486, 0.361, 1);      // #7c5cff
-const DARK = rgb(0.08, 0.08, 0.13);
-const GREY = rgb(0.42, 0.42, 0.5);
-const LINE = rgb(0.86, 0.86, 0.9);
-const ЗЕБРА = rgb(0.973, 0.976, 0.984);      // подсветка через строку в таблице
+// Цвета документов — палитра BRAND.md 2026 (было: фиолетовый акцент и чёрный)
+const hex = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
+const ACCENT = hex("#C9A24A");     // золото
+const DARK = hex("#16233B");       // тёмно-синий: текст, линии, плашки
+const GREY = hex("#5A6578");
+const LINE = hex("#E2D9C6");
+const ЗЕБРА = hex("#FBF8F1");      // подсветка через строку в таблице
+
+// Знак-щит. (x, верх) — левый верхний угол щита в координатах PDF, h — высота.
+// тёмный: на тёмно-синей плашке щит глубокого синего (BRAND.md).
+function знак(pg, x, верх, h, { тёмный = false } = {}) {
+  const s = h / 364, ox = x - 104 * s, oy = верх + 92 * s;   // щит в SVG: 104…408 × 92…456
+  const путь = (d, o, dx = 0, dy = 0) => pg.drawSvgPath(d, { x: ox + dx * s, y: oy - dy * s, scale: s, ...o });
+  путь(GM.shield, { color: тёмный ? hex("#0F1828") : DARK });
+  путь(GM.stitch, { borderColor: ACCENT, borderWidth: 7 * s, borderDashArray: [14 * s, 11 * s] });
+  путь(GM.collarL, { color: ACCENT });
+  путь(GM.collarR, { color: ACCENT });
+  const [bx, by, br] = GM.button;
+  путь(`M ${bx - br} ${by} a ${br} ${br} 0 1 0 ${2 * br} 0 a ${br} ${br} 0 1 0 ${-2 * br} 0 Z`, { color: ACCENT });
+  путь(GM.letters, { color: hex("#F6F1E6") });
+  const [nx, ny] = GM.needleAt;
+  путь(GM.needle, { color: ACCENT }, nx, ny);
+  return h * 304 / 364;   // ширина щита
+}
 
 function money(n, cur) {
   const v = Number(n) || 0;
@@ -125,7 +146,7 @@ function строкиПоШирине(текст, предел, size, шрифт
 // Одна плитка. верх — координата верхнего края; рисуем вниз.
 function нарисоватьПлитку({ pg, x, верх, сетка, поз, снимок, reg, bold }) {
   const { ширина, высотаФото, высота, плотно } = сетка;
-  const ПОДЛОЖКА = rgb(0.957, 0.965, 0.973);
+  const ПОДЛОЖКА = hex("#F4F0E7");
   const низ = верх - высота;
 
   pg.drawRectangle({ x, y: низ, width: ширина, height: высота, borderColor: LINE, borderWidth: 0.7 });
@@ -144,7 +165,7 @@ function нарисоватьПлитку({ pg, x, верх, сетка, поз,
     const т = "без фото";
     pg.drawText(т, {
       x: x + (ширина - reg.widthOfTextAtSize(т, 7)) / 2,
-      y: yФото + высотаФото / 2 - 2.5, size: 7, font: reg, color: rgb(0.68, 0.70, 0.73),
+      y: yФото + высотаФото / 2 - 2.5, size: 7, font: reg, color: hex("#9AA0AA"),
     });
   }
 
@@ -219,13 +240,14 @@ export async function buildInvoicePDF({ sale, customer, products, company = "GEN
 
   // ---------------- шапка ----------------
   function шапкаДокумента(y) {
-    T(company, M, y, 15, bold);
+    const отступ = знак(pg, M, y + 20, 34) + 11;
+    T(company, M + отступ, y, 15, bold);
     TR("№ " + String(sale.id || "").replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase(), R, y, 12, bold);
     y -= 14;
-    T("Накладная / Hisob-faktura", M, y, 8.5, reg, GREY);
+    T("Накладная / Hisob-faktura", M + отступ, y, 8.5, reg, GREY);
     TR("от " + new Date(sale.date).toLocaleDateString("ru-RU"), R, y, 9, reg, GREY);
     y -= 12;
-    линия(M, y, R, 1.2, DARK);
+    линия(M, y, R, 1.4, ACCENT);
     return y;
   }
 
@@ -292,7 +314,7 @@ export async function buildInvoicePDF({ sale, customer, products, company = "GEN
     // коробка и начинается следующая. Внутри коробки — тонкая.
     const след = позиции[i + 1];
     const граница = кол.кор !== null && след && !таЖеКоробка(поз.сырКор, след.сырКор);
-    линия(M, y, R, граница ? 0.9 : 0.4, граница ? rgb(0.55, 0.56, 0.6) : rgb(0.90, 0.90, 0.91));
+    линия(M, y, R, граница ? 0.9 : 0.4, граница ? hex("#B8AE98") : hex("#EDE5D3"));
   });
 
   // ---------------- итог ----------------
@@ -344,7 +366,7 @@ export async function buildInvoicePDF({ sale, customer, products, company = "GEN
 
   линия(M, 60, R, 0.6, LINE);
   T(company, M, 44, 9, reg, GREY);
-  TR(new Date().toLocaleString("ru-RU"), R, 44, 8.5, reg, rgb(0.62, 0.62, 0.64));
+  TR(new Date().toLocaleString("ru-RU"), R, 44, 8.5, reg, hex("#8C93A0"));
 
   return await doc.save(); // Uint8Array
 }
@@ -430,11 +452,11 @@ export async function buildSupplierOrderPDF({ items, supplier, currency = "yuan"
   function banner() {
     const bannerH = 96, bannerR = 16;
     pg.drawSvgPath(`M 0 0 H ${W} V ${bannerH - bannerR} Q ${W} ${bannerH} ${W - bannerR} ${bannerH} H ${bannerR} Q 0 ${bannerH} 0 ${bannerH - bannerR} V 0 Z`, { x: 0, y: H, color: DARK });
-    roundRect(pg, 16, H - 96 + 18, 6, 60, 3, { color: ACCENT });
-    pg.drawText(company, { x: M, y: H - 50, size: 24, font: bold, color: rgb(1, 1, 1) });
-    pg.drawText(LB.po, { x: M, y: H - 74, size: 12, font: reg, color: rgb(0.75, 0.75, 0.85) });
+    const отступ = знак(pg, M, H - 17, 62, { тёмный: true }) + 14;
+    pg.drawText(company, { x: M + отступ, y: H - 50, size: 24, font: bold, color: hex("#F6F1E6") });
+    pg.drawText(LB.po, { x: M + отступ, y: H - 74, size: 12, font: reg, color: hex("#C9CFDA") });
     const dateStr = new Date().toLocaleDateString("ru-RU");
-    PRT(LB.from + " " + dateStr, W - M, H - 50, 12, reg, rgb(0.85, 0.85, 0.92));
+    PRT(LB.from + " " + dateStr, W - M, H - 50, 12, reg, hex("#F6F1E6"));
   }
   banner();
   let y = H - 130;
@@ -560,10 +582,11 @@ export async function buildReconciliationPDF({ customer, sales, payments, compan
 
   // ---------------- страницы ----------------
   function шапка() {
-    T(company, M, H - 55, 15, bold);
+    const отступ = знак(pg, M, H - 35, 34) + 11;
+    T(company, M + отступ, H - 55, 15, bold);
     TR("от " + new Date().toLocaleDateString("ru-RU"), R, H - 55, 9.5, reg, GREY);
-    T("Акт сверки взаиморасчётов", M, H - 69, 8.5, reg, GREY);
-    линия(M, H - 81, R, 1.2, DARK);
+    T("Акт сверки взаиморасчётов", M + отступ, H - 69, 8.5, reg, GREY);
+    линия(M, H - 81, R, 1.4, ACCENT);
     y = H - 81;
   }
   function новаяСтраница() { pg = doc.addPage([W, H]); шапка(); }
@@ -609,7 +632,7 @@ export async function buildReconciliationPDF({ customer, sales, payments, compan
       if (с.оплачено) TR(с.оплачено, кол.оплR, b, 9);
       TR(с.остаток, кол.остR, b, 9, bold);
       y -= ROW;
-      линия(M, y, R, 0.4, rgb(0.90, 0.90, 0.91));
+      линия(M, y, R, 0.4, hex("#EDE5D3"));
     }
     итоги[р.cur] = р.итог;
     y -= 24;
@@ -642,7 +665,7 @@ export async function buildReconciliationPDF({ customer, sales, payments, compan
 
   линия(M, 60, R, 0.6, LINE);
   T(company, M, 44, 9, reg, GREY);
-  TR(new Date().toLocaleString("ru-RU"), R, 44, 8.5, reg, rgb(0.62, 0.62, 0.64));
+  TR(new Date().toLocaleString("ru-RU"), R, 44, 8.5, reg, hex("#8C93A0"));
 
   return await doc.save();
 }

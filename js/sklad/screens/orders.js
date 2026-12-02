@@ -4,15 +4,15 @@
 //   «Оформить»      — выдать накладную и списать товар.
 // Оформление сразу шлёт клиенту PDF накладной — раньше это умел только
 // сайт, и после подтверждения цены приходилось идти к компьютеру.
-import { el } from "../app.js?v=20261202b";
-import { icon } from "../../icons.js?v=20261202b";
-import { toast, confirmDialog, modal } from "../../ui.js?v=20261202b";
-import { fmt } from "../../fx.js?v=20261202b";
-import { issueInvoice, totalsByCur } from "../issue.js?v=20261202b";
-import { freshFirst, lastAnyMap, lastForCustomerMap, suggestPrice, priceNote } from "../../prices.js?v=20261202b";
-import { наПодтверждение, отправитьНакладную } from "../../orderconfirm.js?v=20261202b";
-import { списанные } from "../../stockcheck.js?v=20261202b";
-import { returnItems } from "../stock.js?v=20261202b";
+import { el } from "../app.js?v=20261202c";
+import { icon } from "../../icons.js?v=20261202c";
+import { toast, confirmDialog, modal } from "../../ui.js?v=20261202c";
+import { fmt } from "../../fx.js?v=20261202c";
+import { issueInvoice, totalsByCur } from "../issue.js?v=20261202c";
+import { freshFirst, lastAnyMap, lastForCustomerMap, suggestPrice, priceNote } from "../../prices.js?v=20261202c";
+import { наПодтверждение, отправитьНакладную } from "../../orderconfirm.js?v=20261202c";
+import { списанные } from "../../stockcheck.js?v=20261202c";
+import { returnItems } from "../stock.js?v=20261202c";
 
 const ЖДУТ = ["order", "pending_confirm", "confirmed"];
 // Сум первым — им торгуют каждый день, юань вторым, доллар последним.

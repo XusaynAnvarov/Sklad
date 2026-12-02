@@ -2,10 +2,10 @@
 //  Экспорт накладных в Excel (.xlsx) — скачивание на компьютер с сайта.
 //  SheetJS через CDN. Без сервера и без Telegram (всё на клиенте).
 // ========================================================================
-import { CUR } from "./fx.js?v=20261202b";
-import { thumb } from "./img.js?v=20261202b";
+import { CUR } from "./fx.js?v=20261202c";
+import { thumb } from "./img.js?v=20261202c";
 // В выгрузках показываем ГЛАВНОЕ фото товара — то же, что в списках.
-import { главноеФото } from "./photo.js?v=20261202b";
+import { главноеФото } from "./photo.js?v=20261202c";
 
 let _xlsx = null;
 async function lib() { if (!_xlsx) _xlsx = await import("https://esm.sh/xlsx@0.18.5"); return _xlsx; }
@@ -38,7 +38,7 @@ function moneyStr(o = {}) {
 export async function exportCustomerInvoice(sale, customer, products, info = {}) {
   const ExcelJS = await libExcel();
   const pmap = Object.fromEntries(products.map(p => [p.id, p]));
-  const NAVY = "FF16233B", NAVY2 = "FF22324F", GOLD = "FFD9B45A", RED = "FFB42318", GREEN = "FF067647", BD = "FFD0D5DD";
+  const NAVY = "FF16233B", NAVY2 = "FF22324F", GOLD = "FFC9A24A", RED = "FFB42318", GREEN = "FF067647", BD = "FFD8CDB6";
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet("Накладная");
   // Колонок семь: к прежним добавилось «Фото».
@@ -85,7 +85,7 @@ export async function exportCustomerInvoice(sale, customer, products, info = {})
     r.getCell(4).alignment = { horizontal: "center", vertical: "middle" };
     [5, 6].forEach(n => { r.getCell(n).numFmt = "#,##0"; r.getCell(n).alignment = { horizontal: "right", vertical: "middle" }; });
     r.getCell(7).alignment = { horizontal: "center", vertical: "middle" };
-    if (i % 2) r.eachCell(c => { c.fill = fill("FFF6F8FB"); });
+    if (i % 2) r.eachCell(c => { c.fill = fill("FFFBF8F1"); });
     вставитьСнимок(wb, ws, снимки[i], r.number);
   });
   Object.entries(byCur).forEach(([cur, v]) => {
@@ -94,7 +94,7 @@ export async function exportCustomerInvoice(sale, customer, products, info = {})
     [5, 6, 7].forEach(n => {
       const c = r.getCell(n);
       c.font = { bold: true, size: 12, color: { argb: "FFFFFFFF" } };
-      c.fill = fill("FF8F6720");
+      c.fill = fill("FF7F611C");
       c.border = box;
       c.alignment = { horizontal: n === 7 ? "center" : "right" };
     });
@@ -120,14 +120,34 @@ export async function exportCustomerInvoice(sale, customer, products, info = {})
     ws.addRow([]);
   }
   const f = ws.addRow(["", "Спасибо за покупку! GENERAL MODERN"]);
-  f.getCell(2).font = { italic: true, color: { argb: "FF667085" } };
+  f.getCell(2).font = { italic: true, color: { argb: "FF5A6578" } };
 
-  const buf = await wb.xlsx.writeBuffer();
+  const buf = await записатьСЗнаком(wb);
   const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url; a.download = `nakladnaya-${safe(customer?.name)}-${new Date(sale.date).toISOString().slice(0, 10)}.xlsx`; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+// --- Знак GENERAL MODERN 2026 в тёмно-синей шапке (A1) каждого листа ---
+// Ставится перед записью файла сразу во все листы, где A1 начинается с
+// «GENERAL MODERN»: так каждая выгрузка получает знак без правок в ней.
+// Нет картинки (офлайн, ошибка) — файл пишется как раньше, без знака.
+let _знак;
+async function записатьСЗнаком(wb) {
+  try {
+    if (_знак === undefined) _знак = await urlToDataUrl("/brand/gm-mark-on-navy.png?v=20261202c");
+    if (_знак) {
+      const id = wb.addImage({ base64: _знак.replace(/^data:[^,]*,/, ""), extension: "png" });
+      wb.worksheets.forEach((ws) => {
+        if (!String(ws.getCell("A1").value || "").startsWith("GENERAL MODERN")) return;
+        const h = Math.round((ws.getRow(1).height || 30) * 96 / 72 * 0.8);   // пункты → px, с полями
+        ws.addImage(id, { tl: { col: 0.12, row: 0.1 }, ext: { width: Math.round(h * 320 / 380), height: h }, editAs: "oneCell" });
+      });
+    }
+  } catch { }
+  return wb.xlsx.writeBuffer();
 }
 
 // --- Фото товара в листе (ExcelJS addImage) ---
@@ -207,7 +227,7 @@ export async function exportSupplierOrderExcel(items, supplier, currency, produc
   const pmap = Object.fromEntries(products.map(p => [p.id, p]));
   const sign = SIGN[currency] || currency;
   const numFmt = currency === "som" ? `#,##0" ${sign}"` : `"${sign} "#,##0.00`;
-  const NAVY = "FF16233B", HEADBLUE = "FF2F5597", ROW = "FFDDEBF7", GOLD = "FFD9B45A", BD = "FFBFC7D5";
+  const NAVY = "FF16233B", HEADBLUE = "FF22324F", ROW = "FFF6F1E6", GOLD = "FFC9A24A", BD = "FFD3C8B2";
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet((L.po || "Order").slice(0, 28));
   ws.columns = [{ width: 5 }, { width: 12 }, { width: 40 }, { width: 9 }, { width: 10 }, { width: 15 }, { width: 16 }];
@@ -247,13 +267,13 @@ export async function exportSupplierOrderExcel(items, supplier, currency, produc
   [6, 7].forEach(n => {
     const c = tr.getCell(n);
     c.font = { bold: true, size: 12, color: { argb: "FFFFFFFF" } };
-    c.fill = fill("FF8F6720");
+    c.fill = fill("FF7F611C");
     c.border = box;
     c.alignment = { horizontal: "right" };
   });
   tr.getCell(7).numFmt = numFmt;
 
-  const buf = await wb.xlsx.writeBuffer();
+  const buf = await записатьСЗнаком(wb);
   const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -276,7 +296,7 @@ export async function exportSupplierOrderExcel(items, supplier, currency, produc
 //  сумму прямо в Excel) и цвет строки по светофору.
 // ======================================================================
 const ЗАКУПКА_ЦВЕТА = {
-  "🔴": "FFFDE1E1", "🟠": "FFFDEBD6", "🟡": "FFFEF6D5", "🟢": "FFE6F4E9", "⚪": "FFF0F0F2",
+  "🔴": "FFFDE1E1", "🟠": "FFFDEBD6", "🟡": "FFFEF6D5", "🟢": "FFE6F4E9", "⚪": "FFF3EEE3",
 };
 // Экспортируется ради теста: он сверяет, что каждая колонка имеет пару
 // в строках, которые присылает агент. Иначе колонка молча пустеет.
@@ -302,7 +322,7 @@ export const ЗАКУПКА_КОЛОНКИ = [
 export async function exportPurchasePlanExcel(листы, { когда = new Date() } = {}) {
   if (!листы) throw new Error("Агент ещё не прогонялся — выгружать нечего");
   const ExcelJS = await libExcel();
-  const NAVY = "FF16233B", HEADBLUE = "FF2F5597", GOLD = "FFD9B45A", BD = "FFBFC7D5";
+  const NAVY = "FF16233B", HEADBLUE = "FF22324F", GOLD = "FFC9A24A", BD = "FFD3C8B2";
   const wb = new ExcelJS.Workbook();
   const thin = { style: "thin", color: { argb: BD } };
   const box = { top: thin, left: thin, bottom: thin, right: thin };
@@ -323,7 +343,7 @@ export async function exportPurchasePlanExcel(листы, { когда = new Dat
 
     const п = ws.addRow([подпись || ""]);
     ws.mergeCells(`A${п.number}:${последняя}${п.number}`);
-    п.getCell(1).font = { italic: true, color: { argb: "FF6B6B76" } };
+    п.getCell(1).font = { italic: true, color: { argb: "FF5A6578" } };
     п.getCell(1).alignment = { wrapText: true, vertical: "middle" };
     if ((подпись || "").length > 110) п.height = 30;
     ws.addRow([]);
@@ -343,7 +363,7 @@ export async function exportPurchasePlanExcel(листы, { когда = new Dat
     if (!строки.length) {
       const пусто = ws.addRow(["Пусто — и это хорошо: по этому листу ничего делать не нужно"]);
       ws.mergeCells(`A${пусто.number}:${последняя}${пусто.number}`);
-      пусто.getCell(1).font = { italic: true, color: { argb: "FF6B6B76" } };
+      пусто.getCell(1).font = { italic: true, color: { argb: "FF5A6578" } };
       return ws;
     }
 
@@ -375,7 +395,7 @@ export async function exportPurchasePlanExcel(листы, { когда = new Dat
     [9, 10].forEach((n) => {
       const c = итог.getCell(n);
       c.font = { bold: true, size: 12, color: { argb: "FFFFFFFF" } };
-      c.fill = fill("FF8F6720");
+      c.fill = fill("FF7F611C");
       c.border = box;
       c.alignment = { horizontal: "right" };
     });
@@ -422,7 +442,7 @@ export async function exportPurchasePlanExcel(листы, { когда = new Dat
     const пара = (имя, значение, примечание = "") => {
       const r = ws.addRow([имя, значение, примечание]);
       r.getCell(2).font = { bold: true };
-      r.getCell(3).font = { italic: true, color: { argb: "FF6B6B76" } };
+      r.getCell(3).font = { italic: true, color: { argb: "FF5A6578" } };
       r.getCell(3).alignment = { wrapText: true, vertical: "middle" };
       r.eachCell((c) => { c.border = box; });
     };
@@ -460,7 +480,7 @@ export async function exportPurchasePlanExcel(листы, { когда = new Dat
 
     раздел("Сроки поставки — посчитаны по вашим приходам");
     const ш = ws.addRow(["Поставщик", "Дней", "По скольким поставкам"]);
-    ш.eachCell((c) => { c.font = { bold: true }; c.border = box; c.fill = fill("FFEFF3F9"); });
+    ш.eachCell((c) => { c.font = { bold: true }; c.border = box; c.fill = fill("FFF6F1E6"); });
     for (const с of a.сроки || []) {
       const r = ws.addRow([с.поставщик, с.дней, с.поставок + (с.надёжно ? "" : " — мало, срок приблизительный")]);
       r.eachCell((c) => { c.border = box; });
@@ -476,7 +496,7 @@ export async function exportPurchasePlanExcel(листы, { когда = new Dat
     for (const к of ключи) пара(к, пр[к], "товаров с этой нехваткой");
   }
 
-  const buf = await wb.xlsx.writeBuffer();
+  const buf = await записатьСЗнаком(wb);
   const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -498,7 +518,7 @@ export const CI_LABELS = {
 export async function exportClientInvoiceExcel(inv, customerName, lang = "ru") {
   const ExcelJS = await libExcel();
   const L = CI_LABELS[lang] || CI_LABELS.ru;
-  const NAVY = "FF16233B", HEAD = "FF22324F", ROW = "FFF6F8FB", GOLD = "FFD9B45A", BD = "FFD0D5DD";
+  const NAVY = "FF16233B", HEAD = "FF22324F", ROW = "FFFBF8F1", GOLD = "FFC9A24A", BD = "FFD8CDB6";
   const RED = "FFB42318", GREEN = "FF067647";
   const cur0 = inv.currency || "som";
   const numFmt = cur0 === "som" ? `#,##0" ${L.som}"` : cur0 === "usd" ? '"$"#,##0.00' : '"¥ "#,##0.00';
@@ -550,7 +570,7 @@ export async function exportClientInvoiceExcel(inv, customerName, lang = "ru") {
   [5, 6].forEach(n => {
     const c = tr.getCell(n);
     c.font = { bold: true, size: 12, color: { argb: "FFFFFFFF" } };
-    c.fill = fill("FF8F6720");
+    c.fill = fill("FF7F611C");
     c.border = box;
     c.alignment = { horizontal: "right" };
   });
@@ -572,9 +592,9 @@ export async function exportClientInvoiceExcel(inv, customerName, lang = "ru") {
 
   ws.addRow([]);
   const f = ws.addRow(["", L.thanks]);
-  f.getCell(2).font = { italic: true, color: { argb: "FF667085" } };
+  f.getCell(2).font = { italic: true, color: { argb: "FF5A6578" } };
 
-  const buf = await wb.xlsx.writeBuffer();
+  const buf = await записатьСЗнаком(wb);
   const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -643,8 +663,8 @@ export async function exportStockCountSheet(products, настройки = {}) {
   const { категория = "", сФото = false, наПрогресс } = настройки;
   const ExcelJS = await libExcel();
   const список = списокДляПересчёта(products, категория);
-  const NAVY = "FF16233B", NAVY2 = "FF22324F", GOLD = "FFD9B45A";
-  const ЖЁЛТЫЙ = "FFFFF4CC", ЗЕБРА = "FFF6F8FB", BD = "FFBFC7D5";
+  const NAVY = "FF16233B", NAVY2 = "FF22324F", GOLD = "FFC9A24A";
+  const ЖЁЛТЫЙ = "FFFFF4CC", ЗЕБРА = "FFFBF8F1", BD = "FFD3C8B2";
 
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet("Пересчёт");
@@ -678,7 +698,7 @@ export async function exportStockCountSheet(products, настройки = {}) {
   ws.mergeCells("A3:" + последняя + "3");
   Object.assign(ws.getCell("A3"), {
     value: "Впишите количество в жёлтую колонку «Факт на полке». Пустую клетку склад не тронет — считать можно частями.",
-    font: { italic: true, size: 10, color: { argb: "FF667085" } },
+    font: { italic: true, size: 10, color: { argb: "FF5A6578" } },
     alignment: { horizontal: "center" },
   });
   ws.addRow([]);
@@ -753,7 +773,7 @@ export async function exportStockCountSheet(products, настройки = {}) {
   };
   ws.headerFooter = { oddFooter: "&LGENERAL MODERN · пересчёт&RСтр. &P из &N" };
 
-  const buf = await wb.xlsx.writeBuffer();
+  const buf = await записатьСЗнаком(wb);
   скачатьФайл(buf, "pereschet-" + (категория ? safe(категория) + "-" : "") + new Date().toISOString().slice(0, 10) + ".xlsx");
   return список.length;
 }
@@ -762,7 +782,7 @@ export async function exportStockCountSheet(products, настройки = {}) {
 // что стало и на сколько разошлось.
 export async function exportCountDiff(расхождения, категория = "") {
   const ExcelJS = await libExcel();
-  const NAVY = "FF16233B", NAVY2 = "FF22324F", GOLD = "FFD9B45A", BD = "FFBFC7D5";
+  const NAVY = "FF16233B", NAVY2 = "FF22324F", GOLD = "FFC9A24A", BD = "FFD3C8B2";
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet("Расхождения");
   ws.columns = [{ width: 5 }, { width: 11 }, { width: 42 }, { width: 18 }, { width: 16 }, { width: 16 }, { width: 12 }];
@@ -802,7 +822,7 @@ export async function exportCountDiff(расхождения, категория
     r.getCell(7).font = { bold: true, color: { argb: разница > 0 ? "FF067647" : "FFB42318" } };
   });
 
-  const buf = await wb.xlsx.writeBuffer();
+  const buf = await записатьСЗнаком(wb);
   скачатьФайл(buf, "rashozhdeniya-" + new Date().toISOString().slice(0, 10) + ".xlsx");
 }
 

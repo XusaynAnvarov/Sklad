@@ -23,7 +23,7 @@
 //  так выбрал владелец); дальше — кнопка «▶ Как заказать» в шапке.
 // ========================================================================
 
-import { markSVG, logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261202b";
+import { markSVG, logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261202c";
 const ВЕРСИЯ = "20261109t3";
 const CSS_URL = new URL(`../../css/tour.css?v=${ВЕРСИЯ}`, import.meta.url).href;
 const КЛЮЧ_СМОТРЕЛ = "gm_tour_seen";

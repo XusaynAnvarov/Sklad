@@ -2,18 +2,18 @@
 //  ОТЧЁТЫ: итоги, диаграммы (месяцы · категории · сезоны · топ-полосы),
 //  сезонность товаров, советы, топ товаров/клиентов, долги и оборот.
 // ========================================================================
-import { el, modal, select } from "../ui.js?v=20261202b";
-import { curStr, toUSD } from "../fx.js?v=20261202b";
-import { SEASON_LABEL, matchPeriod, buildPeriodOptions, monthsWithData, monthKey, monthShort, seasonOf } from "../period.js?v=20261202b";
-import { loadRules, aggregate, itemRevenueUSD, itemProfitUSD, ruleFor, ruleText, ruleGroups } from "../profit.js?v=20261202b";
-import { debtByCur, onlyPositive } from "../debt.js?v=20261202b";
-import { barChart, donutChart, hBars, seasonChart, miniSeason, noData } from "../charts.js?v=20261202b";
-import { buildAdvice } from "../advice.js?v=20261202b";
-import { placeholder } from "./products.js?v=20261202b";
-import { icon } from "../icons.js?v=20261202b";
-import { thumb } from "../img.js?v=20261202b";
-import { byMethod, methodText } from "../payment.js?v=20261202b";
-import { isShop } from "../purchase.js?v=20261202b";
+import { el, modal, select } from "../ui.js?v=20261202c";
+import { curStr, toUSD } from "../fx.js?v=20261202c";
+import { SEASON_LABEL, matchPeriod, buildPeriodOptions, monthsWithData, monthKey, monthShort, seasonOf } from "../period.js?v=20261202c";
+import { loadRules, aggregate, itemRevenueUSD, itemProfitUSD, ruleFor, ruleText, ruleGroups } from "../profit.js?v=20261202c";
+import { debtByCur, onlyPositive } from "../debt.js?v=20261202c";
+import { barChart, donutChart, hBars, seasonChart, miniSeason, noData } from "../charts.js?v=20261202c";
+import { buildAdvice } from "../advice.js?v=20261202c";
+import { placeholder } from "./products.js?v=20261202c";
+import { icon } from "../icons.js?v=20261202c";
+import { thumb } from "../img.js?v=20261202c";
+import { byMethod, methodText } from "../payment.js?v=20261202c";
+import { isShop } from "../purchase.js?v=20261202c";
 
 const usd = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("ru-RU");
 
