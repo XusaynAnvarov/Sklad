@@ -3,8 +3,8 @@
 //  (для клиентов). Оба живут внутри Telegram и одинаково ведут себя на
 //  компьютере: там окно Telegram узкое, и его нужно уметь развернуть.
 // ========================================================================
-import { el } from "./el.js?v=20261202d";
-import { icon } from "./icons.js?v=20261202d";
+import { el } from "./el.js?v=20261202e";
+import { icon } from "./icons.js?v=20261202e";
 
 const TG = () => (window.Telegram && window.Telegram.WebApp) || null;
 

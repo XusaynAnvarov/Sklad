@@ -12,11 +12,11 @@
 //  Сервер — api/admin/agents.js и api/admin/agents-report.js.
 //  Оформление — css/agents.css, только существующие токены темы.
 // ========================================================================
-import { el, toast, modal, confirmDialog, select, input, field } from "../ui.js?v=20261202d";
-import { icon } from "../icons.js?v=20261202d";
-import { authHeaders } from "../db.js?v=20261202d";
-import { thumb } from "../img.js?v=20261202d";
-import { вТекст, ДЛИНА_МАКС } from "../post-text.js?v=20261202d";
+import { el, toast, modal, confirmDialog, select, input, field } from "../ui.js?v=20261202e";
+import { icon } from "../icons.js?v=20261202e";
+import { authHeaders } from "../db.js?v=20261202e";
+import { thumb } from "../img.js?v=20261202e";
+import { вТекст, ДЛИНА_МАКС } from "../post-text.js?v=20261202e";
 
 const API = "/api/admin/agents";
 const API_СВЕДЕНИЯ = "/api/admin/facts";
@@ -488,7 +488,7 @@ export default async function render(page, ctx) {
             const к = e.currentTarget;
             к.disabled = true; к.textContent = "Собираю…";
             try {
-              const { exportPurchasePlanExcel } = await import("../xlsx-export.js?v=20261202d");
+              const { exportPurchasePlanExcel } = await import("../xlsx-export.js?v=20261202e");
               await exportPurchasePlanExcel(сЛистами.details.листы, { когда: new Date(сЛистами.started_at) });
               toast("Файл собран");
             } catch (err) {

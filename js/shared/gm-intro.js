@@ -12,10 +12,10 @@
 //  и поздние анимации не перебивают ранние. Двигаются только transform,
 //  opacity и stroke-dashoffset. Любая ошибка — ролик убирается, сайт виден.
 // ========================================================================
-import { GM, logoHTML, markLayers, ensureLogoCss } from "./gm-brand.js?v=20261202d";
-import { деталь } from "../site/parts.js?v=20261202d";
+import { GM, logoHTML, markLayers, ensureLogoCss } from "./gm-brand.js?v=20261202e";
+import { деталь } from "../site/parts.js?v=20261202e";
 
-const CSS_URL = new URL("../../css/gm-intro.css?v=20261202d", import.meta.url).href;
+const CSS_URL = new URL("../../css/gm-intro.css?v=20261202e", import.meta.url).href;
 const ПОЛЁТ = "cubic-bezier(.2,.8,.2,1)", ШЛЁП = "cubic-bezier(.34,1.56,.64,1)";
 const РАЗГОН = "cubic-bezier(.55,0,.85,.35)", FLIP_EASE = "cubic-bezier(.65,0,.2,1)";
 const НИТЬ = 846;   // длина контура строчки в единицах знака (512)

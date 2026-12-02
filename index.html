@@ -5,7 +5,25 @@
   <!-- Версия кода. Читается из САМОЙ страницы: служебный работник (sw.js)
        подменяет адреса файлов, и версию из адреса модуля брать нельзя —
        оттуда приходит имя кэша, а не версия сборки. -->
-  <meta name="gm-build" content="20261202d" />
+  <meta name="gm-build" content="20261202e" />
+  <script>
+  /* Сторож устаревшего кода. Страница (HTML) приходит всегда свежей, а модули
+     может подсунуть старый service worker из прошлых выкладок (так 02.12 склад
+     на телефоне показал старый загрузчик: SW v294 тянул ?v=sklad-v294).
+     Главный модуль ставит window.GM_JS_BUILD; не совпал с меткой gm-build —
+     один раз за сессию удаляем service worker и кэш и перезагружаем. */
+  addEventListener("load", function () { setTimeout(function () { try {
+    var m = document.querySelector('meta[name="gm-build"]'), нужна = m && m.content;
+    if (!нужна || window.GM_JS_BUILD === нужна) return;
+    if (sessionStorage.getItem("gm_stale_fix") === нужна) return;
+    sessionStorage.setItem("gm_stale_fix", нужна);
+    var дальше = function () { location.reload(); };
+    Promise.all([
+      navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : 0,
+      window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0
+    ]).then(дальше, дальше);
+  } catch (e) { } }, 1500); });
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Швейные запчасти — запчасти для швейных машин в Узбекистане | GENERAL MODERN</title>
   <meta name="description" content="Швейные запчасти и принадлежности для промышленных и бытовых швейных машин и оверлоков: лапки, иглы, челноки, шпульные колпачки, петлители, ножи. Фото, коды, наличие, заказ онлайн. Tikuv mashinasi ehtiyot qismlari." />
@@ -34,12 +52,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="css/site.css?v=20261202d" />
+  <link rel="stylesheet" href="css/site.css?v=20261202e" />
   <!-- GlassOS: витрина, карточка товара, поиск, окно входа и ячейки кода.
        Подключается после site.css и уточняет его. -->
-  <link rel="stylesheet" href="css/glassos-site.css?v=20261202d" />
-  <link rel="stylesheet" href="css/fulfillment-site.css?v=20261202d" />
-  <link rel="stylesheet" href="css/cabinet.css?v=20261202d" />
+  <link rel="stylesheet" href="css/glassos-site.css?v=20261202e" />
+  <link rel="stylesheet" href="css/fulfillment-site.css?v=20261202e" />
+  <link rel="stylesheet" href="css/cabinet.css?v=20261202e" />
 </head>
 <body>
 
@@ -83,7 +101,7 @@
 </noscript>
 
 <script type="module">
-  import { boot } from "./js/site/app.js?v=20261202d";
+  import { boot } from "./js/site/app.js?v=20261202e";
   boot();
 </script>
 </body>

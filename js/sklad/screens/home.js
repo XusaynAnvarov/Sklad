@@ -1,12 +1,12 @@
 // Главная: три числа, ради которых чаще всего заходят, и крупные действия.
-import { el, go } from "../app.js?v=20261202d";
-import { icon } from "../../icons.js?v=20261202d";
-import { matchPeriod } from "../../period.js?v=20261202d";
-import { loadRules, aggregate } from "../../profit.js?v=20261202d";
-import { curStr } from "../../fx.js?v=20261202d";
-import { toast } from "../../ui.js?v=20261202d";
-import { debtByCur, onlyPositive } from "../../debt.js?v=20261202d";
-import { findProblems } from "../../stockcheck.js?v=20261202d";
+import { el, go } from "../app.js?v=20261202e";
+import { icon } from "../../icons.js?v=20261202e";
+import { matchPeriod } from "../../period.js?v=20261202e";
+import { loadRules, aggregate } from "../../profit.js?v=20261202e";
+import { curStr } from "../../fx.js?v=20261202e";
+import { toast } from "../../ui.js?v=20261202e";
+import { debtByCur, onlyPositive } from "../../debt.js?v=20261202e";
+import { findProblems } from "../../stockcheck.js?v=20261202e";
 
 const usd = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("ru-RU");
 

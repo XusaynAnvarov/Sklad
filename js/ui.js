@@ -2,11 +2,11 @@
 //  UI-ХЕЛПЕРЫ: создание элементов, тосты, модалки, диалоги, анимации
 // ========================================================================
 // img.js ничего не импортирует, поэтому круга зависимостей не возникает.
-import { full } from "./img.js?v=20261202d";
-import { markSVG } from "./shared/gm-brand.js?v=20261202d";
+import { full } from "./img.js?v=20261202e";
+import { markSVG } from "./shared/gm-brand.js?v=20261202e";
 // Пружина, бросок, сопротивление на краю и ведение пальцем — js/spring.js.
 // Там только расчёт, он проверяется тестом _tools/tests/t-spring.mjs.
-import { пустить, проекция, резинка, вести } from "./spring.js?v=20261202d";
+import { пустить, проекция, резинка, вести } from "./spring.js?v=20261202e";
 
 // Краткое создание элемента: el("div.card", {onclick}, [children])
 export function el(tag, props = {}, children = []) {

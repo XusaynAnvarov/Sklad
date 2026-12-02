@@ -1,19 +1,22 @@
 // SPA-роутер публичного сайта: шапка, темы, языки, панель
-import { isLoggedIn, clearToken as _clearToken, saveToken as _saveToken, api } from "./api.js?v=20261202d";
-import { renderCatalog } from "./catalog.js?v=20261202d";
-import { renderVideos } from "./videos.js?v=20261202d";
-import { renderCabinet } from "./cabinet.js?v=20261202d";
-import { renderAdminPanel } from "./admin-panel.js?v=20261202d";
-import { renderOrder } from "./order.js?v=20261202d";
-import { setAuthChangeCallback, openLogin, logout as _logout, pendingAuth, clearPendingAuth } from "./auth.js?v=20261202d";
-import { сменитьТемуВолной, безПереходов } from "../temavolna.js?v=20261202d";
-import { обновитьЕслиУстарело } from "../version.js?v=20261202d";
-import { отметитьВизит, уведомлениеОДанных } from "./visit.js?v=20261202d";
+import { isLoggedIn, clearToken as _clearToken, saveToken as _saveToken, api } from "./api.js?v=20261202e";
+import { renderCatalog } from "./catalog.js?v=20261202e";
+import { renderVideos } from "./videos.js?v=20261202e";
+import { renderCabinet } from "./cabinet.js?v=20261202e";
+import { renderAdminPanel } from "./admin-panel.js?v=20261202e";
+import { renderOrder } from "./order.js?v=20261202e";
+import { setAuthChangeCallback, openLogin, logout as _logout, pendingAuth, clearPendingAuth } from "./auth.js?v=20261202e";
+import { сменитьТемуВолной, безПереходов } from "../temavolna.js?v=20261202e";
+import { обновитьЕслиУстарело } from "../version.js?v=20261202e";
+import { отметитьВизит, уведомлениеОДанных } from "./visit.js?v=20261202e";
 // Экскурсия по сайту: приглашение новым посетителям и кнопка «▶ Как заказать»
-import { maybeInviteTour, openTour } from "./tour.js?v=20261202d";
+import { maybeInviteTour, openTour } from "./tour.js?v=20261202e";
 // Короткий ролик при входе (js/site/intro.js) — новым посетителям
-import { maybeShowIntro } from "./intro.js?v=20261202d";
-import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261202d";
+import { maybeShowIntro } from "./intro.js?v=20261202e";
+import { logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261202e";
+
+// Метка версии кода — её сверяет сторож в HTML (устаревший модуль от старого SW).
+window.GM_JS_BUILD = "20261202e";
 // Кнопка «▶ Как заказать» видна, пока владелец не выключил её в складе
 export function кнопкаКакЗаказать() { try { const c = JSON.parse(localStorage.getItem("gm_intro_cfg2") || localStorage.getItem("gm_intro_cfg") || "null"); return !c || c.howto_button !== false; } catch { return true; } }
 
@@ -797,7 +800,7 @@ function startSessionWatch() {
 // Без него сайт держал старый JS (nginx отдаёт .js с Cache-Control: immutable на 7 дней).
 const _isTGWebApp = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
 if (!_isTGWebApp && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=300", { updateViaCache: "none" }).catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=301", { updateViaCache: "none" }).catch(() => {}));
   // когда активируется новый SW — страница сама перезагружается со свежим кодом.
   // Только при ОБНОВЛЕНИИ: на самом первом визите работника ещё не было, и
   // clients.claim() тоже вызывает controllerchange — страница и так свежая,

@@ -1,9 +1,9 @@
 // ========================================================================
 //  СТРАНИЦА «КЛИЕНТЫ САЙТА» — просмотр, удаление, блок/разблок
 // ========================================================================
-import { el, toast, confirmDialog } from "../ui.js?v=20261202d";
-import { icon } from "../icons.js?v=20261202d";
-import { authHeaders } from "../db.js?v=20261202d";
+import { el, toast, confirmDialog } from "../ui.js?v=20261202e";
+import { icon } from "../icons.js?v=20261202e";
+import { authHeaders } from "../db.js?v=20261202e";
 
 const BASE = "/api/admin";
 

@@ -5,7 +5,25 @@
   <!-- Версия кода. Читается из САМОЙ страницы: служебный работник (sw.js)
        подменяет адреса файлов, и версию из адреса модуля брать нельзя —
        оттуда приходит имя кэша, а не версия сборки. -->
-  <meta name="gm-build" content="20261202d" />
+  <meta name="gm-build" content="20261202e" />
+  <script>
+  /* Сторож устаревшего кода. Страница (HTML) приходит всегда свежей, а модули
+     может подсунуть старый service worker из прошлых выкладок (так 02.12 склад
+     на телефоне показал старый загрузчик: SW v294 тянул ?v=sklad-v294).
+     Главный модуль ставит window.GM_JS_BUILD; не совпал с меткой gm-build —
+     один раз за сессию удаляем service worker и кэш и перезагружаем. */
+  addEventListener("load", function () { setTimeout(function () { try {
+    var m = document.querySelector('meta[name="gm-build"]'), нужна = m && m.content;
+    if (!нужна || window.GM_JS_BUILD === нужна) return;
+    if (sessionStorage.getItem("gm_stale_fix") === нужна) return;
+    sessionStorage.setItem("gm_stale_fix", нужна);
+    var дальше = function () { location.reload(); };
+    Promise.all([
+      navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : 0,
+      window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0
+    ]).then(дальше, дальше);
+  } catch (e) { } }, 1500); });
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex,nofollow" />
   <title>Мой Склад</title>
@@ -23,13 +41,13 @@
   <!-- Тема ставится до отрисовки, иначе страница мигнёт чужим цветом.
        Повторяет initTheme() из js/effects.js — менять их нужно вместе. -->
   <script>try{if(!localStorage.getItem("sklad_theme_v3")){localStorage.setItem("sklad_theme","light");localStorage.setItem("sklad_theme_v2","1");localStorage.setItem("sklad_theme_v3","1");}}catch(e){}document.documentElement.setAttribute("data-theme", localStorage.getItem("sklad_theme") || "light");</script>
-  <link rel="stylesheet" href="css/theme.css?v=20261202d" />
+  <link rel="stylesheet" href="css/theme.css?v=20261202e" />
   <!-- GlassOS: слой премиального стекла и движения ПОВЕРХ темы.
        Подключён последним — иначе его уточнения перебивались бы темой.
        Откат редизайна = убрать эту одну строку. -->
-  <link rel="stylesheet" href="css/glassos.css?v=20261202d" />
-  <link rel="stylesheet" href="css/fulfillment.css?v=20261202d" />
-  <link rel="stylesheet" href="css/agents.css?v=20261202d" />
+  <link rel="stylesheet" href="css/glassos.css?v=20261202e" />
+  <link rel="stylesheet" href="css/fulfillment.css?v=20261202e" />
+  <link rel="stylesheet" href="css/agents.css?v=20261202e" />
 </head>
 <body>
   <!-- Кнопки-гамбургера больше нет: на телефоне разделы живут в нижнем
@@ -50,7 +68,7 @@
       </svg>
       <p>Загрузка…</p></div></div>
   </div>
-  <script src="config.js?v=20261202d"></script>
-  <script type="module" src="js/app.js?v=20261202d"></script>
+  <script src="config.js?v=20261202e"></script>
+  <script type="module" src="js/app.js?v=20261202e"></script>
 </body>
 </html>
