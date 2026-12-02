@@ -230,7 +230,7 @@ select.inp option,select option{background:var(--panel);color:var(--text);}
 .gradtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .pill-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);}
 .pill-tabs button{padding:8px 16px;border-radius:8px;border:none;background:none;color:var(--muted);cursor:pointer;font-size: 0.8125rem;font-weight:600;transition:.2s;}
-.pill-tabs button.active{background:var(--grad);color:#fff;}
+.pill-tabs button.active{background:var(--grad);color:#17140c;}   /* на золоте — тёмный текст (белый давал 2,4:1) */
 .hint{font-size: 0.75rem;color:var(--muted);margin-top:-6px;margin-bottom:12px;}
 .last-price{font-size: 0.75rem;color:#F3E2A0;background:rgba(201, 162, 74,.1);padding:3px 8px;border-radius:8px;white-space:nowrap;}
 
