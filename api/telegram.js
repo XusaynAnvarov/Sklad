@@ -243,7 +243,7 @@ export default async function handler(req, res) {
       const bytes = await buildInvoicePDF({ sale, customer, products, status: cd.status, debt: cd.debt });
       const fd = new FormData();
       fd.append("chat_id", String(chat_id));
-      fd.append("caption", text || `🧾 Ваша накладная · ${new Date(sale.date).toLocaleDateString("ru-RU")}`);
+      fd.append("caption", text || `🧾 Накладная от ${new Date(sale.date).toLocaleDateString("ru-RU")} · GENERAL MODERN`);
       fd.append("document", new Blob([bytes], { type: "application/pdf" }), `nakladnaya-${new Date(sale.date).toISOString().slice(0, 10)}.pdf`);
       const j = await tgForm(capi("sendDocument"), () => fd);
       if (!j.ok) throw new Error(j.description || "sendDocument error");
@@ -268,7 +268,7 @@ export default async function handler(req, res) {
       const byCur = {};
       items.forEach(it => { const c = it.currency || sale.currency; byCur[c] = (byCur[c] || 0) + it.qty * it.unit_price; });
       const totals = Object.entries(byCur).map(([c, v]) => `${v} ${sign[c] || c}`).join(" + ") || "—";
-      const txt = `🧾 Ваш заказ готов к подтверждению:\n\n${lines.join("\n")}\n\n💰 Итого: ${totals}\n\nПодтвердите заказ:`;
+      const txt = `📦 Заказ готов к подтверждению\n\n${lines.join("\n")}\n\nИтого: ${totals}\n\nПроверьте позиции и подтвердите заказ кнопкой ниже.`;
       const j = await tgJson(capi("sendMessage"), { chat_id, text: txt, reply_markup: { inline_keyboard: [[
         { text: "✅ Подтвердить", callback_data: "ocf:" + sid },
         { text: "❌ Отказаться", callback_data: "ocd:" + sid },

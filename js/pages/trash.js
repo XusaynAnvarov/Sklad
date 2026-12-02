@@ -2,9 +2,9 @@
 //  КОРЗИНА — удалённые товары/клиенты/накладные/приходы/оплаты.
 //  Удаление сначала кладёт копию сюда → можно посмотреть, восстановить или стереть.
 // ========================================================================
-import { el, toast, confirmDialog, modal, showLoader, hideLoader } from "../ui.js?v=20261202c";
-import { fmt } from "../fx.js?v=20261202c";
-import { icon } from "../icons.js?v=20261202c";
+import { el, toast, confirmDialog, modal, showLoader, hideLoader } from "../ui.js?v=20261202d";
+import { fmt } from "../fx.js?v=20261202d";
+import { icon } from "../icons.js?v=20261202d";
 
 const ENTITY_RU = { products: "Товар", customers: "Клиент", sales: "Накладная", purchases: "Приход", payments: "Оплата" };
 

@@ -229,14 +229,14 @@ export async function этапыДляНакладных(sales) {
 // Сбой Telegram этап не откатывает — он уже сохранён.
 const ТЕКСТ = {
   packed: {
-    ru: (n, d) => `📦 Ваш заказ № ${n} от ${d} собран и проверен. Скоро передадим его на отправку.`,
-    uz: (n, d) => `📦 ${d} sanadagi № ${n} buyurtmangiz yig‘ildi va tekshirildi. Tez orada jo‘natamiz.`,
-    en: (n, d) => `📦 Your order No. ${n} of ${d} has been packed and checked. It will be handed over for shipping soon.`,
+    ru: (n, d) => `📦 Заказ № ${n} от ${d} собран и проверен.\nСкоро передадим его на отправку.`,
+    uz: (n, d) => `📦 ${d} sanadagi № ${n} buyurtma yig‘ildi va tekshirildi.\nTez orada jo‘natamiz.`,
+    en: (n, d) => `📦 Order No. ${n} of ${d} is packed and checked.\nWe will hand it over for shipping soon.`,
   },
   shipped: {
-    ru: (n, d) => `🚚 Ваш заказ № ${n} от ${d} отправлен.`,
-    uz: (n, d) => `🚚 ${d} sanadagi № ${n} buyurtmangiz jo‘natildi.`,
-    en: (n, d) => `🚚 Your order No. ${n} of ${d} has been shipped.`,
+    ru: (n, d) => `🚚 Заказ № ${n} от ${d} отправлен.`,
+    uz: (n, d) => `🚚 ${d} sanadagi № ${n} buyurtma jo‘natildi.`,
+    en: (n, d) => `🚚 Order No. ${n} of ${d} has been shipped.`,
   },
   carrier: { ru: "Перевозчик", uz: "Tashuvchi", en: "Carrier" },
   tracking: { ru: "Номер накладной", uz: "Yuk xati raqami", en: "Tracking number" },

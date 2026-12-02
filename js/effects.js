@@ -3,8 +3,8 @@
 //  Используется и в админке, и в каталоге.
 // ========================================================================
 
-import { iconSvg } from "./icons.js?v=20261202c";
-import { сменитьТемуВолной, безПереходов } from "./temavolna.js?v=20261202c";
+import { iconSvg } from "./icons.js?v=20261202d";
+import { сменитьТемуВолной, безПереходов } from "./temavolna.js?v=20261202d";
 
 const THEME_KEY = "sklad_theme";
 

@@ -15,9 +15,9 @@ const ADMIN_CHAT = process.env.ADMIN_CHAT_ID;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const OK_MSG = {
-  ru: "✅ Заказ принят! Он передан администратору и проверяется. Когда накладная будет готова — мы вас уведомим.",
-  uz: "✅ Buyurtma qabul qilindi! U administratorga yuborildi va tekshirilmoqda. Nakladnoy tayyor bo‘lganda — xabar beramiz.",
-  en: "✅ Order received! It has been sent to the administrator and is being reviewed. We will notify you when the invoice is ready.",
+  ru: "📦 Заказ принят и передан менеджеру на проверку.\nКогда накладная будет готова, мы пришлём уведомление.",
+  uz: "📦 Buyurtma qabul qilindi va menejerga tekshirish uchun yuborildi.\nNakladnoy tayyor bo‘lganda xabar beramiz.",
+  en: "📦 Order received and passed to a manager for review.\nWe will notify you when the invoice is ready.",
 };
 
 async function tgSend(token, chatId, text) {

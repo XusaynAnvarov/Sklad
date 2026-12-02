@@ -36,7 +36,7 @@ export async function отправитьНакладнуюPDF(token, chatId, sal
   const bytes = await buildInvoicePDF({ sale, customer, products, status, debt });
   const fd = new FormData();
   fd.append("chat_id", String(chatId));
-  fd.append("caption", cap || `🧾 ${датаНакладной(sale.date)}`);
+  fd.append("caption", cap || `🧾 Накладная от ${датаНакладной(sale.date)} · GENERAL MODERN`);
   fd.append("document", new Blob([bytes], { type: "application/pdf" }), `nakladnaya-${new Date(sale.date).toISOString().slice(0, 10)}.pdf`);
   const r = await fetch(api("sendDocument"), { method: "POST", body: fd });
   return r.ok;

@@ -39,7 +39,7 @@ export default async function handler(req, res) {
     }
 
     const code = выдатьКод(cid, п.phone, chat);
-    const text = `🔐 Код для смены номера в кабинете generalmodern.uz:\n\n\`${code}\`\n\n👆 Нажмите на код — он скопируется.\n\nДействует 5 минут. Если это не вы — ничего не вводите и никому не сообщайте код.`;
+    const text = `🔐 GENERAL MODERN · код для смены номера в кабинете\n\n\`${code}\`\n\nНажмите на код — он скопируется.\nДействует 5 минут. Если это не вы — ничего не вводите и никому не сообщайте код.`;
     let ушло = false;
     try {
       const r = await fetch(`https://api.telegram.org/bot${CLIENT_TOKEN}/sendMessage`, {

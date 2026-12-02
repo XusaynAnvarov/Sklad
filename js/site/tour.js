@@ -23,7 +23,7 @@
 //  так выбрал владелец); дальше — кнопка «▶ Как заказать» в шапке.
 // ========================================================================
 
-import { markSVG, logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261202c";
+import { markSVG, logoHTML, ensureLogoCss } from "../shared/gm-brand.js?v=20261202d";
 const ВЕРСИЯ = "20261109t3";
 const CSS_URL = new URL(`../../css/tour.css?v=${ВЕРСИЯ}`, import.meta.url).href;
 const КЛЮЧ_СМОТРЕЛ = "gm_tour_seen";
@@ -648,11 +648,11 @@ const СЦЕНЫ = {
     ctx.click(".gt-cont", t + 600, () => { page.querySelector(".gt-f1").hidden = true; page.querySelector(".gt-f2").hidden = false; });
     t += 1300;
     ctx.mark(".gt-phone", "show", t);
-    сообщение(ctx, "👋 Добро пожаловать!<br>Чтобы найти вас в системе, поделитесь номером телефона.", { t: t + 500 });
+    сообщение(ctx, "GENERAL MODERN<br>Детали для шитья. Одежда для работы.<br><br>Чтобы найти вас среди клиентов, поделитесь номером телефона — кнопка внизу.", { t: t + 500 });
     ctx.at(t + 500, () => { const kb = page.querySelector(".gt-ph-kb"); if (kb) kb.innerHTML = `<span class="gt-kb-b gt-share">📱 Поделиться номером</span>`; });
     ctx.click(".gt-share", t + 1900, () => { page.querySelector(".gt-ph-kb").innerHTML = ""; });
     сообщение(ctx, "📱 +998 90 000 00 00", { я: true, t: t + 2100 });
-    сообщение(ctx, "✅ Номер подтверждён!", { t: t + 2700, кнопки: ["🔐 Задать пароль на сайте"] });
+    сообщение(ctx, "✅ Номер подтверждён.", { t: t + 2700, кнопки: ["🔐 Задать пароль на сайте"] });
     ctx.at(t + 2900, () => { ["gt-v1", "gt-v2"].forEach(c => { const v = page.querySelector("." + c); v?.classList.remove("active"); v?.classList.add("done"); }); page.querySelector(".gt-v3")?.classList.add("active"); });
     ctx.mark(".gt-phone", "show", t + 3600, false);
     ctx.at(t + 3800, () => { page.querySelector(".gt-pass").hidden = false; });
@@ -712,7 +712,7 @@ const СЦЕНЫ = {
     const товары = изКат(ctx, перваяКат(ctx, 1), 4);
     page.innerHTML = `<div class="gt-split"><div class="gt-side-note"><span class="gt-kicker">Telegram</span><h3>@generalmodernbot</h3><p>🛒 Заказать товары · 🌐 Каталог товаров · 💰 Мой оборот и долг · 🧾 Мои накладные</p></div>${телефонБот("мини-приложение")}</div>`;
     ctx.mark(".gt-phone", "show", 200);
-    сообщение(ctx, "Здравствуйте, Демо! 👋 Выберите:", { t: 500, кнопки: ["🛒 Заказать товары", "🌐 Каталог товаров", "💰 Мой оборот и долг", "🧾 Мои накладные"] });
+    сообщение(ctx, "Здравствуйте, Демо.<br>GENERAL MODERN — детали для шитья и одежда для работы.<br><br>Выберите раздел:", { t: 500, кнопки: ["🛒 Заказать товары", "🌐 Каталог товаров", "💰 Мой оборот и долг", "🧾 Мои накладные"] });
     ctx.click(".gt-msg-btns span", 1900, () => {
       const app = page.querySelector(".gt-ph-msgs");
       app.innerHTML = `<div class="gt-app"><input class="gt-app-s" placeholder="Название или артикул…" readonly>${товары.map((p, i) => `<div class="gt-app-c" data-i="${i}"><div class="gt-app-ph">${картинка(p, 160)}</div><div class="gt-app-b"><b>${экран(p.name)}</b><small>${экран(p.code)} · <span class="ok">Есть в наличии</span></small><div class="gt-app-r"><span class="gt-st"><i>−</i><b>1</b><i class="pl">+</i></span><span class="gt-app-add">В корзину</span></div></div></div>`).join("")}</div>`;
@@ -732,7 +732,7 @@ const СЦЕНЫ = {
       page.querySelector(".gt-ph-kb").innerHTML = `<span class="gt-app-bar gt-app-send">Отправить заказ</span>`;
     });
     ctx.click(".gt-app-send", 10300, () => { page.querySelector(".gt-ph-msgs").innerHTML = ""; page.querySelector(".gt-ph-kb").innerHTML = ""; });
-    сообщение(ctx, "✅ Заказ принят! Он передан администратору и проверяется. Когда накладная будет готова — мы вас уведомим.", { t: 10600 });
+    сообщение(ctx, "📦 Заказ принят и передан менеджеру на проверку.<br>Когда накладная будет готова, мы пришлём уведомление.", { t: 10600 });
     ctx.end(12600);
   },
 
@@ -750,7 +750,7 @@ const СЦЕНЫ = {
     ctx.click(".gt-ask", 4000);
     ф([1, 4200]);
     ctx.mark(".gt-phone", "show", 4300);
-    сообщение(ctx, `🧾 Ваш заказ готов к подтверждению:<br>${т.map((p, i) => `${i + 1}. ${экран(p.name)} — ${[2, 3, 10][i]} × ${ц}`).join("<br>")}<br>💰 Итого: ${ц}<br>Подтвердите заказ:`, { t: 4700, кнопки: ["✅ Подтвердить", "❌ Отказаться"] });
+    сообщение(ctx, `📦 Заказ готов к подтверждению<br><br>${т.map((p, i) => `${i + 1}. ${экран(p.name)} — ${[2, 3, 10][i]} × ${ц}`).join("<br>")}<br><br>Итого: ${ц}<br><br>Проверьте позиции и подтвердите заказ кнопкой ниже.`, { t: 4700, кнопки: ["✅ Подтвердить", "❌ Отказаться"] });
     // правка в приложении «Мои заказы»
     ctx.at(7200, () => {
       page.querySelector(".gt-ph-msgs").innerHTML = `<div class="gt-app"><div class="gt-app-h">Мои заказы <span class="gt-pill w">Проверьте цену</span></div><p class="gt-app-note">Цена готова. Можно поменять количество, убрать лишнее или добавить товары — и подтвердить.</p>
@@ -766,7 +766,7 @@ const СЦЕНЫ = {
     ctx.click(".gt-yes", 11800);
     ctx.at(12000, () => { page.querySelector(".gt-ph-msgs").innerHTML = ""; page.querySelector(".gt-ph-kb").innerHTML = ""; });
     сообщение(ctx, "✅ Подтвердить", { я: true, t: 12100 });
-    сообщение(ctx, "✅ Спасибо! Заказ подтверждён — мы готовим накладную.", { t: 12600 });
+    сообщение(ctx, "✅ Заказ подтверждён. Спасибо — готовим накладную.", { t: 12600 });
     ф([2, 12600]);
     ctx.at(12700, () => { const h = page.querySelector(".gt-panel-h .gt-pill"); if (h) { h.className = "gt-pill ok"; h.textContent = "клиент подтвердил"; } });
     ctx.end(14600);

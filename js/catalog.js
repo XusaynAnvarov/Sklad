@@ -6,15 +6,15 @@
 //  здесь же, мобильный вид приходилось выбивать заплатками поверх
 //  десктопных стилей — и в итоге страдало и то, и другое.
 // ========================================================================
-import { initCursorGlow, initTheme, initStarfield, makeThemeToggle } from "./effects.js?v=20261202c";
-import { applyI18n, makeLangSwitcher } from "./i18n.js?v=20261202c";
-import { iconSvg } from "./icons.js?v=20261202c";
-import { thumb, full } from "./img.js?v=20261202c";
-import { подходит } from "./productsearch.js?v=20261202c";
-import { подписьКода } from "./catalogcode.js?v=20261202c";
+import { initCursorGlow, initTheme, initStarfield, makeThemeToggle } from "./effects.js?v=20261202d";
+import { applyI18n, makeLangSwitcher } from "./i18n.js?v=20261202d";
+import { iconSvg } from "./icons.js?v=20261202d";
+import { thumb, full } from "./img.js?v=20261202d";
+import { подходит } from "./productsearch.js?v=20261202d";
+import { подписьКода } from "./catalogcode.js?v=20261202d";
 // Главное фото товара выбирает владелец (звезда в карточке товара), и это
 // не обязательно первый снимок по порядку: см. js/photo.js.
-import { снимки, главноеФото, индексГлавного } from "./photo.js?v=20261202c";
+import { снимки, главноеФото, индексГлавного } from "./photo.js?v=20261202d";
 
 // увеличение фото по клику (повторный клик — закрыть)
 function openLightbox(src) {
@@ -219,7 +219,7 @@ function wirePdfButton() {
     if (!items.length) return;
     btn.disabled = true;
     try {
-      const m = await import("./catalog-pdf.js?v=20261202c");
+      const m = await import("./catalog-pdf.js?v=20261202d");
       await m.downloadCatalogPDF(groupByCategory(items), (done, total) => {   // PDF — всегда все товары
         btn.textContent = `Готовим PDF… ${done}/${total}`;
       });
@@ -233,7 +233,7 @@ function wirePdfButton() {
 
 // PWA: service worker (не в Telegram-мини-аппе)
 if (!TG && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=299", { updateViaCache: "none" }).catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=300", { updateViaCache: "none" }).catch(() => {}));
   let _swRefreshing = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (_swRefreshing) return; _swRefreshing = true; location.reload();

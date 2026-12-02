@@ -10,8 +10,8 @@ const PUBLIC_URL = process.env.PUBLIC_URL || "https://generalmodern.uz";
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 const CAPTION = {
-  ru: "📹 Как зарегистрироваться на сайте и в боте — короткая инструкция.\n\nПосле регистрации у вас будет: каталог, заказы, ваш долг и накладные в PDF.",
-  uz: "📹 Saytda va botda qanday ro'yxatdan o'tish — qisqa yo'riqnoma.\n\nRo'yxatdan o'tgach: katalog, buyurtmalar, qarzingiz va PDF fakturalar mavjud bo'ladi.",
+  ru: "📹 GENERAL MODERN · как зарегистрироваться на сайте и в боте\n\nПосле регистрации вам доступны: каталог, заказы, расчёты и накладные в PDF.",
+  uz: "📹 GENERAL MODERN · saytda va botda qanday ro‘yxatdan o‘tish\n\nRo‘yxatdan o‘tgach sizga ochiladi: katalog, buyurtmalar, hisob-kitob va PDF nakladnoylar.",
 };
 
 export default async function handler(req, res) {

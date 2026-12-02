@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     const chatIds = [...new Set(customers.map(c => c.tg_chat_id).filter(Boolean))];
 
     // клиентам — просто что пришли новые товары (без названий/поставщика/количества) + ссылки
-    const text = "🆕 Поступили новые товары! Загляните в каталог 👇";
+    const text = "🆕 GENERAL MODERN · новые поступления\n\nВ каталоге появились новые товары — откройте его кнопкой ниже.";
     const reply_markup = { inline_keyboard: [
       [{ text: "🛒 Заказать в приложении", web_app: { url: `${PUBLIC_URL}/catalog?order=1` } }],
       [{ text: "🌐 Открыть наш сайт", url: PUBLIC_URL }],

@@ -15,13 +15,13 @@
 //      появляется «Аванс: мы должны клиенту». Следующая выдача товара
 //      этот аванс съедает.
 // ========================================================================
-import { el, toast, modal, input, select, field, showLoader, hideLoader } from "../ui.js?v=20261202c";
-import { icon } from "../icons.js?v=20261202c";
-import { fmt, CUR } from "../fx.js?v=20261202c";
-import { покупки, составить, подписьВозврата, выплаты } from "../refund.js?v=20261202c";
-import { подходит } from "../productsearch.js?v=20261202c";
-import { изменениеСклада } from "../db.js?v=20261202c";
-import { подписьКода } from "../catalogcode.js?v=20261202c";
+import { el, toast, modal, input, select, field, showLoader, hideLoader } from "../ui.js?v=20261202d";
+import { icon } from "../icons.js?v=20261202d";
+import { fmt, CUR } from "../fx.js?v=20261202d";
+import { покупки, составить, подписьВозврата, выплаты } from "../refund.js?v=20261202d";
+import { подходит } from "../productsearch.js?v=20261202d";
+import { изменениеСклада } from "../db.js?v=20261202d";
+import { подписьКода } from "../catalogcode.js?v=20261202d";
 
 const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
 
