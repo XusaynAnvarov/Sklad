@@ -44,7 +44,7 @@
   --e-spring: cubic-bezier(.34, 1.46, .64, 1);  /* пружина с одним качком */
 
   /* ---- Стекло. Два слоя: цвет подложки и белая плёнка сверху ---- */
-  --glass-fill: linear-gradient(152deg, rgba(18, 18, 24, .50), rgba(18, 18, 24, .26)),
+  --glass-fill: linear-gradient(152deg, rgba(15, 24, 40, .50), rgba(15, 24, 40, .26)),
                 linear-gradient(152deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .035));
   --glass-line: rgba(255, 255, 255, .13);
   --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .18);
@@ -62,8 +62,8 @@ html[data-theme="light"] {
   --glass-fill: linear-gradient(152deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
   --glass-line: rgba(255, 255, 255, .88);
   --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .95);
-  --glass-drop: 0 18px 40px rgba(16, 24, 40, .12);
-  --glass-drop-hi: 0 26px 56px rgba(16, 24, 40, .18);
+  --glass-drop: 0 18px 40px rgba(22, 35, 59, .12);
+  --glass-drop-hi: 0 26px 56px rgba(22, 35, 59, .18);
 }
 
 /* ===================================================================
@@ -159,7 +159,7 @@ html[data-theme="light"] {
   .card:hover, .stat-card:hover, .advice:hover, .prod:hover {
     transform: translateY(-3px);
     box-shadow: var(--glass-drop-hi), var(--glass-edge);
-    border-color: rgba(217, 180, 90, .50);
+    border-color: rgba(201, 162, 74, .50);
   }
 }
 .card:active, .stat-card:active, .advice:active, .prod:active, .mini-row:active {
@@ -391,22 +391,22 @@ html[data-theme="light"] {
   /* Активный раздел: стеклянная подсветка и золотая метка у края. */
   .gm-rail .navitem.active {
     color: var(--text);
-    background: linear-gradient(160deg, rgba(217, 180, 90, .30), rgba(217, 180, 90, .10));
-    border-color: rgba(217, 180, 90, .48);
-    box-shadow: 0 8px 20px rgba(217, 180, 90, .20), var(--glass-edge);
+    background: linear-gradient(160deg, rgba(201, 162, 74, .30), rgba(201, 162, 74, .10));
+    border-color: rgba(201, 162, 74, .48);
+    box-shadow: 0 8px 20px rgba(201, 162, 74, .20), var(--glass-edge);
   }
   .gm-rail .navitem.active .ic-svg { color: var(--accent); }
   .gm-rail .navitem.active::after {
     content: ""; position: absolute; right: -11px; top: 50%;
     width: 3px; height: 20px; margin-top: -10px;
     border-radius: var(--r-pill); background: var(--grad);
-    box-shadow: 0 0 12px rgba(217, 180, 90, .75);
+    box-shadow: 0 0 12px rgba(201, 162, 74, .75);
   }
-  html[data-theme="light"] .gm-rail .navitem:hover { background: rgba(16, 24, 40, .06); border-color: rgba(16, 24, 40, .09); }
+  html[data-theme="light"] .gm-rail .navitem:hover { background: rgba(22, 35, 59, .06); border-color: rgba(22, 35, 59, .09); }
   html[data-theme="light"] .gm-rail .navitem.active {
-    background: linear-gradient(160deg, rgba(143, 103, 32, .20), rgba(143, 103, 32, .06));
-    border-color: rgba(143, 103, 32, .40);
-    box-shadow: 0 8px 20px rgba(143, 103, 32, .16), var(--glass-edge);
+    background: linear-gradient(160deg, rgba(127, 97, 28, .20), rgba(127, 97, 28, .06));
+    border-color: rgba(127, 97, 28, .40);
+    box-shadow: 0 8px 20px rgba(127, 97, 28, .16), var(--glass-edge);
   }
 
   /* Счётчик новых заказов — на значке. */
@@ -462,7 +462,7 @@ html[data-theme="light"] {
 }
 .sidebar.gm-rail .gm-rail-foot .theme-toggle:active { transform: scale(.94); transition-duration: 90ms; }
 html[data-theme="light"] .sidebar.gm-rail .gm-rail-foot .theme-toggle:hover {
-  background: rgba(16, 24, 40, .06); border-color: rgba(16, 24, 40, .09);
+  background: rgba(22, 35, 59, .06); border-color: rgba(22, 35, 59, .09);
 }
 
 /* ---- Подсказка: название раздела в рейле, объяснение расчёта у показателя ----
@@ -527,12 +527,12 @@ html[data-theme="light"] .gm-search-btn:hover { background: #fff; }
 }
 .gm-search-field input::placeholder { color: var(--muted); }
 .gm-search-field input:focus {
-  border-color: rgba(217, 180, 90, .55);
-  box-shadow: 0 0 0 3px rgba(217, 180, 90, .16);
+  border-color: rgba(201, 162, 74, .55);
+  box-shadow: 0 0 0 3px rgba(201, 162, 74, .16);
   background: rgba(255, 255, 255, .14);
 }
 html[data-theme="light"] .gm-search-field input { background: rgba(255, 255, 255, .85); }
-.gm-search.open .gm-search-btn { color: var(--accent); border-color: rgba(217, 180, 90, .45); }
+.gm-search.open .gm-search-btn { color: var(--accent); border-color: rgba(201, 162, 74, .45); }
 
 /* Подсказки поиска — стеклянный список под полем. */
 .gm-search-pop {
@@ -553,7 +553,7 @@ html[data-theme="light"] .gm-search-field input { background: rgba(255, 255, 255
   font-size: 0.875rem; color: var(--text);
   transition: background var(--t-hover);
 }
-.gm-search-pop .gm-sr:hover, .gm-search-pop .gm-sr.sel { background: rgba(217, 180, 90, .16); }
+.gm-search-pop .gm-sr:hover, .gm-search-pop .gm-sr.sel { background: rgba(201, 162, 74, .16); }
 .gm-search-pop .gm-sr .gm-sr-k { font-size: 0.75rem; color: var(--muted); margin-left: auto; white-space: nowrap; }
 .gm-search-pop .gm-sr-empty { padding: 14px 10px; font-size: 0.8125rem; color: var(--muted); text-align: center; }
 
@@ -703,7 +703,7 @@ html[data-theme="light"] .gm-kpi .gm-k::after {
   padding: 4px 8px; border-radius: var(--r-pill);
   transition: background var(--t-hover);
 }
-.gm-panel-h .gm-panel-more:hover { background: rgba(217, 180, 90, .14); }
+.gm-panel-h .gm-panel-more:hover { background: rgba(201, 162, 74, .14); }
 /* Длинный список внутри блока прокручивается сам — страница не растёт. */
 .gm-panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 .gm-panel-body::-webkit-scrollbar { width: 6px; }
@@ -738,7 +738,7 @@ html[data-theme="light"] .gm-kpi .gm-k::after {
   font-size: 0.8125rem; cursor: pointer;
   transition: background var(--t-hover);
 }
-.gm-li:hover { background: rgba(217, 180, 90, .12); }
+.gm-li:hover { background: rgba(201, 162, 74, .12); }
 .gm-li .gm-li-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gm-li .gm-li-v { font-weight: 600; white-space: nowrap; }
 .gm-li .gm-li-s { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
@@ -754,7 +754,7 @@ html[data-theme="light"] .gm-kpi .gm-k::after {
   background: rgba(255, 255, 255, .07);
   transition: transform var(--t-hover) var(--e-out), background var(--t-hover), border-color var(--t-hover);
 }
-.gm-quick button:hover { transform: translateY(-2px); background: rgba(217, 180, 90, .16); border-color: rgba(217, 180, 90, .40); }
+.gm-quick button:hover { transform: translateY(-2px); background: rgba(201, 162, 74, .16); border-color: rgba(201, 162, 74, .40); }
 .gm-quick button:active { transform: scale(.95); transition-duration: 90ms; }
 html[data-theme="light"] .gm-quick button { background: rgba(255, 255, 255, .78); }
 

@@ -3,41 +3,41 @@
 // ========================================================================
 // показатьПоявление больше не зовём: лесенку раздела ведёт js/glassos.js
 // (прийти) — она знает порядок слоёв и умеет отменять незаконченный переход.
-import { el, $, reveal, showLoader, hideLoader, toast, оживитьЧисла } from "./ui.js?v=20261202a";
-import { обновитьЕслиУстарело } from "./version.js?v=20261202a";
-import { icon } from "./icons.js?v=20261202a";
-import { logoHTML, ensureLogoCss } from "./shared/gm-brand.js?v=20261202a";
-import { db, rawClient } from "./db.js?v=20261202a";
-import { ensureAccess, alreadyAuthed, logout } from "./auth.js?v=20261202a";
-import { setRates } from "./fx.js?v=20261202a";
+import { el, $, reveal, showLoader, hideLoader, toast, оживитьЧисла } from "./ui.js?v=20261202b";
+import { обновитьЕслиУстарело } from "./version.js?v=20261202b";
+import { icon } from "./icons.js?v=20261202b";
+import { logoHTML, ensureLogoCss } from "./shared/gm-brand.js?v=20261202b";
+import { db, rawClient } from "./db.js?v=20261202b";
+import { ensureAccess, alreadyAuthed, logout } from "./auth.js?v=20261202b";
+import { setRates } from "./fx.js?v=20261202b";
 // версия в импорте обязательна: без неё CDN отдаёт старый effects.js (там тема по умолчанию была светлой)
-import { initTheme, makeThemeToggle } from "./effects.js?v=20261202a";
-import { applyI18n, makeLangSwitcher } from "./i18n.js?v=20261202a";
+import { initTheme, makeThemeToggle } from "./effects.js?v=20261202b";
+import { applyI18n, makeLangSwitcher } from "./i18n.js?v=20261202b";
 // GlassOS: подсказки правого рейла, поиск в стиле Apple, последовательные переходы
-import { initПодсказкиРейла, создатьПоиск, уйти, прийти, запомнитьЗапрос, применитьЗапрос } from "./glassos.js?v=20261202a";
+import { initПодсказкиРейла, создатьПоиск, уйти, прийти, запомнитьЗапрос, применитьЗапрос } from "./glassos.js?v=20261202b";
 // Окно строк: в длинной таблице в разметке живёт только видимое
-import { окноДлинныхТаблиц } from "./okno.js?v=20261202a";
+import { окноДлинныхТаблиц } from "./okno.js?v=20261202b";
 
-import dashboard from "./pages/dashboard.js?v=20261202a";
-import products from "./pages/products.js?v=20261202a";
-import sales from "./pages/sales.js?v=20261202a";
-import purchases from "./pages/purchases.js?v=20261202a";
-import customers from "./pages/customers.js?v=20261202a";
-import orders from "./pages/orders.js?v=20261202a";
-import fulfillment from "./pages/fulfillment.js?v=20261202a";
-import reports from "./pages/reports.js?v=20261202a";
-import catalogPage from "./pages/catalog_admin.js?v=20261202a";
-import settings from "./pages/settings.js?v=20261202a";
-import siteClients from "./pages/site_clients.js?v=20261202a";
-import crmPage from "./pages/crm.js?v=20261202a";
-import trash from "./pages/trash.js?v=20261202a";
-import videosAdmin from "./pages/videos_admin.js?v=20261202a";
-import supplierOrder from "./pages/supplier_order.js?v=20261202a";
-import stockCheck from "./pages/stock_check.js?v=20261202a";
-import packingSetup from "./pages/packing_setup.js?v=20261202a";
-import seoPage from "./pages/seo.js?v=20261202a";
-import introAdmin from "./pages/intro_admin.js?v=20261202a";
-import agentsPage from "./pages/agents.js?v=20261202a";
+import dashboard from "./pages/dashboard.js?v=20261202b";
+import products from "./pages/products.js?v=20261202b";
+import sales from "./pages/sales.js?v=20261202b";
+import purchases from "./pages/purchases.js?v=20261202b";
+import customers from "./pages/customers.js?v=20261202b";
+import orders from "./pages/orders.js?v=20261202b";
+import fulfillment from "./pages/fulfillment.js?v=20261202b";
+import reports from "./pages/reports.js?v=20261202b";
+import catalogPage from "./pages/catalog_admin.js?v=20261202b";
+import settings from "./pages/settings.js?v=20261202b";
+import siteClients from "./pages/site_clients.js?v=20261202b";
+import crmPage from "./pages/crm.js?v=20261202b";
+import trash from "./pages/trash.js?v=20261202b";
+import videosAdmin from "./pages/videos_admin.js?v=20261202b";
+import supplierOrder from "./pages/supplier_order.js?v=20261202b";
+import stockCheck from "./pages/stock_check.js?v=20261202b";
+import packingSetup from "./pages/packing_setup.js?v=20261202b";
+import seoPage from "./pages/seo.js?v=20261202b";
+import introAdmin from "./pages/intro_admin.js?v=20261202b";
+import agentsPage from "./pages/agents.js?v=20261202b";
 
 const NAV = [
   { id: "dashboard",    label: "Дашборд",        ic: "dashboard", render: dashboard },
@@ -109,7 +109,7 @@ async function boot() {
   // Ролик «Доставка» (5,2 с) — при каждом входе в склад, в любой раздел
   // (по просьбе владельца). Знак прилетает в тот логотип, который сейчас
   // виден: шапка на компьютере, полоса сверху на телефоне. Модуль ленивый.
-  import("./shared/gm-intro.js?v=20261202a")
+  import("./shared/gm-intro.js?v=20261202b")
     .then(m => m.maybeShowSkladIntro(() => [".gm-head .brand .gm-logo", ".gm-phone-brand .gm-logo"]
       .map(s => document.querySelector(s)).find(e => e && e.getBoundingClientRect().width > 0) || null))
     .catch(() => { });
@@ -525,7 +525,7 @@ setTimeout(() => {
 
 // PWA: регистрация service worker (оффлайн-оболочка, установка на телефон)
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=297", { updateViaCache: "none" }).catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=298", { updateViaCache: "none" }).catch(() => {}));
   // когда активируется новый SW — страница сама перезагружается со свежим кодом (без DevTools)
   let _swRefreshing = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {

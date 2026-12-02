@@ -1,25 +1,25 @@
 // ========================================================================
 //  СТРАНИЦА «ПРОДАЖИ» — накладные: создание, редактирование, Telegram
 // ========================================================================
-import { el, $, toast, modal, confirmDialog, field, input, select, inputList, lightbox } from "../ui.js?v=20261202a";
-import { поКоробкам, видКоробки, местВсего } from "../boxes.js?v=20261202a";
-import { fmt, convert, CUR, sumByCur, curStr } from "../fx.js?v=20261202a";
-import { sendInvoice, sendInvoicePDF } from "../telegram.js?v=20261202a";
-import { наПодтверждение, отправитьНакладную } from "../orderconfirm.js?v=20261202a";
-import { suggestPrice, priceNote } from "../prices.js?v=20261202a";
-import { списанные } from "../stockcheck.js?v=20261202a";
-import { этоВозврат } from "../refund.js?v=20261202a";
-import { пересчитатьСклад } from "../saleedit.js?v=20261202a";
-import { placeholder } from "./products.js?v=20261202a";
-import { consumeFIFO, returnToStock, ensureBatches, sumQty, currentCost, costAfter } from "../inventory.js?v=20261202a";
-import { icon } from "../icons.js?v=20261202a";
-import { showLoader, hideLoader } from "../ui.js?v=20261202a";
-import { downloadTemplate, parseRows, pickFile } from "../xlsx-import.js?v=20261202a";
-import { exportInvoice } from "../xlsx-export.js?v=20261202a";
-import { showNotFound } from "./purchases.js?v=20261202a";
-import { thumb, поставитьСнимок } from "../img.js?v=20261202a";
+import { el, $, toast, modal, confirmDialog, field, input, select, inputList, lightbox } from "../ui.js?v=20261202b";
+import { поКоробкам, видКоробки, местВсего } from "../boxes.js?v=20261202b";
+import { fmt, convert, CUR, sumByCur, curStr } from "../fx.js?v=20261202b";
+import { sendInvoice, sendInvoicePDF } from "../telegram.js?v=20261202b";
+import { наПодтверждение, отправитьНакладную } from "../orderconfirm.js?v=20261202b";
+import { suggestPrice, priceNote } from "../prices.js?v=20261202b";
+import { списанные } from "../stockcheck.js?v=20261202b";
+import { этоВозврат } from "../refund.js?v=20261202b";
+import { пересчитатьСклад } from "../saleedit.js?v=20261202b";
+import { placeholder } from "./products.js?v=20261202b";
+import { consumeFIFO, returnToStock, ensureBatches, sumQty, currentCost, costAfter } from "../inventory.js?v=20261202b";
+import { icon } from "../icons.js?v=20261202b";
+import { showLoader, hideLoader } from "../ui.js?v=20261202b";
+import { downloadTemplate, parseRows, pickFile } from "../xlsx-import.js?v=20261202b";
+import { exportInvoice } from "../xlsx-export.js?v=20261202b";
+import { showNotFound } from "./purchases.js?v=20261202b";
+import { thumb, поставитьСнимок } from "../img.js?v=20261202b";
 // причина изменения остатка — её записывает журнал на сервере
-import { изменениеСклада } from "../db.js?v=20261202a";
+import { изменениеСклада } from "../db.js?v=20261202b";
 
 const cfg = window.APP_CONFIG || {};
 

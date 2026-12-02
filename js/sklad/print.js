@@ -2,7 +2,7 @@
 //  Печать из мини-приложения. Новые окна Telegram блокирует, поэтому
 //  лист собирается прямо на странице и уходит на принтер по window.print().
 // ========================================================================
-import { logoHTML, GM_LOGO_CSS } from "../shared/gm-brand.js?v=20261202a";
+import { logoHTML, GM_LOGO_CSS } from "../shared/gm-brand.js?v=20261202b";
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

@@ -1,26 +1,26 @@
 // ========================================================================
 //  СТРАНИЦА «ПРИХОД» — поступления: «в дороге» / «уже пришёл»
 // ========================================================================
-import { el, toast, modal, confirmDialog, field, input, select, inputList, lightbox, showLoader, hideLoader, setLoaderText } from "../ui.js?v=20261202a";
-import { fmt, CUR, convert } from "../fx.js?v=20261202a";
-import { placeholder } from "./products.js?v=20261202a";
-import { consumeFIFO, ensureBatches, currentCost } from "../inventory.js?v=20261202a";
-import { icon } from "../icons.js?v=20261202a";
-import { downloadTemplate, parseRows, pickFile } from "../xlsx-import.js?v=20261202a";
-import { notifyOwner } from "../telegram.js?v=20261202a";
-import { authHeaders } from "../db.js?v=20261202a";
-import { thumb, поставитьСнимок } from "../img.js?v=20261202a";
-import { KIND_SHOP, purchaseKind, isShop, kindOptions, kindText, kindWho } from "../purchase.js?v=20261202a";
+import { el, toast, modal, confirmDialog, field, input, select, inputList, lightbox, showLoader, hideLoader, setLoaderText } from "../ui.js?v=20261202b";
+import { fmt, CUR, convert } from "../fx.js?v=20261202b";
+import { placeholder } from "./products.js?v=20261202b";
+import { consumeFIFO, ensureBatches, currentCost } from "../inventory.js?v=20261202b";
+import { icon } from "../icons.js?v=20261202b";
+import { downloadTemplate, parseRows, pickFile } from "../xlsx-import.js?v=20261202b";
+import { notifyOwner } from "../telegram.js?v=20261202b";
+import { authHeaders } from "../db.js?v=20261202b";
+import { thumb, поставитьСнимок } from "../img.js?v=20261202b";
+import { KIND_SHOP, purchaseKind, isShop, kindOptions, kindText, kindWho } from "../purchase.js?v=20261202b";
 // Оприходование общее со складом в телефоне — иначе остатки разойдутся.
-import { applyArrival, записатьПачкой, откатитьПриход, пересчётПрихода, применитьПравку, ужеОприходован } from "../arrival.js?v=20261202a";
+import { applyArrival, записатьПачкой, откатитьПриход, пересчётПрихода, применитьПравку, ужеОприходован } from "../arrival.js?v=20261202b";
 // Единицы, упаковка и главное фото — для предпросмотра прихода.
-import { подпись as подписьКол } from "../unit.js?v=20261202a";
-import { статус as статусУпаковки, СТАТУС } from "../packing.js?v=20261202a";
+import { подпись as подписьКол } from "../unit.js?v=20261202b";
+import { статус as статусУпаковки, СТАТУС } from "../packing.js?v=20261202b";
 // Доставка и растаможка — часть себестоимости. Делёж по позициям общий
 // с оприходованием: предпросмотр и склад считают одним кодом.
-import { расходы as расходыПрихода, поляРасходов, ПРАВИЛА_РАСХОДОВ } from "../pricing.js?v=20261202a";
-import { главноеФото } from "../photo.js?v=20261202a";
-import { изменениеСклада } from "../db.js?v=20261202a";
+import { расходы as расходыПрихода, поляРасходов, ПРАВИЛА_РАСХОДОВ } from "../pricing.js?v=20261202b";
+import { главноеФото } from "../photo.js?v=20261202b";
+import { изменениеСклада } from "../db.js?v=20261202b";
 
 // разослать клиентам в Telegram-бот, что пришли новые товары (не блокирует оприходование)
 async function notifyClientsNewProducts(productIds) {

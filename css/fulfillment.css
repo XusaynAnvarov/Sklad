@@ -384,7 +384,7 @@ html.ff-dragging .ff-board { scroll-snap-type: none !important; }
 .ff-ghost.ff-lift { --ff-lift-scale: 1.03; }
 .ff-ghost.ff-landing { transition: transform 180ms var(--e-out), opacity 180ms; opacity: 1; }
 .ff-ghost .ff-details { display: none; }
-html[data-theme="light"] .ff-ghost { box-shadow: 0 26px 54px rgba(16, 24, 40, .22), 0 0 0 1px var(--tone-g) !important; }
+html[data-theme="light"] .ff-ghost { box-shadow: 0 26px 54px rgba(22, 35, 59, .22), 0 0 0 1px var(--tone-g) !important; }
 
 /* сама карточка, пока её несут, прячется; на её месте — пустое место */
 .ff-card.ff-drag-src { display: none; }

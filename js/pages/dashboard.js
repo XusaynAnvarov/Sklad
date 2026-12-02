@@ -1,19 +1,19 @@
 // ========================================================================
 //  ДАШБОРД — мультивалютные итоги: продажи, себестоимость, приход, остаток
 // ========================================================================
-import { el, animateCount, modal, input, toast, confirmDialog, select } from "../ui.js?v=20261202a";
-import { fmt, convert, toUSD, CUR } from "../fx.js?v=20261202a";
-import { statusOf, placeholder, openForm as openProductForm } from "./products.js?v=20261202a";
-import { картаДороги, вДороге, едетВместоНет, подписьДороги } from "../transit.js?v=20261202a";
-import { ensureBatches, sumQty, costOutlook } from "../inventory.js?v=20261202a";
-import { sparkline } from "../charts.js?v=20261202a";
-import { debtByCur, onlyPositive } from "../debt.js?v=20261202a";
-import { icon } from "../icons.js?v=20261202a";
-import { openStockFix, unappliedSales } from "./stock_fix.js?v=20261202a";
-import { matchPeriod, buildPeriodOptions, monthsWithData, monthKey, monthLabel } from "../period.js?v=20261202a";
-import { loadRules, saveRules, aggregate, itemRevenueUSD, itemProfitUSD, itemRealProfitUSD, ruleGroups } from "../profit.js?v=20261202a";
-import { buildAdvice } from "../advice.js?v=20261202a";
-import { thumb } from "../img.js?v=20261202a";
+import { el, animateCount, modal, input, toast, confirmDialog, select } from "../ui.js?v=20261202b";
+import { fmt, convert, toUSD, CUR } from "../fx.js?v=20261202b";
+import { statusOf, placeholder, openForm as openProductForm } from "./products.js?v=20261202b";
+import { картаДороги, вДороге, едетВместоНет, подписьДороги } from "../transit.js?v=20261202b";
+import { ensureBatches, sumQty, costOutlook } from "../inventory.js?v=20261202b";
+import { sparkline } from "../charts.js?v=20261202b";
+import { debtByCur, onlyPositive } from "../debt.js?v=20261202b";
+import { icon } from "../icons.js?v=20261202b";
+import { openStockFix, unappliedSales } from "./stock_fix.js?v=20261202b";
+import { matchPeriod, buildPeriodOptions, monthsWithData, monthKey, monthLabel } from "../period.js?v=20261202b";
+import { loadRules, saveRules, aggregate, itemRevenueUSD, itemProfitUSD, itemRealProfitUSD, ruleGroups } from "../profit.js?v=20261202b";
+import { buildAdvice } from "../advice.js?v=20261202b";
+import { thumb } from "../img.js?v=20261202b";
 
 // Всплывающий список товаров (название + остаток), с поиском.
 // onPick(product) — по клику открыть товар на редактирование.
@@ -912,7 +912,7 @@ export default async function render(page, ctx) {
       toast(res.ok ? `${g.group}: ${isFixed ? "$" + val + " за штуку" : val + "% от выручки"}` : "Сохранили в браузере; в облако не ушло: " + res.error, res.ok ? "ok" : "err");
       compute();
     });
-    const c = el("div.stat-card.reveal", { style: { borderColor: "rgba(217,180,90,.35)" } }, [
+    const c = el("div.stat-card.reveal", { style: { borderColor: "rgba(201, 162, 74,.35)" } }, [
       el("div.st-label", { text: g.group + " · оборот" }), v,
       el("div.st-sub", { text: isFixed ? `продано ${d.qty} шт · ${g.keys.length} товар(ов)` : `${g.keys.join(", ")}` }),
       el("div", { style: { display: "flex", alignItems: "center", gap: "8px", marginTop: "12px" } }, [

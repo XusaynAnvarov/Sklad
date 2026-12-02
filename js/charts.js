@@ -14,12 +14,12 @@ function esc(s) {
 const uid = (p) => p + Math.random().toString(36).slice(2, 8);
 
 // палитра под чёрно-золотую тему
-export const C_REV = "#d9b45a";     // оборот — золото
+export const C_REV = "#C9A24A";     // оборот — золото
 export const C_PROFIT = "#34d399";  // прибыль — зелёный
 export const C_LOSS = "#f87171";    // убыток — красный
 export const C_GRID = "rgba(255,255,255,.10)";
 export const C_TEXT = "rgba(255,255,255,.62)";
-export const PALETTE = ["#d9b45a", "#34d399", "#60a5fa", "#f472b6", "#a78bfa", "#fbbf24", "#22d3ee", "#fb923c", "#94a3b8", "#4ade80"];
+export const PALETTE = ["#C9A24A", "#34d399", "#60a5fa", "#f472b6", "#a78bfa", "#fbbf24", "#22d3ee", "#fb923c", "#94a3b8", "#4ade80"];
 
 // «$1 234» / «$1.2K» — короткая подпись денег на осях
 export function money(n) {

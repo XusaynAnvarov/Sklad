@@ -7,9 +7,9 @@
 //
 //  Ссылка из уведомления Telegram: #/crm?id=<crm_id> — сразу открывает карточку.
 // ========================================================================
-import { el, toast, modal, select } from "../ui.js?v=20261202a";
-import { icon } from "../icons.js?v=20261202a";
-import { authHeaders } from "../db.js?v=20261202a";
+import { el, toast, modal, select } from "../ui.js?v=20261202b";
+import { icon } from "../icons.js?v=20261202b";
+import { authHeaders } from "../db.js?v=20261202b";
 
 const НЕТ = "Не определено";
 const API = "/api/admin/crm";
@@ -56,7 +56,7 @@ function стиль() {
 .crm-bars{display:flex;flex-direction:column;gap:7px}
 .crm-bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:8px;align-items:center;font-size:.8125rem}
 .crm-bar .t{height:8px;border-radius:99px;background:rgba(140,140,160,.16);overflow:hidden}
-.crm-bar .f{height:100%;border-radius:99px;background:var(--grad,#d9b45a);transform-origin:left;animation:crmGrow .6s cubic-bezier(.2,.8,.2,1) both}
+.crm-bar .f{height:100%;border-radius:99px;background:var(--grad,#C9A24A);transform-origin:left;animation:crmGrow .6s cubic-bezier(.2,.8,.2,1) both}
 .crm-bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .crm-bar.unk .f{background:rgba(140,140,160,.45)}
 @keyframes crmGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}

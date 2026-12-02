@@ -3,13 +3,13 @@
 // мелкие и нечитаемые, а цифра нужна одна и сразу.
 // Обороты считаем по фактическим ценам позиций и сводим в сумы.
 // Прибыль считает общий js/profit.js — тот же, что в отчётах сайта.
-import { el } from "../app.js?v=20261202a";
-import { matchPeriod, buildPeriodOptions } from "../../period.js?v=20261202a";
-import { byMethod, methodLabel } from "../../payment.js?v=20261202a";
-import { isShop } from "../../purchase.js?v=20261202a";
-import { curStr, convert } from "../../fx.js?v=20261202a";
-import { loadRules, aggregate } from "../../profit.js?v=20261202a";
-import { debtByCur, onlyPositive } from "../../debt.js?v=20261202a";
+import { el } from "../app.js?v=20261202b";
+import { matchPeriod, buildPeriodOptions } from "../../period.js?v=20261202b";
+import { byMethod, methodLabel } from "../../payment.js?v=20261202b";
+import { isShop } from "../../purchase.js?v=20261202b";
+import { curStr, convert } from "../../fx.js?v=20261202b";
+import { loadRules, aggregate } from "../../profit.js?v=20261202b";
+import { debtByCur, onlyPositive } from "../../debt.js?v=20261202b";
 
 const som = (n) => Math.round(Number(n) || 0).toLocaleString("ru-RU") + " сум";
 

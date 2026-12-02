@@ -43,10 +43,10 @@
    выше соседних — ряд выглядел рваным. */
 .ord-card.off .ord-add { margin-top: auto; }
 
-.ord-ph-box { position: relative; background: var(--bg2, #eef0f3); }
+.ord-ph-box { position: relative; background: var(--bg2, #EFE8DA); }
 .ord-ph {
   display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
-  background: var(--bg2, #eef0f3); cursor: zoom-in;
+  background: var(--bg2, #EFE8DA); cursor: zoom-in;
 }
 .ord-ph-n {
   position: absolute; left: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: 3px;
@@ -101,7 +101,7 @@
   width: 54px; min-width: 0; flex: 1 1 auto; text-align: center;
   font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums;
   padding: 6px 2px; border-radius: 9px;
-  border: 1px solid var(--border); background: var(--bg2, #eef0f3); color: var(--text);
+  border: 1px solid var(--border); background: var(--bg2, #EFE8DA); color: var(--text);
   -moz-appearance: textfield; appearance: textfield;
 }
 .ord-qty .n::-webkit-outer-spin-button,
@@ -126,7 +126,7 @@ html[data-theme="light"] .ord-add { color: #fff; }
 .ord-add:active { transform: scale(.97); }
 .ord-add.done { background: var(--ok); }
 .ord-add.off, .ord-add:disabled {
-  background: var(--bg2, #eef0f3); color: var(--muted); cursor: not-allowed; font-weight: 600;
+  background: var(--bg2, #EFE8DA); color: var(--muted); cursor: not-allowed; font-weight: 600;
 }
 
 /* ---------- убрать позицию ---------- */

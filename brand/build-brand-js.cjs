@@ -143,6 +143,8 @@ export const GM_ROW_CSS = строка;
 export const GM_LOGO_CSS = \`.gm-logo{position:relative;display:inline-block;flex:none;height:var(--gm-h,48px);width:var(--gm-w);color:\${GM_COLORS.navy};--gm-tag:\${GM_COLORS.tag};line-height:0}
 .gm-logo>svg{position:absolute;top:0;left:0;overflow:visible}
 html[data-site-theme="dark"] .gm-logo,html[data-theme="dark"] .gm-logo,.gm-on-dark .gm-logo{color:\${GM_COLORS.wordDark};--gm-tag:\${GM_COLORS.tagDark}}
+/* на тёмно-синем фоне щит — глубокий синий (BRAND.md), иначе сливается */
+html[data-site-theme="dark"] .gm-logo .gm-shield path,html[data-theme="dark"] .gm-logo .gm-shield path,.gm-on-dark .gm-logo .gm-shield path{fill:\${GM_COLORS.deep}}
 \${строка(".gm-logo.gm-logo--row")}
 @media (max-width:759.98px){\${строка(".gm-logo:not(.gm-logo--keep)")}}
 @media (max-width:430px){.gm-logo:not(.gm-logo--keep):not(.gm-logo--row){--gm-wh:calc(var(--gm-h,48px)*.25);display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:calc(var(--gm-h,48px)*.24);row-gap:calc(var(--gm-wh)*.5);align-items:center;justify-items:start}

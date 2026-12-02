@@ -26,7 +26,7 @@ function imgToJpeg(url, size) {
         const c = document.createElement("canvas");
         c.width = size; c.height = size;
         const ctx = c.getContext("2d");
-        ctx.fillStyle = "#f2f4f7"; ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#F3EEE3"; ctx.fillRect(0, 0, size, size);
         const r = Math.min(size / img.width, size / img.height);
         const w = img.width * r, h = img.height * r;
         ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
