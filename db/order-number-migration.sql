@@ -102,7 +102,7 @@ declare
 begin
   select greatest(coalesce(max(order_no), 1049) + 1, 1050) into цель from sales;
   select last_value, is_called into тек, вызван from sales_order_no_seq;
-  if цель > case when вызван then тек + 1 else тек end then
+  if цель > (case when вызван then тек + 1 else тек end) then
     perform setval('sales_order_no_seq', цель, false);
   end if;
 end $$;

@@ -13,9 +13,9 @@
 //
 //  Галерею склада (js/ui.js) и мини-аппа (js/order/photo.js) не трогаем.
 // ========================================================================
-import { full } from "./img.js?v=20261204a";
+import { full } from "./img.js?v=20261204b";
 // Пружина, бросок, сопротивление на краю и ведение пальцем (js/spring.js).
-import { пустить, проекция, резинка, вести } from "./spring.js?v=20261204a";
+import { пустить, проекция, резинка, вести } from "./spring.js?v=20261204b";
 
 function mkEl(tag, cls = "") {
   const e = document.createElement(tag);

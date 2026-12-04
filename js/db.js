@@ -7,8 +7,8 @@
 //  не зная, какой режим активен.
 // ========================================================================
 
-import { freshFirst, lastForCustomerMap, lastAnyMap } from "./prices.js?v=20261204a";
-import { сверитьСОстатком } from "./inventory.js?v=20261204a";
+import { freshFirst, lastForCustomerMap, lastAnyMap } from "./prices.js?v=20261204b";
+import { сверитьСОстатком } from "./inventory.js?v=20261204b";
 
 const cfg = window.APP_CONFIG || {};
 const useSupabase = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);

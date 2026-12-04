@@ -2,12 +2,12 @@
 //  Экспорт накладных в Excel (.xlsx) — скачивание на компьютер с сайта.
 //  SheetJS через CDN. Без сервера и без Telegram (всё на клиенте).
 // ========================================================================
-import { CUR } from "./fx.js?v=20261204a";
-import { thumb } from "./img.js?v=20261204a";
+import { CUR } from "./fx.js?v=20261204b";
+import { thumb } from "./img.js?v=20261204b";
 // В выгрузках показываем ГЛАВНОЕ фото товара — то же, что в списках.
-import { главноеФото } from "./photo.js?v=20261204a";
+import { главноеФото } from "./photo.js?v=20261204b";
 // Номер накладной: order_no из базы, а пока его нет — короткий номер из id (js/orderno.js).
-import { номер } from "./orderno.js?v=20261204a";
+import { номер } from "./orderno.js?v=20261204b";
 
 let _xlsx = null;
 async function lib() { if (!_xlsx) _xlsx = await import("https://esm.sh/xlsx@0.18.5"); return _xlsx; }

@@ -2,11 +2,11 @@
 //  UI-ХЕЛПЕРЫ: создание элементов, тосты, модалки, диалоги, анимации
 // ========================================================================
 // img.js ничего не импортирует, поэтому круга зависимостей не возникает.
-import { full } from "./img.js?v=20261204a";
-import { markSVG } from "./shared/gm-brand.js?v=20261204a";
+import { full } from "./img.js?v=20261204b";
+import { markSVG } from "./shared/gm-brand.js?v=20261204b";
 // Пружина, бросок, сопротивление на краю и ведение пальцем — js/spring.js.
 // Там только расчёт, он проверяется тестом _tools/tests/t-spring.mjs.
-import { пустить, проекция, резинка, вести } from "./spring.js?v=20261204a";
+import { пустить, проекция, резинка, вести } from "./spring.js?v=20261204b";
 
 // Краткое создание элемента: el("div.card", {onclick}, [children])
 export function el(tag, props = {}, children = []) {
@@ -231,7 +231,9 @@ export function lightbox(src, начало = 0) {
     const запас = исходные[i >= 0 ? i : 0];
     if (запас && this.src !== запас) this.src = запас;
   }, style: { maxWidth: "92vw", maxHeight: "84vh", borderRadius: "12px", boxShadow: "0 20px 60px rgba(0,0,0,.6)", objectFit: "contain" } });
-  img.addEventListener("click", (e) => e.stopPropagation());
+  // Клик по самому фото НЕ гасим: он доходит до оверлея и закрывает просмотр
+  // (раньше закрывал только клик по тёмному фону). Пролистывание пальцем от
+  // закрытия защищает отметка «вели» ниже, стрелки гасят клик сами в go().
   const ov = el("div.modal-overlay.lb", { onclick: () => close() }, [img]);
   ov.style.cursor = "zoom-out";
   let onKey = null;
