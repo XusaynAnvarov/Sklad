@@ -7,7 +7,7 @@ import { el, toast, modal, confirmDialog, showLoader, hideLoader, input } from "
 import { icon } from "../icons.js?v=20261202f";
 import { consumeFIFO, ensureBatches, sumQty, costAfter } from "../inventory.js?v=20261202f";
 import { isUnapplied } from "../stockcheck.js?v=20261202f";
-import { номер } from "../orderno.js";
+import { номер } from "../orderno.js?v=20261202f";
 export { isUnapplied };
 
 // Правило одно на весь склад — js/stockcheck.js. Здесь была своя копия,

@@ -6,7 +6,7 @@ import { openLogin } from "./auth.js?v=20261202f";
 import { поставитьСнимок } from "../img.js?v=20261202f";
 import { openGallery } from "../gallery.js?v=20261202f";
 // Главное фото выбирает владелец, оно не обязательно первое (см. js/photo.js).
-import { снимки, индексГлавного } from "../photo.js?v=20261202f";
+import { снимки, главноеФото, индексГлавного } from "../photo.js?v=20261202f";
 
 function mkEl(tag, cls = "") {
   const e = document.createElement(tag);
@@ -189,8 +189,11 @@ export async function renderOrder(container) {
     const canOrder = p.status === "in_stock";
     const card = mkEl("div", "product-card");
     const imgWrap = mkEl("div", "product-card-img");
-    if (p.photo_url) {
-      const img = document.createElement("img"); img.alt = p.name; поставитьСнимок(img, p.photo_url, "", 480, true);
+    // Миниатюра — ГЛАВНОЕ фото по тому же правилу, что в каталоге и в галерее
+    // (js/photo.js), а не «сырой» photo_url: он может вести мимо списка снимков.
+    const главное = главноеФото(p);
+    if (главное) {
+      const img = document.createElement("img"); img.alt = p.name; поставитьСнимок(img, главное, "", 480, true);
       img.onerror = () => { imgWrap.innerHTML = `<div class="product-card-img-placeholder">${PLACEHOLDER}</div>`; reBadges(); };
       // Клик / Enter / Пробел по фото — просмотр во весь экран (с главного снимка).
       // Слушатель только на самой картинке: заглушка без фото и бейджи не реагируют,
@@ -272,7 +275,8 @@ export async function renderOrder(container) {
       const p = pmap[pid] || { name: "?" };
       const row = mkEl("div"); row.style.cssText = "display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border,#eee)";
       const thumb = mkEl("div"); thumb.style.cssText = "width:46px;height:46px;border-radius:10px;background:var(--bg2,#f3f5f8);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0";
-      if (p.photo_url) { const img = document.createElement("img"); img.style.cssText = "width:100%;height:100%;object-fit:cover"; поставитьСнимок(img, p.photo_url, "", 160); thumb.append(img); }
+      const главное = главноеФото(p);
+      if (главное) { const img = document.createElement("img"); img.style.cssText = "width:100%;height:100%;object-fit:cover"; поставитьСнимок(img, главное, "", 160); thumb.append(img); }
       else thumb.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>`;
       const info = mkEl("div"); info.style.cssText = "flex:1;min-width:0";
       const nm = mkEl("div"); nm.style.cssText = "font-weight:600;font-size:14px"; nm.textContent = p.name;

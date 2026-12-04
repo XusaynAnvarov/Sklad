@@ -56,6 +56,13 @@ export async function sinsert(table, body) {
   });
   устарело();
   if (!r.ok) throw new Error("supabase INSERT " + r.status + ": " + (await r.text()).slice(0, 200));
-  const txt = await r.text();
-  return txt ? JSON.parse(txt) : [];
+  // База ответила 2xx — строка уже записана. Если тело ответа не прочиталось
+  // или не разобралось, это НЕ ошибка вставки: бросать нельзя, иначе клиент
+  // увидит 500 на созданный заказ и отправит его повторно (дубль). Отдаём [].
+  try {
+    const txt = await r.text();
+    return txt ? JSON.parse(txt) : [];
+  } catch {
+    return [];
+  }
 }

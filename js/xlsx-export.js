@@ -7,7 +7,7 @@ import { thumb } from "./img.js?v=20261202f";
 // В выгрузках показываем ГЛАВНОЕ фото товара — то же, что в списках.
 import { главноеФото } from "./photo.js?v=20261202f";
 // Номер накладной: order_no из базы, а пока его нет — короткий номер из id (js/orderno.js).
-import { номер } from "./orderno.js";
+import { номер } from "./orderno.js?v=20261202f";
 
 let _xlsx = null;
 async function lib() { if (!_xlsx) _xlsx = await import("https://esm.sh/xlsx@0.18.5"); return _xlsx; }

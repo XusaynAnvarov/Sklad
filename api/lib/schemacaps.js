@@ -89,7 +89,7 @@ export async function убрать(данные, ...колонки) {
   const нет = new Set();
   for (const имя of колонки) {
     const [т, к, лишнее] = String(имя || "").split(".");
-    if (!т || !к || лишнее !== undefined) { console.warn("[schemacaps] колонку нужно указать как «таблица.колонка»:", имя); if (к) нет.add(к); continue; }
+    if (!т || !к || лишнее !== undefined || !ИМЯ.test(т) || !ИМЯ.test(к)) throw new Error("schemacaps: колонку нужно указать как «таблица.колонка», получено: " + String(имя));
     if (!(await есть(т, к))) нет.add(к);
   }
   if (!нет.size) return данные;

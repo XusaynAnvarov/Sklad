@@ -23,7 +23,8 @@ export const старыйНомер = (id) =>
 export function номер(sale) {
   if (sale != null && typeof sale === "object") {
     const n = sale.order_no;
-    if (n != null && String(n).trim() !== "") return String(n).trim();
+    // 0 — не номер (счётчик в базе начинается с 1050): считаем, что номера нет.
+    if (n != null && String(n).trim() !== "" && Number(n) !== 0) return String(n).trim();
     return старыйНомер(sale.id);
   }
   return старыйНомер(sale);
