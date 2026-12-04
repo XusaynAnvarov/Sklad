@@ -5,7 +5,7 @@
   <!-- Версия кода. Читается из САМОЙ страницы: служебный работник (sw.js)
        подменяет адреса файлов, и версию из адреса модуля брать нельзя —
        оттуда приходит имя кэша, а не версия сборки. -->
-  <meta name="gm-build" content="20261202i" />
+  <meta name="gm-build" content="20261204a" />
   <script>
   /* Сторож устаревшего кода. Страница (HTML) приходит всегда свежей, а модули
      может подсунуть старый service worker из прошлых выкладок (так 02.12 склад
@@ -31,7 +31,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/favicon.svg?v=20261130" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=20261130" />
+  <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=20261204a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
@@ -40,9 +40,9 @@
        открывает локальную демонстрационную базу: вместо настоящего склада
        показываются учебные товары и выдуманные клиенты. Именно так и было:
        мини-приложение жило в своей песочнице, а не в общем складе. -->
-  <script src="config.js?v=20261202i"></script>
-  <link rel="stylesheet" href="css/theme.css?v=20261202i" />
-  <link rel="stylesheet" href="css/sklad.css?v=20261202i" />
+  <script src="config.js?v=20261204a"></script>
+  <link rel="stylesheet" href="css/theme.css?v=20261204a" />
+  <link rel="stylesheet" href="css/sklad.css?v=20261204a" />
 </head>
 <body class="mini">
 
@@ -51,7 +51,7 @@
 </div>
 
 <script type="module">
-  import { boot } from "./js/sklad/app.js?v=20261202i";
+  import { boot } from "./js/sklad/app.js?v=20261204a";
   boot();
 </script>
 </body>

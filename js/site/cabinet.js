@@ -12,13 +12,13 @@
 //  раздела сайта есть анимация с filter, а при ней position: fixed внутри
 //  раздела перестаёт работать.
 // ========================================================================
-import { api, saveToken } from "./api.js?v=20261202i";
-import { ключОтправки, сбросить as сброситьКлюч, текстОшибки } from "./idem.js?v=20261202i";
-import { sToast, t, getLang } from "./app.js?v=20261202i";
-import { thumb, full } from "../img.js?v=20261202i";
-import { подходит } from "../productsearch.js?v=20261202i";
-import { компакт } from "../searchnorm.js?v=20261202i";
-import { т, задатьЯзык, язык, кол, заЕд, единица, money, dt, dtm } from "./cabinet-i18n.js?v=20261202i";
+import { api, saveToken } from "./api.js?v=20261204a";
+import { ключОтправки, сбросить as сброситьКлюч, текстОшибки } from "./idem.js?v=20261204a";
+import { sToast, t, getLang } from "./app.js?v=20261204a";
+import { thumb, full } from "../img.js?v=20261204a";
+import { подходит } from "../productsearch.js?v=20261204a";
+import { компакт } from "../searchnorm.js?v=20261204a";
+import { т, задатьЯзык, язык, кол, заЕд, единица, money, dt, dtm } from "./cabinet-i18n.js?v=20261204a";
 
 const CURS = ["som", "usd", "yuan"];
 const MOB = matchMedia("(max-width: 760px)");
@@ -981,7 +981,7 @@ async function скачатьExcel(id, btn) {
   const main = CURS.find(c => Math.abs(inv.totals[c] || 0) >= порог(c)) || "som";
   if (btn) btn.disabled = true;
   try {
-    const { exportClientInvoiceExcel } = await import("../xlsx-export.js?v=20261202i");
+    const { exportClientInvoiceExcel } = await import("../xlsx-export.js?v=20261204a");
     await exportClientInvoiceExcel({
       id: inv.id, no: inv.no, date: inv.date, currency: main,
       items: inv.items.map(it => ({ product_name: имя(it), photo: it.photo, qty: it.qty, unit_price: it.unit_price, currency: it.currency })),

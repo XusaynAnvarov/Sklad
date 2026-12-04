@@ -9,14 +9,14 @@
 //  Цен в каталоге нет и не будет: цену клиент видит только в своём заказе,
 //  и только после того, как владелец её проставил.
 // ========================================================================
-import { el } from "../el.js?v=20261202i";
-import { icon } from "../icons.js?v=20261202i";
-import { toast } from "../ui.js?v=20261202i";
-import { setLang, applyI18n } from "../i18n.js?v=20261202i";
-import { кнопкаРазвернуть } from "../miniapp.js?v=20261202i";
-import { мои, каталог, подпись } from "./api.js?v=20261202i";
-import * as корзина from "./cart.js?v=20261202i";
-import { отметитьВизит } from "../site/visit.js?v=20261202i";
+import { el } from "../el.js?v=20261204a";
+import { icon } from "../icons.js?v=20261204a";
+import { toast } from "../ui.js?v=20261204a";
+import { setLang, applyI18n } from "../i18n.js?v=20261204a";
+import { кнопкаРазвернуть } from "../miniapp.js?v=20261204a";
+import { мои, каталог, подпись } from "./api.js?v=20261204a";
+import * as корзина from "./cart.js?v=20261204a";
+import { отметитьВизит } from "../site/visit.js?v=20261204a";
 
 // Метка версии кода — её сверяет сторож в HTML (устаревший модуль от старого SW).
 window.GM_JS_BUILD = "20261202i";
@@ -43,11 +43,11 @@ export const ctx = {
 };
 
 const ЭКРАНЫ = {
-  catalog: { title: "Каталог", mod: () => import("./screens/catalog.js?v=20261202i") },
-  cart:    { title: "Корзина", mod: () => import("./screens/cart.js?v=20261202i") },
-  orders:  { title: "Мои заказы", mod: () => import("./screens/myorders.js?v=20261202i") },
+  catalog: { title: "Каталог", mod: () => import("./screens/catalog.js?v=20261204a") },
+  cart:    { title: "Корзина", mod: () => import("./screens/cart.js?v=20261204a") },
+  orders:  { title: "Мои заказы", mod: () => import("./screens/myorders.js?v=20261204a") },
   // все оформленные накладные — в чате бота видны только последние десять
-  invoices: { title: "Накладные", mod: () => import("./screens/invoices.js?v=20261202i") },
+  invoices: { title: "Накладные", mod: () => import("./screens/invoices.js?v=20261204a") },
 };
 const ВКЛАДКИ = [
   { id: "catalog", label: "Каталог",    ic: "box" },

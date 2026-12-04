@@ -2,16 +2,16 @@
 // в складе на сайте. Товар зачисляется СРАЗУ и по НАШЕЙ складской цене:
 // цена магазина нас не касается, иначе себестоимость и прибыль поехали бы.
 // Долг магазину не ведём — так решил владелец.
-import { el, go } from "../app.js?v=20261202i";
-import { icon } from "../../icons.js?v=20261202i";
-import { toast, confirmDialog, modal } from "../../ui.js?v=20261202i";
-import { fmt } from "../../fx.js?v=20261202i";
-import { ensureBatches, currentCost } from "../../inventory.js?v=20261202i";
-import { receiveFromShop } from "../stock.js?v=20261202i";
-import { scanSku, canScan, resolveScan, scanFailText } from "../qr.js?v=20261202i";
-import { photoBlock } from "../photo.js?v=20261202i";
-import { KIND_SHOP } from "../../purchase.js?v=20261202i";
-import { подходит } from "../../productsearch.js?v=20261202i";
+import { el, go } from "../app.js?v=20261204a";
+import { icon } from "../../icons.js?v=20261204a";
+import { toast, confirmDialog, modal } from "../../ui.js?v=20261204a";
+import { fmt } from "../../fx.js?v=20261204a";
+import { ensureBatches, currentCost } from "../../inventory.js?v=20261204a";
+import { receiveFromShop } from "../stock.js?v=20261204a";
+import { scanSku, canScan, resolveScan, scanFailText } from "../qr.js?v=20261204a";
+import { photoBlock } from "../photo.js?v=20261204a";
+import { KIND_SHOP } from "../../purchase.js?v=20261204a";
+import { подходит } from "../../productsearch.js?v=20261204a";
 
 const uid = () => "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 

@@ -1,31 +1,31 @@
 // Товары: поиск по названию и артикулу, сканер наклейки, правка карточки
 // и добавление нового товара прямо с телефона.
 // Показываем то, за чем сюда заходят: остаток и себестоимость.
-import { el, go } from "../app.js?v=20261202i";
-import { icon } from "../../icons.js?v=20261202i";
-import { toast, modal, confirmDialog, lightbox } from "../../ui.js?v=20261202i";
-import { ensureBatches, currentCost, costOutlook } from "../../inventory.js?v=20261202i";
-import { fmt, convert } from "../../fx.js?v=20261202i";
-import { thumb } from "../../img.js?v=20261202i";
-import { LOW_STOCK } from "../../advice.js?v=20261202i";
-import { scanSku, resolveScan, scanFailText } from "../qr.js?v=20261202i";
-import { qrSvg, skuPayload } from "../../qr.js?v=20261202i";
-import { setStock } from "../stock.js?v=20261202i";
+import { el, go } from "../app.js?v=20261204a";
+import { icon } from "../../icons.js?v=20261204a";
+import { toast, modal, confirmDialog, lightbox } from "../../ui.js?v=20261204a";
+import { ensureBatches, currentCost, costOutlook } from "../../inventory.js?v=20261204a";
+import { fmt, convert } from "../../fx.js?v=20261204a";
+import { thumb } from "../../img.js?v=20261204a";
+import { LOW_STOCK } from "../../advice.js?v=20261204a";
+import { scanSku, resolveScan, scanFailText } from "../qr.js?v=20261204a";
+import { qrSvg, skuPayload } from "../../qr.js?v=20261204a";
+import { setStock } from "../stock.js?v=20261204a";
 // Себестоимость показываем в той валюте, в которой её ввели. Расчёт общий
 // со складом на сайте: иначе один товар выглядит как «$33.87» на компьютере
 // и «241,94 ¥» в телефоне — цифра верная, а доверия к ней никакого.
-import { костВалюта, костЧисло, костСтрока, костПоля, ВАЛЮТЫ } from "../../cost.js?v=20261202i";
-import { подпись as подписьКол, единица, вЕдинице, сЕдиницы } from "../../unit.js?v=20261202i";
-import { подходит } from "../../productsearch.js?v=20261202i";
-import { подписьКода, естьКолонкаКода, кодПриСохранении, следующийПосле, КОД_ЗАНЯТ } from "../../catalogcode.js?v=20261202i";
-import { картаДороги, вДороге, дорожеСейчас, едетВместоНет, подписьДороги } from "../../transit.js?v=20261202i";
+import { костВалюта, костЧисло, костСтрока, костПоля, ВАЛЮТЫ } from "../../cost.js?v=20261204a";
+import { подпись as подписьКол, единица, вЕдинице, сЕдиницы } from "../../unit.js?v=20261204a";
+import { подходит } from "../../productsearch.js?v=20261204a";
+import { подписьКода, естьКолонкаКода, кодПриСохранении, следующийПосле, КОД_ЗАНЯТ } from "../../catalogcode.js?v=20261204a";
+import { картаДороги, вДороге, дорожеСейчас, едетВместоНет, подписьДороги } from "../../transit.js?v=20261204a";
 // Главное фото (аватар) и порядок снимков — две независимые вещи. Правило
 // и редактор общие со складом на сайте: см. js/photo.js и js/photoedit.js.
-import { снимки, главноеФото, индексГлавного } from "../../photo.js?v=20261202i";
+import { снимки, главноеФото, индексГлавного } from "../../photo.js?v=20261204a";
 // Маржа. Считает только показываемое: цену продажи от себестоимости этот
 // модуль не двигает — расчёт общий со складом на сайте (js/pricing.js).
-import { маржа } from "../../pricing.js?v=20261202i";
-import { редакторФото } from "../../photoedit.js?v=20261202i";
+import { маржа } from "../../pricing.js?v=20261204a";
+import { редакторФото } from "../../photoedit.js?v=20261204a";
 
 const PAGE = 40;   // рисуем порциями: 866 карточек разом вешают телефон
 const uid = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
