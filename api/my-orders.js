@@ -30,6 +30,8 @@ import { отправитьНакладнуюPDF, датаНакладной } f
 // Главное фото товара выбирает владелец звездой в карточке товара.
 // Правило общее с браузером — один модуль на всех: js/photo.js.
 import { главноеФото } from "../js/photo.js";
+// Номер заказа: order_no из базы, а пока миграции нет — короткий номер из id.
+import { номер } from "./lib/orderno.js";
 
 const CLIENT_TOKEN = process.env.CLIENT_BOT_TOKEN;
 const ADMIN_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -81,7 +83,7 @@ function видЗаказа(s, карточки) {
     итоги[it.currency] = (итоги[it.currency] || 0) + it.qty * it.unit_price;
   }
   return {
-    id: s.id, date: s.date, status: s.status, source: s.source || "bot",
+    id: s.id, no: номер(s), date: s.date, status: s.status, source: s.source || "bot",
     currency: s.currency || "som", items, totals: итоги, priced: оценён,
   };
 }
@@ -150,7 +152,7 @@ export default async function handler(req, res) {
       // Отдельно отмечаем правку ПОСЛЕ выставленных цен: там меняется итог
       // по уже согласованной цене, и владельцу стоит на это взглянуть.
       const когда = sale.status === ЖДЁТ_ОТВЕТА ? " (уже с ценами)" : "";
-      await уведомить(`✏️ Клиент поправил заказ${когда}\nКлиент: ${customer?.name || user.first_name || chatId}\n`
+      await уведомить(`✏️ Клиент поправил заказ № ${номер(sale)}${когда}\nКлиент: ${customer?.name || user.first_name || chatId}\n`
         + (qty > 0 ? `• ${имя} → ${qty}` : `• ${имя} — убрал из заказа`));
       return res.status(200).json({ ok: true });
     }
@@ -163,7 +165,7 @@ export default async function handler(req, res) {
         return res.status(409).json({ error: "Заказ уже в работе — отменить его можно только через нас." });
       }
       await spatch(`sales?id=eq.${encodeURIComponent(sale.id)}`, { status: ОТМЕНЁН });
-      await уведомить(`🚫 Клиент отменил заказ\nКлиент: ${customer?.name || user.first_name || chatId}\nПозиций было: ${(sale.items || []).length}`);
+      await уведомить(`🚫 Клиент отменил заказ № ${номер(sale)}\nКлиент: ${customer?.name || user.first_name || chatId}\nПозиций было: ${(sale.items || []).length}`);
       return res.status(200).json({ ok: true });
     }
 
@@ -180,8 +182,8 @@ export default async function handler(req, res) {
       await spatch(`sales?id=eq.${encodeURIComponent(sale.id)}`, { status: согласен ? "confirmed" : ЖДЁТ_ЦЕНЫ });
       const кто = [user.first_name, user.last_name].filter(Boolean).join(" ") || chatId;
       await уведомить(согласен
-        ? `✅ Заказ ПОДТВЕРЖДЁН (в приложении)\nКлиент: ${customer?.name || кто}\nПодтвердил: ${кто}\nПозиций: ${(sale.items || []).length}`
-        : `❌ Заказ ОТКЛОНЁН клиентом (в приложении)\nКлиент: ${customer?.name || кто}\nОтклонил: ${кто}\nПозиций: ${(sale.items || []).length}`);
+        ? `✅ Заказ № ${номер(sale)} ПОДТВЕРЖДЁН (в приложении)\nКлиент: ${customer?.name || кто}\nПодтвердил: ${кто}\nПозиций: ${(sale.items || []).length}`
+        : `❌ Заказ № ${номер(sale)} ОТКЛОНЁН клиентом (в приложении)\nКлиент: ${customer?.name || кто}\nОтклонил: ${кто}\nПозиций: ${(sale.items || []).length}`);
       return res.status(200).json({ ok: true });
     }
 

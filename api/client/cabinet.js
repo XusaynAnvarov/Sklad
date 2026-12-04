@@ -10,6 +10,7 @@ import { sget, okId } from "../lib/supa.js";
 import { этапыДляНакладных } from "../lib/fulfillment.js";
 import { собратьКабинет } from "../lib/cabinetdata.js";
 import { главноеФото } from "../../js/photo.js";
+import { выбор } from "../lib/schemacaps.js";
 
 const eid = (v) => encodeURIComponent(String(v || ""));
 
@@ -53,9 +54,11 @@ export default async function handler(req, res) {
 
   try {
     const cid = eid(client.customer_id);
+    // order_no читаем, только если миграция номеров уже применена.
+    const полеСделок = await выбор("sales", "id,date,created_at,currency,status,source,items", "order_no");
     const [customers, sales, payments] = await Promise.all([
       sget(`customers?id=eq.${cid}&select=id,name,contact,opening_debt`),
-      sget(`sales?customer_id=eq.${cid}&select=id,date,created_at,currency,status,source,items&order=date.desc`),
+      sget(`sales?customer_id=eq.${cid}&select=${полеСделок}&order=date.desc`),
       sget(`payments?customer_id=eq.${cid}&select=id,amount,currency,date,note&order=date.desc`),
     ]);
     const ids = [...new Set((sales || []).flatMap(s => (s.items || []).map(i => i.product_id)).filter(okId).map(String))];

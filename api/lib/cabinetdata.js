@@ -17,6 +17,7 @@
 //  Проверяется тестом _tools/tests/t-cabinet.mjs.
 // ========================================================================
 import { allocatePayments } from "./debt.js";
+import { номер } from "./orderno.js";
 
 const ВАЛЮТЫ = ["som", "usd", "yuan"];
 const ноль = () => ({ som: 0, usd: 0, yuan: 0 });
@@ -29,8 +30,9 @@ export const выдана = (s) => !!s && (!s.status || s.status === "final");
 export const этоВозврат = (s) => String((s && s.source) || "") === "refund";
 const ОТКРЫТЫЕ = ["order", "pending_confirm", "confirmed"];
 
-// Короткий номер накладной — тот же, что печатается в PDF и Excel.
-export const номер = (id) => String(id || "").slice(-6).toUpperCase();
+// Номер накладной/заказа — тот же, что печатается в PDF и Excel (api/lib/orderno.js):
+// order_no из базы, а пока его нет — короткий номер из id.
+export { номер };
 
 const время = (s) => new Date((s && (s.date || s.created_at)) || 0).getTime() || 0;
 
@@ -80,7 +82,7 @@ export function собратьКабинет({ customer, sales, payments, produc
       else pay = "debt";
       return {
         id: s.id,
-        no: номер(s.id),
+        no: номер(s),
         date: s.date || s.created_at || null,
         refund,
         items,
@@ -106,7 +108,7 @@ export function собратьКабинет({ customer, sales, payments, produc
       if (всеСЦеной) items.forEach(i => { if (totals[i.currency] !== undefined) totals[i.currency] = r2(totals[i.currency] + i.sum); });
       return {
         id: s.id,
-        no: номер(s.id),
+        no: номер(s),
         date: s.date || s.created_at || null,
         status: s.status,
         source: s.source || "manual",
@@ -134,7 +136,7 @@ export function собратьКабинет({ customer, sales, payments, produc
         const з = история.get(id) || { product_id: id, lines: [], last: null, count: 0, qty: 0, returned: 0 };
         const строка = {
           invoice_id: s.id,
-          no: номер(s.id),
+          no: номер(s),
           date: s.date || s.created_at || null,
           qty,
           unit_price,

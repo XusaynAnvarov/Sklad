@@ -3,6 +3,9 @@
 import { getValidClient } from "./lib/clientauth.js";
 import { sget, sinsert, spatch, okId } from "./lib/supa.js";
 import { слить, описание } from "./lib/mergeorder.js";
+// Номер заказа: order_no из базы (если миграция применена), иначе короткий номер из id.
+import { номер } from "./lib/orderno.js";
+import { выбор } from "./lib/schemacaps.js";
 
 // Не больше 20 заказов в час с одного клиента: каждый уходит владельцу
 // в Telegram, и без предела им можно было бы засыпать чат.
@@ -77,7 +80,9 @@ export default async function handler(req, res) {
     // нет, поэтому такой заказ возвращается владельцу на расчёт.
     let existing = null;
     try {
-      const ex = await sget(`sales?status=in.(order,pending_confirm)&customer_id=eq.${encodeURIComponent(client.customer_id)}&select=id,items,status&order=date.desc&limit=1`);
+      // order_no читаем, только если миграция номеров уже применена.
+      const поляЗаказа = await выбор("sales", "id,items,status", "order_no");
+      const ex = await sget(`sales?status=in.(order,pending_confirm)&customer_id=eq.${encodeURIComponent(client.customer_id)}&select=${поляЗаказа}&order=date.desc&limit=1`);
       existing = ex[0] || null;
     } catch {}
     const existingId = existing?.id || null;
@@ -127,7 +132,10 @@ export default async function handler(req, res) {
       const шапка = !existingId ? "🛒 Новый заказ с сайта"
         : былиЦены ? "➕ Клиент ДОПОЛНИЛ заказ — нужна цена на новое (с сайта)"
           : "➕ Клиент ДОПОЛНИЛ заказ (с сайта)";
-      const msg = `${шапка}\n\nКлиент: ${client.phone}\n\n${lines.join("\n")}`;
+      // Строка заказа: после записи (там уже есть order_no), иначе та, что читали до правки.
+      const номерЗаказа = номер(sale || existing || {});
+      const строкаНомера = номерЗаказа ? `Заказ № ${номерЗаказа}\n` : "";
+      const msg = `${шапка}\n${строкаНомера}\nКлиент: ${client.phone}\n\n${lines.join("\n")}`;
       try { await notifyAdmin(msg); } catch {}
     }
 

@@ -5,9 +5,12 @@
 //  (status='order'), пишет клиенту подтверждение и уведомляет владельца.
 //  ENV: CLIENT_BOT_TOKEN, TELEGRAM_BOT_TOKEN, ADMIN_CHAT_ID, SUPABASE_*
 // ========================================================================
-import { sget, supsert, spatch } from "./lib/supa.js";
+import { sget, sinsert, spatch } from "./lib/supa.js";
 import { verifyInitData } from "./lib/tg.js";
 import { слить, описание } from "./lib/mergeorder.js";
+// Номер заказа: order_no из базы (если миграция применена), иначе короткий номер из id.
+import { номер } from "./lib/orderno.js";
+import { выбор } from "./lib/schemacaps.js";
 
 const CLIENT_TOKEN = process.env.CLIENT_BOT_TOKEN;
 const ADMIN_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -88,15 +91,18 @@ export default async function handler(req, res) {
     // отдельной строкой.
     const ОТКРЫТЫЕ = "(order,pending_confirm)";
     let existing = null;
+    // order_no читаем, только если миграция номеров уже применена.
+    const поляЗаказа = await выбор("sales", "id,items,status", "order_no");
     try {
       let ex = [];
-      if (customer?.id) ex = await sget(`sales?customer_id=eq.${customer.id}&status=in.${ОТКРЫТЫЕ}&select=id,items,status&order=date.desc&limit=1`);
-      else { const all = await sget(`sales?status=in.${ОТКРЫТЫЕ}&select=id,items,status,order_from&order=date.desc&limit=30`); ex = (all || []).filter(r => String(r.order_from?.chat_id || "") === String(user.id)).slice(0, 1); }
+      if (customer?.id) ex = await sget(`sales?customer_id=eq.${customer.id}&status=in.${ОТКРЫТЫЕ}&select=${поляЗаказа}&order=date.desc&limit=1`);
+      else { const all = await sget(`sales?status=in.${ОТКРЫТЫЕ}&select=${поляЗаказа},order_from&order=date.desc&limit=30`); ex = (all || []).filter(r => String(r.order_from?.chat_id || "") === String(user.id)).slice(0, 1); }
       existing = ex[0] || null;
     } catch {}
     const existingId = existing?.id || null;
     const былиЦены = existing?.status === "pending_confirm";
     let добавлено = [];
+    let заказДляНомера = existing;   // строка заказа — из неё берём номер для уведомления
     if (existingId) {
       const слитые = слить(existing.items, saleItems);
       добавлено = описание(existing.items, слитые, Object.fromEntries(prods.map(p => [String(p.id), p.name])));
@@ -104,13 +110,16 @@ export default async function handler(req, res) {
       if (былиЦены) правка.status = "order";      // новым товарам нужна цена
       await spatch(`sales?id=eq.${encodeURIComponent(existingId)}`, правка);
     } else {
-      await supsert("sales", {
+      // sinsert, а не supsert: нужна созданная строка, чтобы назвать владельцу номер
+      // заказа. order_no клиент не передаёт и код не пишет — его выдаёт база.
+      const создано = await sinsert("sales", {
         customer_id: customer?.id || null,
         status: "order", source: "bot",
         date: new Date().toISOString(), currency: "som",
         items: saleItems,
         order_from: customer ? null : { chat_id: String(user.id), name: tgName, username: user.username || null },
       });
+      заказДляНомера = Array.isArray(создано) ? создано[0] : создано;
     }
 
     // подтверждение клиенту (на его языке) + уведомление владельцу
@@ -122,7 +131,9 @@ export default async function handler(req, res) {
     const хвост = existingId
       ? (добавлено.length ? "\n" + добавлено.join("\n") : "\nБез изменений")
       : `\nПозиций: ${saleItems.length}`;
-    await tgSend(ADMIN_TOKEN, ADMIN_CHAT, `${шапка}\nОт: ${customer?.name || tgName}${customer ? "" : " (не привязан)"}${хвост}`);
+    const номерЗаказа = заказДляНомера ? номер(заказДляНомера) : "";
+    const строкаНомера = номерЗаказа ? `Заказ № ${номерЗаказа}\n` : "";
+    await tgSend(ADMIN_TOKEN, ADMIN_CHAT, `${шапка}\n${строкаНомера}От: ${customer?.name || tgName}${customer ? "" : " (не привязан)"}${хвост}`);
 
     // repriced — заказ вернулся владельцу на расчёт: приложение скажет об
     // этом клиенту, чтобы он не ждал кнопку «Подтвердить», которой пока нет.

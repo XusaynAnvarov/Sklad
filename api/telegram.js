@@ -268,7 +268,7 @@ export default async function handler(req, res) {
       const byCur = {};
       items.forEach(it => { const c = it.currency || sale.currency; byCur[c] = (byCur[c] || 0) + it.qty * it.unit_price; });
       const totals = Object.entries(byCur).map(([c, v]) => `${v} ${sign[c] || c}`).join(" + ") || "—";
-      const txt = `📦 Заказ готов к подтверждению\n\n${lines.join("\n")}\n\nИтого: ${totals}\n\nПроверьте позиции и подтвердите заказ кнопкой ниже.`;
+      const txt = `📦 Заказ № ${номер(sale)} готов к подтверждению\n\n${lines.join("\n")}\n\nИтого: ${totals}\n\nПроверьте позиции и подтвердите заказ кнопкой ниже.`;
       const j = await tgJson(capi("sendMessage"), { chat_id, text: txt, reply_markup: { inline_keyboard: [[
         { text: "✅ Подтвердить", callback_data: "ocf:" + sid },
         { text: "❌ Отказаться", callback_data: "ocd:" + sid },

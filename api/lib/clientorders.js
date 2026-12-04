@@ -10,6 +10,7 @@
 //  чтобы приложение и бот не разошлись в том, чей это заказ.
 // ========================================================================
 import { sget, okId } from "./supa.js";
+import { выбор } from "./schemacaps.js";
 
 const eid = (v) => encodeURIComponent(String(v || ""));
 
@@ -66,7 +67,8 @@ export async function языкКлиента(chatId, customer) {
 // limit держим небольшим — в приложении смотрят последние, а не архив.
 export async function заказыКлиента(chatId, customer, limit = 40) {
   const id = String(chatId || "");
-  const поля = "id,date,currency,status,source,items,order_from";
+  // order_no читаем, только если миграция номеров уже применена.
+  const поля = await выбор("sales", "id,date,currency,status,source,items,order_from", "order_no");
   const собрано = new Map();
 
   if (customer?.id && okId(customer.id)) {
