@@ -396,7 +396,7 @@ html[data-theme="light"] .combo-item:hover,html[data-theme="light"] .combo-item.
   background:rgba(10,10,25,.5);backdrop-filter:blur(10px);padding:5px;border-radius:16px;box-shadow:var(--shadow);}
 .lang-switch.floating button{padding:6px 12px;}
 
-/* лайтбокс (js/gallery.js) вынесен в css/gallery.css — его используют и каталог, и сайт */
+/* просмотр фото во весь экран — js/gallery.js (стили инлайновые, этот файл не нужен) */
 .prod .ph{cursor:zoom-in;}
 html[data-theme="light"] .lang-switch.floating{background:rgba(255,255,255,.8);}
 
