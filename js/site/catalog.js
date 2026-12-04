@@ -1,11 +1,11 @@
 // Каталог товаров: витрина, карточки, поиск, категории
-import { api, isLoggedIn } from "./api.js?v=20261202f";
-import { t, sToast, кнопкаКакЗаказать } from "./app.js?v=20261202f";
-import { openTour } from "./tour.js?v=20261202f";
-import { openLogin } from "./auth.js?v=20261202f";
-import { thumb, full } from "../img.js?v=20261202f";
-import { подходит } from "../productsearch.js?v=20261202f";
-import { подписьКода } from "../catalogcode.js?v=20261202f";
+import { api, isLoggedIn } from "./api.js?v=20261202g";
+import { t, sToast, кнопкаКакЗаказать } from "./app.js?v=20261202g";
+import { openTour } from "./tour.js?v=20261202g";
+import { openLogin } from "./auth.js?v=20261202g";
+import { thumb, full } from "../img.js?v=20261202g";
+import { подходит } from "../productsearch.js?v=20261202g";
+import { подписьКода } from "../catalogcode.js?v=20261202g";
 
 // «Сообщить о поступлении»: ссылка в бота магазина с кодом товара.
 // Бот сам запишет ожидание и напишет, когда товар снова будет на складе.
@@ -18,9 +18,9 @@ function ссылкаСообщить(p) {
 }
 // Главное фото товара выбирает владелец (звезда в карточке товара на
 // складе), и это не обязательно первый снимок: см. js/photo.js.
-import { снимки, главноеФото, индексГлавного } from "../photo.js?v=20261202f";
-// Пружина, бросок, сопротивление на краю и ведение пальцем (js/spring.js).
-import { пустить, проекция, резинка, вести } from "../spring.js?v=20261202f";
+import { снимки, главноеФото, индексГлавного } from "../photo.js?v=20261202g";
+// Общая полноэкранная галерея (она же в «Заказать» и в /catalog): js/gallery.js.
+import { openGallery } from "../gallery.js?v=20261202g";
 
 const ЗНАЧОК_ФОТО = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
 
@@ -670,79 +670,4 @@ function mkEl(tag, cls = "") {
   const e = document.createElement(tag);
   if (cls) cls.split(" ").forEach(c => c && e.classList.add(c));
   return e;
-}
-
-// Полноэкранная галерея фото товара (стрелки + свайп), видна всем клиентам
-function openGallery(photos, start, name) {
-  if (!photos || !photos.length) return;
-  let idx = start || 0;
-  const ov = mkEl("div");
-  ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out";
-  const img = document.createElement("img");
-  img.style.cssText = "max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain";
-  img.addEventListener("click", (e) => e.stopPropagation());
-  const counter = mkEl("div"); counter.style.cssText = "position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px";
-  // Снимок берём через свой сервер (full), а не по адресу из базы: у большей
-  // части товаров там лежит адрес прежнего проекта Supabase, который уже не
-  // отвечает — на телефоне вместо фото открывался значок «картинка не
-  // загрузилась». /api/img ходит в ту базу, на которой сервер работает сейчас.
-  function show() { img.src = full(photos[idx]); counter.textContent = (name ? name + " · " : "") + (idx + 1) + " / " + photos.length; }
-
-  // Фото тянется за пальцем один к одному и долетает туда, куда брошено.
-  // Раньше было «сдвинул больше 40 px — листаем»: палец вёл, а фото стояло.
-  let тяга = null, сдвиг = 0;
-  const ширина = () => Math.max(1, ov.clientWidth || window.innerWidth);
-  const поставить = (x) => { сдвиг = x; img.style.transform = "translate3d(" + x + "px,0,0)"; };
-  const долететь = (куда, скорость, после) => {
-    if (тяга) тяга.стоп();
-    тяга = пустить({ от: сдвиг, к: куда, скорость, затухание: 1, отклик: 0.32,
-      наКадр: поставить, наКонец: () => { тяга = null; if (после) после(); } });
-  };
-  function go(d, e) {
-    if (e) e.stopPropagation();
-    idx = (idx + d + photos.length) % photos.length;
-    const край = ширина();
-    долететь(-d * край * 0.6, 0, () => { show(); поставить(d * край * 0.6); долететь(0, 0); });
-  }
-  function close() { document.removeEventListener("keydown", onKey); ov.remove(); }
-  const onKey = (e) => { if (e.key === "Escape") close(); else if (photos.length > 1 && e.key === "ArrowLeft") go(-1); else if (photos.length > 1 && e.key === "ArrowRight") go(1); };
-  document.addEventListener("keydown", onKey);
-  ov.addEventListener("click", close);
-  ov.append(img, counter);
-  if (photos.length > 1) {
-    const prev = mkEl("button"); prev.textContent = "‹";
-    const next = mkEl("button"); next.textContent = "›";
-    [prev, next].forEach(b => b.style.cssText = "position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.16);color:#fff;border:none;font-size:42px;width:54px;height:74px;border-radius:12px;cursor:pointer;line-height:1");
-    prev.style.left = "12px"; next.style.right = "12px";
-    prev.addEventListener("click", (e) => go(-1, e)); next.addEventListener("click", (e) => go(1, e));
-    ov.append(prev, next);
-
-    // После перетаскивания браузер всё равно шлёт клик, а клик по фону
-    // закрывает галерею — без этой отметки пролистывание пальцем закрывало
-    // бы её каждый раз.
-    let вели = 0;
-    ov.addEventListener("click", (e) => { if (Date.now() - вели < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
-
-    вести(ov, {
-      наНачало: () => { if (тяга) { тяга.стоп(); тяга = null; } },   // поймали на лету
-      наДвижение: ({ дх }) => {
-        const край = (idx === 0 && дх > 0) || (idx === photos.length - 1 && дх < 0);
-        поставить(край ? резинка(дх, ширина()) : дх);
-      },
-      наОтпускание: ({ дх, скорость }) => {
-        вели = Date.now();
-        const долёт = дх + проекция(скорость.x);     // куда бросок летит, а не где отпустили
-        const порог = ширина() * 0.28;
-        if (долёт < -порог && idx < photos.length - 1) {
-          долететь(-ширина() * 0.6, скорость.x, () => { idx++; show(); поставить(ширина() * 0.6); долететь(0, 0); });
-        } else if (долёт > порог && idx > 0) {
-          долететь(ширина() * 0.6, скорость.x, () => { idx--; show(); поставить(-ширина() * 0.6); долететь(0, 0); });
-        } else {
-          долететь(0, скорость.x);
-        }
-      },
-    });
-  }
-  document.body.append(ov);
-  show();
 }

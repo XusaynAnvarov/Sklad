@@ -9,17 +9,17 @@
 //  Цен в каталоге нет и не будет: цену клиент видит только в своём заказе,
 //  и только после того, как владелец её проставил.
 // ========================================================================
-import { el } from "../el.js?v=20261202f";
-import { icon } from "../icons.js?v=20261202f";
-import { toast } from "../ui.js?v=20261202f";
-import { setLang, applyI18n } from "../i18n.js?v=20261202f";
-import { кнопкаРазвернуть } from "../miniapp.js?v=20261202f";
-import { мои, каталог, подпись } from "./api.js?v=20261202f";
-import * as корзина from "./cart.js?v=20261202f";
-import { отметитьВизит } from "../site/visit.js?v=20261202f";
+import { el } from "../el.js?v=20261202g";
+import { icon } from "../icons.js?v=20261202g";
+import { toast } from "../ui.js?v=20261202g";
+import { setLang, applyI18n } from "../i18n.js?v=20261202g";
+import { кнопкаРазвернуть } from "../miniapp.js?v=20261202g";
+import { мои, каталог, подпись } from "./api.js?v=20261202g";
+import * as корзина from "./cart.js?v=20261202g";
+import { отметитьВизит } from "../site/visit.js?v=20261202g";
 
 // Метка версии кода — её сверяет сторож в HTML (устаревший модуль от старого SW).
-window.GM_JS_BUILD = "20261202f";
+window.GM_JS_BUILD = "20261202g";
 
 const TG = window.Telegram && window.Telegram.WebApp;
 const корень = () => document.getElementById("ord-root");
@@ -43,11 +43,11 @@ export const ctx = {
 };
 
 const ЭКРАНЫ = {
-  catalog: { title: "Каталог", mod: () => import("./screens/catalog.js?v=20261202f") },
-  cart:    { title: "Корзина", mod: () => import("./screens/cart.js?v=20261202f") },
-  orders:  { title: "Мои заказы", mod: () => import("./screens/myorders.js?v=20261202f") },
+  catalog: { title: "Каталог", mod: () => import("./screens/catalog.js?v=20261202g") },
+  cart:    { title: "Корзина", mod: () => import("./screens/cart.js?v=20261202g") },
+  orders:  { title: "Мои заказы", mod: () => import("./screens/myorders.js?v=20261202g") },
   // все оформленные накладные — в чате бота видны только последние десять
-  invoices: { title: "Накладные", mod: () => import("./screens/invoices.js?v=20261202f") },
+  invoices: { title: "Накладные", mod: () => import("./screens/invoices.js?v=20261202g") },
 };
 const ВКЛАДКИ = [
   { id: "catalog", label: "Каталог",    ic: "box" },

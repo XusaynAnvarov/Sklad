@@ -8,15 +8,15 @@
 //  E. Новый приход дороже цены продажи
 //  F. Заказы не оформлены (склад ещё не трогали — это норма)
 // ========================================================================
-import { el, toast, input, confirmDialog, showLoader, hideLoader } from "../ui.js?v=20261202f";
-import { icon } from "../icons.js?v=20261202f";
-import { fmt } from "../fx.js?v=20261202f";
-import { ensureBatches, sumQty, costAfter, returnToStock, currentCost, costOutlook } from "../inventory.js?v=20261202f";
-import { placeholder } from "./products.js?v=20261202f";
-import { openStockFix, unappliedSales } from "./stock_fix.js?v=20261202f";
-import { thumb } from "../img.js?v=20261202f";
-import { историяОстатков } from "./stock_history.js?v=20261202f";
-import { пересчётПоExcel } from "./stock_count.js?v=20261202f";
+import { el, toast, input, confirmDialog, showLoader, hideLoader } from "../ui.js?v=20261202g";
+import { icon } from "../icons.js?v=20261202g";
+import { fmt } from "../fx.js?v=20261202g";
+import { ensureBatches, sumQty, costAfter, returnToStock, currentCost, costOutlook } from "../inventory.js?v=20261202g";
+import { placeholder } from "./products.js?v=20261202g";
+import { openStockFix, unappliedSales } from "./stock_fix.js?v=20261202g";
+import { thumb } from "../img.js?v=20261202g";
+import { историяОстатков } from "./stock_history.js?v=20261202g";
+import { пересчётПоExcel } from "./stock_count.js?v=20261202g";
 
 export default async function render(page, ctx) {
   const [products, sales] = await Promise.all([ctx.db.products.list(), ctx.db.sales.list()]);

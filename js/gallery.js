@@ -1,53 +1,99 @@
 // ========================================================================
-//  ОБЩАЯ ГАЛЕРЕЯ ФОТО (во весь экран): стрелки, свайп, Esc, счётчик.
-//  Её используют публичный каталог (js/catalog.js) и страница «Заказать»
-//  (js/site/order.js). Стили — .lightbox в css/theme.css.
+//  ОБЩАЯ ГАЛЕРЕЯ ФОТО ТОВАРА (во весь экран) — ОДНА на весь сайт.
+//
+//  Её используют витрина сайта (js/site/catalog.js), раздел «Заказать»
+//  (js/site/order.js) и страница /catalog (js/catalog.js). Фото тянется за
+//  пальцем один к одному и долетает туда, куда брошено (js/spring.js).
+//  Стили инлайновые — отдельного css не нужно, поэтому галерея одинакова
+//  на любой странице, подключён ли у неё theme.css или нет.
+//
+//  z-index 9800: выше шапки сайта (100) и нижней панели кабинета (900),
+//  тостов (9000) и окон кабинета (9500); ниже заставки (9999) и ролика
+//  (10000) — галерею и они одновременно не открываются.
+//
+//  Галерею склада (js/ui.js) и мини-аппа (js/order/photo.js) не трогаем.
 // ========================================================================
-import { full } from "./img.js?v=20261202f";
+import { full } from "./img.js?v=20261202g";
+// Пружина, бросок, сопротивление на краю и ведение пальцем (js/spring.js).
+import { пустить, проекция, резинка, вести } from "./spring.js?v=20261202g";
 
-// увеличение фото по клику (повторный клик — закрыть)
-export function openLightbox(src) {
-  const box = document.createElement("div");
-  box.className = "lightbox";
-  const img = document.createElement("img");
-  // через свой сервер: адрес из базы у старых товаров ведёт на прежний
-  // проект Supabase, который уже не отвечает
-  img.src = full(src); box.append(img);
-  function close() { document.removeEventListener("keydown", onKey); box.classList.remove("show"); setTimeout(() => box.remove(), 250); }
-  const onKey = (e) => { if (e.key === "Escape") close(); };
-  document.addEventListener("keydown", onKey);
-  box.addEventListener("click", close);
-  document.body.append(box);
-  requestAnimationFrame(() => box.classList.add("show"));
+function mkEl(tag, cls = "") {
+  const e = document.createElement(tag);
+  if (cls) cls.split(" ").forEach(c => c && e.classList.add(c));
+  return e;
 }
 
-// галерея нескольких фото (стрелки + свайп)
+// Полноэкранная галерея фото товара (стрелки + ведение пальцем), видна всем клиентам
 export function openGallery(photos, start, name) {
   if (!photos || !photos.length) return;
-  if (photos.length === 1) return openLightbox(photos[0]);
   let idx = start || 0;
-  const box = document.createElement("div");
-  box.className = "lightbox";
+  const ov = mkEl("div");
+  ov.style.cssText = "position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out";
   const img = document.createElement("img");
+  img.style.cssText = "max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain";
   img.addEventListener("click", (e) => e.stopPropagation());
-  const counter = document.createElement("div");
-  counter.style.cssText = "position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px";
-  const prev = document.createElement("button"); prev.textContent = "‹";
-  const next = document.createElement("button"); next.textContent = "›";
-  [prev, next].forEach(b => b.style.cssText = "position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.16);color:#fff;border:none;font-size:42px;width:54px;height:74px;border-radius:12px;cursor:pointer;line-height:1;z-index:2");
-  prev.style.left = "12px"; next.style.right = "12px";
+  const counter = mkEl("div"); counter.style.cssText = "position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px";
+  // Снимок берём через свой сервер (full), а не по адресу из базы: у большей
+  // части товаров там лежит адрес прежнего проекта Supabase, который уже не
+  // отвечает — на телефоне вместо фото открывался значок «картинка не
+  // загрузилась». /api/img ходит в ту базу, на которой сервер работает сейчас.
   function show() { img.src = full(photos[idx]); counter.textContent = (name ? name + " · " : "") + (idx + 1) + " / " + photos.length; }
-  function go(d, e) { if (e) e.stopPropagation(); idx = (idx + d + photos.length) % photos.length; show(); }
-  prev.addEventListener("click", (e) => go(-1, e)); next.addEventListener("click", (e) => go(1, e));
-  function close() { document.removeEventListener("keydown", onKey); box.classList.remove("show"); setTimeout(() => box.remove(), 250); }
-  const onKey = (e) => { if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); else if (e.key === "Escape") close(); };
+
+  // Фото тянется за пальцем один к одному и долетает туда, куда брошено.
+  // Раньше было «сдвинул больше 40 px — листаем»: палец вёл, а фото стояло.
+  let тяга = null, сдвиг = 0;
+  const ширина = () => Math.max(1, ov.clientWidth || window.innerWidth);
+  const поставить = (x) => { сдвиг = x; img.style.transform = "translate3d(" + x + "px,0,0)"; };
+  const долететь = (куда, скорость, после) => {
+    if (тяга) тяга.стоп();
+    тяга = пустить({ от: сдвиг, к: куда, скорость, затухание: 1, отклик: 0.32,
+      наКадр: поставить, наКонец: () => { тяга = null; if (после) после(); } });
+  };
+  function go(d, e) {
+    if (e) e.stopPropagation();
+    idx = (idx + d + photos.length) % photos.length;
+    const край = ширина();
+    долететь(-d * край * 0.6, 0, () => { show(); поставить(d * край * 0.6); долететь(0, 0); });
+  }
+  function close() { document.removeEventListener("keydown", onKey); ov.remove(); }
+  const onKey = (e) => { if (e.key === "Escape") close(); else if (photos.length > 1 && e.key === "ArrowLeft") go(-1); else if (photos.length > 1 && e.key === "ArrowRight") go(1); };
   document.addEventListener("keydown", onKey);
-  box.addEventListener("click", close);
-  let sx = 0;
-  box.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
-  box.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
-  box.append(img, counter, prev, next);
-  document.body.append(box);
+  ov.addEventListener("click", close);
+  ov.append(img, counter);
+  if (photos.length > 1) {
+    const prev = mkEl("button"); prev.textContent = "‹";
+    const next = mkEl("button"); next.textContent = "›";
+    [prev, next].forEach(b => b.style.cssText = "position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.16);color:#fff;border:none;font-size:42px;width:54px;height:74px;border-radius:12px;cursor:pointer;line-height:1");
+    prev.style.left = "12px"; next.style.right = "12px";
+    prev.addEventListener("click", (e) => go(-1, e)); next.addEventListener("click", (e) => go(1, e));
+    ov.append(prev, next);
+
+    // После перетаскивания браузер всё равно шлёт клик, а клик по фону
+    // закрывает галерею — без этой отметки пролистывание пальцем закрывало
+    // бы её каждый раз.
+    let вели = 0;
+    ov.addEventListener("click", (e) => { if (Date.now() - вели < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+    вести(ov, {
+      наНачало: () => { if (тяга) { тяга.стоп(); тяга = null; } },   // поймали на лету
+      наДвижение: ({ дх }) => {
+        const край = (idx === 0 && дх > 0) || (idx === photos.length - 1 && дх < 0);
+        поставить(край ? резинка(дх, ширина()) : дх);
+      },
+      наОтпускание: ({ дх, скорость }) => {
+        вели = Date.now();
+        const долёт = дх + проекция(скорость.x);     // куда бросок летит, а не где отпустили
+        const порог = ширина() * 0.28;
+        if (долёт < -порог && idx < photos.length - 1) {
+          долететь(-ширина() * 0.6, скорость.x, () => { idx++; show(); поставить(ширина() * 0.6); долететь(0, 0); });
+        } else if (долёт > порог && idx > 0) {
+          долететь(ширина() * 0.6, скорость.x, () => { idx--; show(); поставить(-ширина() * 0.6); долететь(0, 0); });
+        } else {
+          долететь(0, скорость.x);
+        }
+      },
+    });
+  }
+  document.body.append(ov);
   show();
-  requestAnimationFrame(() => box.classList.add("show"));
 }
