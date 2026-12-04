@@ -6,6 +6,8 @@ import { слить, описание } from "./lib/mergeorder.js";
 // Номер заказа: order_no из базы (если миграция применена), иначе короткий номер из id.
 import { номер } from "./lib/orderno.js";
 import { выбор } from "./lib/schemacaps.js";
+// Повторная отправка того же заказа (двойной тап, обрыв связи) не создаёт второй.
+import { ключКлиента, собратьКлюч, занять, завершить, освободить } from "./lib/idem.js";
 
 // Не больше 20 заказов в час с одного клиента: каждый уходит владельцу
 // в Telegram, и без предела им можно было бы засыпать чат.
@@ -50,7 +52,29 @@ export default async function handler(req, res) {
     if (it.qty !== undefined && !(Number.isFinite(q) && q > 0 && q <= 100000)) return res.status(400).json({ error: "Неверное количество" });
   }
   if (!items.length) return res.status(400).json({ error: "Корзина пуста" });
-  if (client.customer_id && !можно(String(client.customer_id))) return res.status(429).json({ error: "Слишком много заказов подряд. Попробуйте позже." });
+
+  // Ключ повтора. Берём из запроса (idem), но в хранилище он попадает только
+  // вместе с id аккаунта ИЗ ПРОВЕРЕННОГО токена и с отпечатком корзины: чужой
+  // ключ другому клиенту ничего не даст. Не прислал — запасной ключ из
+  // аккаунта и корзины на 30 секунд.
+  const от = ключКлиента(body && body.idem);
+  if (от.плохой) return res.status(400).json({ error: "Неверный ключ повтора" });
+  const { ключ: ключПовтора, мс } = собратьКлюч({
+    область: "site-order", пользователь: client.sub, ключКлиента: от.ключ || null,
+    позиции: items.map(it => [String(it.product_id), Number(it.qty) || 1]),
+  });
+  const занято = занять(ключПовтора, мс);
+  if (!занято.новый) {
+    // Уже было: отдаём тот же ответ и НЕ трогаем заказ (и предел «20 в час» не тратим).
+    if (занято.результат) return res.status(200).json(занято.результат);
+    return res.status(409).json({ error: "Заказ уже отправляется, подождите несколько секунд." });
+  }
+  let готово = false;   // ответ сохранён — ключ освобождать нельзя
+
+  if (client.customer_id && !можно(String(client.customer_id))) {
+    освободить(ключПовтора, занято.метка);
+    return res.status(429).json({ error: "Слишком много заказов подряд. Попробуйте позже." });
+  }
 
   try {
     // проверяем наличие товаров
@@ -123,6 +147,11 @@ export default async function handler(req, res) {
       sale = Array.isArray(created) ? created[0] : created;
     }
 
+    // Заказ записан. Ответ запоминаем сразу, до уведомления: повтор получит
+    // этот же ответ, а не создаст второй заказ.
+    const ответ = { id: sale?.id || null, status: "order" };
+    готово = завершить(ключПовтора, ответ, занято.метка);
+
     // уведомление владельцу
     const adminChatId = process.env.ADMIN_CHAT_ID;
     if (adminChatId) {
@@ -139,9 +168,12 @@ export default async function handler(req, res) {
       try { await notifyAdmin(msg); } catch {}
     }
 
-    return res.status(200).json({ id: sale?.id || null, status: "order" });
+    return res.status(200).json(ответ);
   } catch (e) {
     console.error("site-order error", e);
     return res.status(500).json({ error: "Ошибка сервера" });
+  } finally {
+    // Любой выход без записанного заказа (ошибка, «нет в наличии») снимает ключ — клиент сможет повторить.
+    if (!готово) освободить(ключПовтора, занято.метка);
   }
 }

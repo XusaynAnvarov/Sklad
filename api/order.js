@@ -11,6 +11,8 @@ import { слить, описание } from "./lib/mergeorder.js";
 // Номер заказа: order_no из базы (если миграция применена), иначе короткий номер из id.
 import { номер } from "./lib/orderno.js";
 import { выбор } from "./lib/schemacaps.js";
+// Повторная отправка того же заказа (двойной тап, обрыв связи) не создаёт второй.
+import { ключКлиента, собратьКлюч, занять, завершить, освободить } from "./lib/idem.js";
 
 const CLIENT_TOKEN = process.env.CLIENT_BOT_TOKEN;
 const ADMIN_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -57,6 +59,21 @@ export default async function handler(req, res) {
     if (UUID.test(id) && qty > 0) want.set(id, qty);
   }
   if (!want.size) return res.status(400).json({ error: "Нет валидных товаров" });
+
+  // Ключ повтора. Берём из запроса (idem), но в хранилище он попадает только
+  // вместе с id пользователя ИЗ ПРОВЕРЕННОГО initData и с отпечатком корзины:
+  // чужой ключ другому клиенту ничего не даст. Не прислал — запасной ключ
+  // из пользователя и корзины на 30 секунд.
+  const от = ключКлиента(body && body.idem);
+  if (от.плохой) return res.status(400).json({ error: "Неверный ключ повтора" });
+  const { ключ: ключПовтора, мс } = собратьКлюч({ область: "tg-order", пользователь: user.id, ключКлиента: от.ключ || null, позиции: want });
+  const занято = занять(ключПовтора, мс);
+  if (!занято.новый) {
+    // Уже было: отдаём тот же ответ и НЕ трогаем заказ.
+    if (занято.результат) return res.status(200).json(занято.результат);
+    return res.status(409).json({ error: "Заказ уже отправляется, подождите несколько секунд." });
+  }
+  let готово = false;   // ответ сохранён — ключ освобождать нельзя
 
   try {
     // подтверждаем, что товары существуют И в наличии (нет в наличии — заказать нельзя)
@@ -122,6 +139,11 @@ export default async function handler(req, res) {
       заказДляНомера = Array.isArray(создано) ? создано[0] : создано;
     }
 
+    // Заказ записан. Ответ запоминаем сразу, до уведомлений: если что-то
+    // упадёт дальше, повтор получит этот же ответ, а не создаст второй заказ.
+    const ответ = { ok: true, merged: !!existingId, repriced: !!былиЦены, skipped: пропущены };
+    готово = завершить(ключПовтора, ответ, занято.метка);
+
     // подтверждение клиенту (на его языке) + уведомление владельцу
     const lang = await clientLang(user.id, customer);
     await tgSend(CLIENT_TOKEN, user.id, OK_MSG[lang] || OK_MSG.ru);
@@ -137,8 +159,11 @@ export default async function handler(req, res) {
 
     // repriced — заказ вернулся владельцу на расчёт: приложение скажет об
     // этом клиенту, чтобы он не ждал кнопку «Подтвердить», которой пока нет.
-    return res.status(200).json({ ok: true, merged: !!existingId, repriced: !!былиЦены, skipped: пропущены });
+    return res.status(200).json(ответ);
   } catch (e) {
     return res.status(500).json({ error: "Ошибка сервера" });
+  } finally {
+    // Любой выход без записанного заказа (ошибка, «нет в наличии») снимает ключ — клиент сможет повторить.
+    if (!готово) освободить(ключПовтора, занято.метка);
   }
 }

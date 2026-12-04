@@ -54,6 +54,41 @@ export const добавить = (id, сколько = 1) => поставить(i
 export function очистить() {
   корзина.clear();
   сохранить();
+  // Корзину отправили успешно — следующая отправка получит новый ключ.
+  try { localStorage.removeItem(КЛЮЧ_ОТПРАВКИ); } catch {}
+  ключВПамяти = "";
+}
+
+// ---------- Ключ отправки (защита от дубля заказа) ----------
+// Один на попытку отправки. Пока заказ не ушёл успешно, ключ остаётся тем же:
+// если связь оборвалась и клиент нажал «Отправить» снова, сервер узнает
+// повтор и не создаст второй заказ. После успешной отправки (очистить())
+// ключ сбрасывается, и следующий заказ получит новый.
+// Хранится в localStorage, чтобы пережить сворачивание Telegram.
+const КЛЮЧ_ОТПРАВКИ = "gm_order_idem_v1";
+let ключВПамяти = "";
+
+function новыйСлучайныйКлюч() {
+  try {
+    if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") return globalThis.crypto.randomUUID();
+    if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === "function") {
+      const b = globalThis.crypto.getRandomValues(new Uint8Array(16));
+      return Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+    }
+  } catch {}
+  // совсем старый WebView: время + случайное (для защиты от повтора этого достаточно)
+  return "k" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12);
+}
+
+export function ключОтправки() {
+  if (ключВПамяти) return ключВПамяти;
+  try {
+    const был = localStorage.getItem(КЛЮЧ_ОТПРАВКИ);
+    if (был && /^[A-Za-z0-9_-]{8,64}$/.test(был)) return (ключВПамяти = был);
+  } catch {}
+  ключВПамяти = новыйСлучайныйКлюч();
+  try { localStorage.setItem(КЛЮЧ_ОТПРАВКИ, ключВПамяти); } catch {}
+  return ключВПамяти;
 }
 
 // Убрать из корзины товары, которых больше нет в каталоге: иначе клиент
