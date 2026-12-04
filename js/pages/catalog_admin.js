@@ -1,14 +1,14 @@
 // ========================================================================
 //  «КАТАЛОГ» в админке — предпросмотр, ссылка, отправка клиенту через бота
 // ========================================================================
-import { el, toast, field, input } from "../ui.js?v=20261202g";
-import { sendToClient } from "../telegram.js?v=20261202g";
-import { statusOf, placeholder } from "./products.js?v=20261202g";
-import { icon } from "../icons.js?v=20261202g";
-import { thumb } from "../img.js?v=20261202g";
-import { authHeaders } from "../db.js?v=20261202g";
-import { естьКолонкаКода, раздел } from "../catalogcode.js?v=20261202g";
-import { РАЗДЕЛЫ } from "../catalogbook-text.js?v=20261202g";
+import { el, toast, field, input } from "../ui.js?v=20261202h";
+import { sendToClient } from "../telegram.js?v=20261202h";
+import { statusOf, placeholder } from "./products.js?v=20261202h";
+import { icon } from "../icons.js?v=20261202h";
+import { thumb } from "../img.js?v=20261202h";
+import { authHeaders } from "../db.js?v=20261202h";
+import { естьКолонкаКода, раздел } from "../catalogcode.js?v=20261202h";
+import { РАЗДЕЛЫ } from "../catalogbook-text.js?v=20261202h";
 
 const cfg = window.APP_CONFIG || {};
 

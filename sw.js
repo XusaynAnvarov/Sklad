@@ -2,8 +2,8 @@
 //  Service Worker — оффлайн-оболочка + быстрый старт (stale-while-revalidate).
 //  Данные (Supabase/api) НЕ кэшируем — всегда из сети.
 // ========================================================================
-const CACHE = "sklad-v303";
-const BUILD = "20261202g";   // версия кода: по ней ловим устаревшую страницу
+const CACHE = "sklad-v304";
+const BUILD = "20261202h";   // версия кода: по ней ловим устаревшую страницу
 const SHELL = ["./", "./index.html", "./admin.html", "./catalog.html", "./sklad.html", "./css/theme.css", "./css/site.css", "./css/glassos.css", "./css/glassos-site.css", "./config.js", "./icon.svg", "./favicon.svg", "./manifest.webmanifest"];
 // код (html/css/js) грузим «сеть в приоритете», чтобы изменения были видны сразу;
 // картинки/иконки/шрифты — из кэша (быстро + офлайн).
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (e) => {
   // JS/CSS: добавляем ?v=CACHE к запросу → Cloudflare/nginx отдают immutable-файл как НОВЫЙ
   // URL при смене версии (иначе старый код «застревает» в кэше Cloudflare). Кэшируем под исходным URL.
   if (url.pathname.endsWith(".js") || url.pathname.endsWith(".css")) {
-    // Версию из адреса (?v=20261202g — её ставит свежая страница) НЕ
+    // Версию из адреса (?v=20261202h — её ставит свежая страница) НЕ
     // выбрасываем, а дописываем к ней имя кэша. Раньше SW подменял её своим
     // именем, и первая загрузка после выкладки под старым SW тянула из
     // Cloudflare вчерашний код (так 01.12 склад открылся со старой шапкой).

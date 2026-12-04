@@ -19,8 +19,8 @@
 //  Здесь только расчёт, без записи, — поэтому проверяется тестом
 //  _tools/tests/t-refund.mjs.
 // ========================================================================
-import { ensureBatches, returnToStock, sumQty, costAfter } from "./inventory.js?v=20261202g";
-import { isIssued } from "./debt.js?v=20261202g";
+import { ensureBatches, returnToStock, sumQty, costAfter } from "./inventory.js?v=20261202h";
+import { isIssued } from "./debt.js?v=20261202h";
 
 const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
 

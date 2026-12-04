@@ -13,9 +13,9 @@
 //
 //  Галерею склада (js/ui.js) и мини-аппа (js/order/photo.js) не трогаем.
 // ========================================================================
-import { full } from "./img.js?v=20261202g";
+import { full } from "./img.js?v=20261202h";
 // Пружина, бросок, сопротивление на краю и ведение пальцем (js/spring.js).
-import { пустить, проекция, резинка, вести } from "./spring.js?v=20261202g";
+import { пустить, проекция, резинка, вести } from "./spring.js?v=20261202h";
 
 function mkEl(tag, cls = "") {
   const e = document.createElement(tag);
@@ -30,14 +30,25 @@ export function openGallery(photos, start, name) {
   const ov = mkEl("div");
   ov.style.cssText = "position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out";
   const img = document.createElement("img");
-  img.style.cssText = "max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain";
-  img.addEventListener("click", (e) => e.stopPropagation());
+  // Высота: до 92 % экрана, но не больше «экран минус 96 px». Подпись стоит
+  // внизу (bottom:18px, ~40 px вместе с текстом), и фото при таком пределе
+  // никогда не наезжает на неё — даже на низком экране телефона вбок (там
+  // 92vh дало бы наезд). На обычном экране это ~88 %.
+  img.style.cssText = "max-width:92vw;max-height:min(92vh,calc(100vh - 96px));border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain";
+  // Клик (тап) по самому фото закрывает просмотр — как и клик по фону: событие
+  // идёт вверх к оверлею. Перетаскивание не закрывает: после ведения оверлей
+  // гасит клик в фазе перехвата (см. «вели» ниже), стрелки гасят клик сами.
   const counter = mkEl("div"); counter.style.cssText = "position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px";
   // Снимок берём через свой сервер (full), а не по адресу из базы: у большей
   // части товаров там лежит адрес прежнего проекта Supabase, который уже не
   // отвечает — на телефоне вместо фото открывался значок «картинка не
   // загрузилась». /api/img ходит в ту базу, на которой сервер работает сейчас.
-  function show() { img.src = full(photos[idx]); counter.textContent = (name ? name + " · " : "") + (idx + 1) + " / " + photos.length; }
+  function show() {
+    img.src = full(photos[idx]);
+    // счётчик «i / N» — только когда снимков больше одного; название — всегда
+    const н = photos.length > 1 ? (idx + 1) + " / " + photos.length : "";
+    counter.textContent = [name, н].filter(Boolean).join(" · ");
+  }
 
   // Фото тянется за пальцем один к одному и долетает туда, куда брошено.
   // Раньше было «сдвинул больше 40 px — листаем»: палец вёл, а фото стояло.
