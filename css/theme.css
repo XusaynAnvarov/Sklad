@@ -396,13 +396,7 @@ html[data-theme="light"] .combo-item:hover,html[data-theme="light"] .combo-item.
   background:rgba(10,10,25,.5);backdrop-filter:blur(10px);padding:5px;border-radius:16px;box-shadow:var(--shadow);}
 .lang-switch.floating button{padding:6px 12px;}
 
-/* увеличение фото в каталоге (лайтбокс) */
-.lightbox{position:fixed;inset:0;z-index:500;background:rgba(3,3,12,.9);display:grid;place-items:center;
-  opacity:0;transition:opacity .25s;cursor:zoom-out;padding:20px;}
-.lightbox.show{opacity:1;}
-.lightbox img{max-width:92vw;max-height:92vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);
-  transform:scale(.85);transition:transform .25s;}
-.lightbox.show img{transform:scale(1);}
+/* лайтбокс (js/gallery.js) вынесен в css/gallery.css — его используют и каталог, и сайт */
 .prod .ph{cursor:zoom-in;}
 html[data-theme="light"] .lang-switch.floating{background:rgba(255,255,255,.8);}
 
