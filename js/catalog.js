@@ -6,62 +6,19 @@
 //  здесь же, мобильный вид приходилось выбивать заплатками поверх
 //  десктопных стилей — и в итоге страдало и то, и другое.
 // ========================================================================
-import { initCursorGlow, initTheme, initStarfield, makeThemeToggle } from "./effects.js?v=20261202e";
-import { applyI18n, makeLangSwitcher } from "./i18n.js?v=20261202e";
-import { iconSvg } from "./icons.js?v=20261202e";
-import { thumb, full } from "./img.js?v=20261202e";
-import { подходит } from "./productsearch.js?v=20261202e";
-import { подписьКода } from "./catalogcode.js?v=20261202e";
+import { initCursorGlow, initTheme, initStarfield, makeThemeToggle } from "./effects.js?v=20261202f";
+import { applyI18n, makeLangSwitcher } from "./i18n.js?v=20261202f";
+import { iconSvg } from "./icons.js?v=20261202f";
+import { thumb, full } from "./img.js?v=20261202f";
+import { openGallery } from "./gallery.js?v=20261202f";
+import { подходит } from "./productsearch.js?v=20261202f";
+import { подписьКода } from "./catalogcode.js?v=20261202f";
 // Главное фото товара выбирает владелец (звезда в карточке товара), и это
 // не обязательно первый снимок по порядку: см. js/photo.js.
-import { снимки, главноеФото, индексГлавного } from "./photo.js?v=20261202e";
+import { снимки, главноеФото, индексГлавного } from "./photo.js?v=20261202f";
 
 // Метка версии кода — её сверяет сторож в HTML (устаревший модуль от старого SW).
-window.GM_JS_BUILD = "20261202e";
-
-// увеличение фото по клику (повторный клик — закрыть)
-function openLightbox(src) {
-  const box = document.createElement("div");
-  box.className = "lightbox";
-  const img = document.createElement("img");
-  // через свой сервер: адрес из базы у старых товаров ведёт на прежний
-  // проект Supabase, который уже не отвечает
-  img.src = full(src); box.append(img);
-  box.addEventListener("click", () => { box.classList.remove("show"); setTimeout(() => box.remove(), 250); });
-  document.body.append(box);
-  requestAnimationFrame(() => box.classList.add("show"));
-}
-
-// галерея нескольких фото (стрелки + свайп)
-function openGallery(photos, start, name) {
-  if (!photos || !photos.length) return;
-  if (photos.length === 1) return openLightbox(photos[0]);
-  let idx = start || 0;
-  const box = document.createElement("div");
-  box.className = "lightbox";
-  const img = document.createElement("img");
-  img.addEventListener("click", (e) => e.stopPropagation());
-  const counter = document.createElement("div");
-  counter.style.cssText = "position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px";
-  const prev = document.createElement("button"); prev.textContent = "‹";
-  const next = document.createElement("button"); next.textContent = "›";
-  [prev, next].forEach(b => b.style.cssText = "position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.16);color:#fff;border:none;font-size:42px;width:54px;height:74px;border-radius:12px;cursor:pointer;line-height:1;z-index:2");
-  prev.style.left = "12px"; next.style.right = "12px";
-  function show() { img.src = full(photos[idx]); counter.textContent = (name ? name + " · " : "") + (idx + 1) + " / " + photos.length; }
-  function go(d, e) { if (e) e.stopPropagation(); idx = (idx + d + photos.length) % photos.length; show(); }
-  prev.addEventListener("click", (e) => go(-1, e)); next.addEventListener("click", (e) => go(1, e));
-  function close() { document.removeEventListener("keydown", onKey); box.classList.remove("show"); setTimeout(() => box.remove(), 250); }
-  const onKey = (e) => { if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); else if (e.key === "Escape") close(); };
-  document.addEventListener("keydown", onKey);
-  box.addEventListener("click", close);
-  let sx = 0;
-  box.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
-  box.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
-  box.append(img, counter, prev, next);
-  document.body.append(box);
-  show();
-  requestAnimationFrame(() => box.classList.add("show"));
-}
+window.GM_JS_BUILD = "20261202f";
 
 const cfg = window.APP_CONFIG || {};
 const useSupabase = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
@@ -222,7 +179,7 @@ function wirePdfButton() {
     if (!items.length) return;
     btn.disabled = true;
     try {
-      const m = await import("./catalog-pdf.js?v=20261202e");
+      const m = await import("./catalog-pdf.js?v=20261202f");
       await m.downloadCatalogPDF(groupByCategory(items), (done, total) => {   // PDF — всегда все товары
         btn.textContent = `Готовим PDF… ${done}/${total}`;
       });
@@ -236,7 +193,7 @@ function wirePdfButton() {
 
 // PWA: service worker (не в Telegram-мини-аппе)
 if (!TG && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=301", { updateViaCache: "none" }).catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=302", { updateViaCache: "none" }).catch(() => {}));
   let _swRefreshing = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (_swRefreshing) return; _swRefreshing = true; location.reload();

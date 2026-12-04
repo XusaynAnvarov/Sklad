@@ -14,6 +14,8 @@
 import { sget, supsert, okId } from "./supa.js";
 import { СВОЯ_БАЗА, база } from "./pg.js";
 import { забыть } from "./memcache.js";
+import { номер } from "./orderno.js";
+import { выбор } from "./schemacaps.js";
 
 const SB_URL = () => process.env.SUPABASE_URL;
 const SB_KEY = () => process.env.SUPABASE_SERVICE_KEY;
@@ -23,8 +25,9 @@ export const ДЕЙСТВИЯ = ["track", "pack", "ship", "correct"];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const этоUuid = (v) => UUID.test(String(v || ""));
 
-// Короткий номер — тот же, что печатается в PDF накладной (api/lib/pdf.js).
-export const номерЗаказа = (id) => String(id || "").replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase();
+// Номер заказа — тот же, что печатается в PDF накладной (api/lib/pdf.js): order_no из базы,
+// а пока его нет — короткий номер из id. Лучше передавать объект заказа (нужен order_no).
+export const номерЗаказа = номер;
 
 // Текст из запроса: без управляющих символов, обрезан по длине.
 export const обрезать = (v, n) => {
@@ -261,7 +264,8 @@ export async function уведомитьКлиента(sale_id, row) {
   const token = process.env.CLIENT_BOT_TOKEN;
   if (!token || !row || !["packed", "shipped"].includes(row.stage) || !okId(sale_id)) return false;
   try {
-    const sale = (await sget(`sales?id=eq.${encodeURIComponent(sale_id)}&select=id,customer_id,date,order_from`))[0];
+    const поляЗаказа = await выбор("sales", "id,customer_id,date,order_from", "order_no");
+    const sale = (await sget(`sales?id=eq.${encodeURIComponent(sale_id)}&select=${поляЗаказа}`))[0];
     if (!sale) return false;
     let customer = null;
     if (sale.customer_id && okId(sale.customer_id)) {
@@ -275,7 +279,7 @@ export async function уведомитьКлиента(sale_id, row) {
     }
     if (!["ru", "uz", "en"].includes(lang)) lang = "ru";
     const d = new Date(sale.date || Date.now()).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" });
-    let text = ТЕКСТ[row.stage][lang](номерЗаказа(sale.id), d);
+    let text = ТЕКСТ[row.stage][lang](номерЗаказа(sale), d);
     if (row.stage === "shipped") {
       if (row.carrier) text += `\n${ТЕКСТ.carrier[lang]}: ${row.carrier}`;
       if (row.tracking) text += `\n${ТЕКСТ.tracking[lang]}: ${row.tracking}`;

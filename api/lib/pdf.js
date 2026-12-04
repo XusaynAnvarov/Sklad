@@ -13,6 +13,8 @@ import { главноеФото } from "../../js/photo.js";
 import { поКоробкам, видКоробки, местВсего, таЖеКоробка } from "../../js/boxes.js";
 // Знак GENERAL MODERN 2026 — пути из фирменного пакета (brand/gm-2026)
 import { GM } from "../../js/shared/gm-brand.js";
+// Номер накладной: order_no из базы, а пока его нет — короткий номер из id.
+import { номер } from "./orderno.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SIGN = { yuan: "¥", usd: "$", som: "сум" };
@@ -242,7 +244,7 @@ export async function buildInvoicePDF({ sale, customer, products, company = "GEN
   function шапкаДокумента(y) {
     const отступ = знак(pg, M, y + 20, 34) + 11;
     T(company, M + отступ, y, 15, bold);
-    TR("№ " + String(sale.id || "").replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase(), R, y, 12, bold);
+    TR("№ " + номер(sale), R, y, 12, bold);
     y -= 14;
     T("Накладная / Hisob-faktura", M + отступ, y, 8.5, reg, GREY);
     TR("от " + new Date(sale.date).toLocaleDateString("ru-RU"), R, y, 9, reg, GREY);

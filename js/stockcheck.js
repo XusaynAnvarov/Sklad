@@ -6,8 +6,8 @@
 //  каждый по-своему, но список проблем у обоих обязан быть один, иначе
 //  «на компьютере чисто, а в телефоне десять расхождений».
 // ========================================================================
-import { ensureBatches, sumQty, currentCost, costOutlook } from "./inventory.js?v=20261202e";
-import { isIssued } from "./debt.js?v=20261202e";
+import { ensureBatches, sumQty, currentCost, costOutlook } from "./inventory.js?v=20261202f";
+import { isIssued } from "./debt.js?v=20261202f";
 
 // Накладная оформлена, но товар со склада не сняли.
 //

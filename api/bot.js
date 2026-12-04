@@ -11,6 +11,8 @@ import { buildInvoicePDF, buildReconciliationPDF } from "./lib/pdf.js";
 import { invoiceCoverageStatus, invoiceDebtSummary } from "./lib/debt.js";
 import { отправитьНакладнуюPDF } from "./lib/invoicesend.js";
 import { накладныеКлиента, подписьКнопки, своя } from "./lib/clientinvoices.js";
+// Номер заказа: order_no из базы (если миграция применена), иначе короткий номер из id.
+import { номер } from "./lib/orderno.js";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { touchTelegram, registerTelegramContact, setTelegramGeo, parseStartPayload, recordEvent, botRate,
@@ -1014,8 +1016,8 @@ export default async function handler(req, res) {
         const who = ([cq.from?.first_name, cq.from?.last_name].filter(Boolean).join(" ") || "—") + (cq.from?.username ? " (@" + cq.from.username + ")" : "");
         const nPos = (sale.items || []).length;
         await notifyAdmin(confirm
-          ? `✅ Заказ ПОДТВЕРЖДЁН\nКлиент: ${custName}\nПодтвердил: ${who}\nПозиций: ${nPos}`
-          : `❌ Заказ ОТМЕНЁН клиентом\nКлиент: ${custName}\nОтменил: ${who}\nПозиций: ${nPos}`);
+          ? `✅ Заказ ПОДТВЕРЖДЁН\nЗаказ № ${номер(sale)}\nКлиент: ${custName}\nПодтвердил: ${who}\nПозиций: ${nPos}`
+          : `❌ Заказ ОТМЕНЁН клиентом\nЗаказ № ${номер(sale)}\nКлиент: ${custName}\nОтменил: ${who}\nПозиций: ${nPos}`);
         return res.status(200).send("ok");
       }
 

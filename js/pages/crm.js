@@ -7,9 +7,9 @@
 //
 //  Ссылка из уведомления Telegram: #/crm?id=<crm_id> — сразу открывает карточку.
 // ========================================================================
-import { el, toast, modal, select } from "../ui.js?v=20261202e";
-import { icon } from "../icons.js?v=20261202e";
-import { authHeaders } from "../db.js?v=20261202e";
+import { el, toast, modal, select } from "../ui.js?v=20261202f";
+import { icon } from "../icons.js?v=20261202f";
+import { authHeaders } from "../db.js?v=20261202f";
 
 const НЕТ = "Не определено";
 const API = "/api/admin/crm";

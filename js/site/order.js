@@ -1,9 +1,12 @@
 // Страница «Заказать»: товары карточками (как в каталоге) + ручной ввод количества,
 // и отдельный экран «Мои заказанные товары» (проверить / удалить / добавить ещё).
-import { api, isLoggedIn } from "./api.js?v=20261202e";
-import { sToast, t } from "./app.js?v=20261202e";
-import { openLogin } from "./auth.js?v=20261202e";
-import { поставитьСнимок } from "../img.js?v=20261202e";
+import { api, isLoggedIn } from "./api.js?v=20261202f";
+import { sToast, t } from "./app.js?v=20261202f";
+import { openLogin } from "./auth.js?v=20261202f";
+import { поставитьСнимок } from "../img.js?v=20261202f";
+import { openGallery } from "../gallery.js?v=20261202f";
+// Главное фото выбирает владелец, оно не обязательно первое (см. js/photo.js).
+import { снимки, индексГлавного } from "../photo.js?v=20261202f";
 
 function mkEl(tag, cls = "") {
   const e = document.createElement(tag);
@@ -189,6 +192,21 @@ export async function renderOrder(container) {
     if (p.photo_url) {
       const img = document.createElement("img"); img.alt = p.name; поставитьСнимок(img, p.photo_url, "", 480, true);
       img.onerror = () => { imgWrap.innerHTML = `<div class="product-card-img-placeholder">${PLACEHOLDER}</div>`; reBadges(); };
+      // Клик / Enter / Пробел по фото — просмотр во весь экран (с главного снимка).
+      // Слушатель только на самой картинке: заглушка без фото и бейджи не реагируют,
+      // а поле «Кол-во» лежит в другой части карточки и не затрагивается.
+      img.style.cursor = "zoom-in";
+      img.setAttribute("role", "button");
+      img.tabIndex = 0;
+      img.setAttribute("aria-label", `${p.name} — увеличить фото`);
+      const открыть = () => {
+        const список = снимки(p);
+        openGallery(список.length ? список : [p.photo_url], список.length ? индексГлавного(p) : 0, p.name);
+      };
+      img.addEventListener("click", (e) => { e.stopPropagation(); открыть(); });
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); открыть(); }
+      });
       imgWrap.append(img);
     } else imgWrap.innerHTML = `<div class="product-card-img-placeholder">${PLACEHOLDER}</div>`;
 

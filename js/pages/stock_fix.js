@@ -3,10 +3,11 @@
 //  со склада, показывает предпросмотр (было → станет) и списывает выбранные.
 //  Повторное списание невозможно: после проведения позиции помечаются applied.
 // ========================================================================
-import { el, toast, modal, confirmDialog, showLoader, hideLoader, input } from "../ui.js?v=20261202e";
-import { icon } from "../icons.js?v=20261202e";
-import { consumeFIFO, ensureBatches, sumQty, costAfter } from "../inventory.js?v=20261202e";
-import { isUnapplied } from "../stockcheck.js?v=20261202e";
+import { el, toast, modal, confirmDialog, showLoader, hideLoader, input } from "../ui.js?v=20261202f";
+import { icon } from "../icons.js?v=20261202f";
+import { consumeFIFO, ensureBatches, sumQty, costAfter } from "../inventory.js?v=20261202f";
+import { isUnapplied } from "../stockcheck.js?v=20261202f";
+import { номер } from "../orderno.js";
 export { isUnapplied };
 
 // Правило одно на весь склад — js/stockcheck.js. Здесь была своя копия,
@@ -128,7 +129,7 @@ export function openStockFix(ctx, products, sales) {
           cb,
           el("div", { style: { flex: "1" } }, [
             el("div", { style: { fontWeight: "600" }, text: new Date(s.date).toLocaleDateString("ru-RU") + " · " + ((s.items || []).length + " поз.") }),
-            el("div", { style: { fontSize: "12px", color: "var(--muted)" }, text: "накладная " + String(s.id).slice(-6).toUpperCase() }),
+            el("div", { style: { fontSize: "12px", color: "var(--muted)" }, text: "накладная " + номер(s) }),
           ]),
         ]),
         ...lines,

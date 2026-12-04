@@ -2,10 +2,12 @@
 //  Экспорт накладных в Excel (.xlsx) — скачивание на компьютер с сайта.
 //  SheetJS через CDN. Без сервера и без Telegram (всё на клиенте).
 // ========================================================================
-import { CUR } from "./fx.js?v=20261202e";
-import { thumb } from "./img.js?v=20261202e";
+import { CUR } from "./fx.js?v=20261202f";
+import { thumb } from "./img.js?v=20261202f";
 // В выгрузках показываем ГЛАВНОЕ фото товара — то же, что в списках.
-import { главноеФото } from "./photo.js?v=20261202e";
+import { главноеФото } from "./photo.js?v=20261202f";
+// Номер накладной: order_no из базы, а пока его нет — короткий номер из id (js/orderno.js).
+import { номер } from "./orderno.js";
 
 let _xlsx = null;
 async function lib() { if (!_xlsx) _xlsx = await import("https://esm.sh/xlsx@0.18.5"); return _xlsx; }
@@ -137,7 +139,7 @@ export async function exportCustomerInvoice(sale, customer, products, info = {})
 let _знак;
 async function записатьСЗнаком(wb) {
   try {
-    if (_знак === undefined) _знак = await urlToDataUrl("/brand/gm-mark-on-navy.png?v=20261202e");
+    if (_знак === undefined) _знак = await urlToDataUrl("/brand/gm-mark-on-navy.png?v=20261202f");
     if (_знак) {
       const id = wb.addImage({ base64: _знак.replace(/^data:[^,]*,/, ""), extension: "png" });
       wb.worksheets.forEach((ws) => {
@@ -507,7 +509,7 @@ export async function exportPurchasePlanExcel(листы, { когда = new Dat
 }
 
 // --- Накладная КЛИЕНТА из кабинета → .xlsx с фото товара ---
-// inv: { date, currency, total, covered, remaining, items:[{product_name, photo, qty, unit_price, currency}] }
+// inv: { id, no?, date, currency, total, covered, remaining, items:[{product_name, photo, qty, unit_price, currency}] }
 // Ярлыки накладной клиента (кабинет на сайте: ru | uz | en). Названия товаров не переводим.
 export const CI_LABELS = {
   ru: { sheet: "Накладная", title: "Накладная", client: "Клиент:", date: "Дата:", no: "№ накладной:", num: "№", photo: "Фото", item: "Товар", qty: "Кол-во", price: "Цена", sum: "Сумма", total: "ИТОГО:", paid: "Оплачено по этой накладной:", left: "Остаток долга:", thanks: "Спасибо за покупку! GENERAL MODERN", som: "сум", file: "nakladnaya", locale: "ru-RU" },
@@ -539,7 +541,8 @@ export async function exportClientInvoiceExcel(inv, customerName, lang = "ru") {
   const info = (label, val) => { const r = ws.addRow(["", label, val]); r.getCell(2).font = { bold: true }; ws.mergeCells(`C${r.number}:G${r.number}`); };
   info(L.client, текстВКлетку(customerName || "—"));
   info(L.date, new Date(inv.date).toLocaleDateString(L.locale));
-  info(L.no, String(inv.id || "").slice(-6).toUpperCase());
+  // Кабинет клиента уже знает готовый номер (inv.no); склад передаёт саму накладную.
+  info(L.no, inv.no != null && String(inv.no) !== "" ? String(inv.no) : номер(inv));
   ws.addRow([]);
 
   const head = ws.addRow([L.num, L.photo, L.item, L.qty, L.price, L.sum]);

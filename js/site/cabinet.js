@@ -12,12 +12,12 @@
 //  раздела сайта есть анимация с filter, а при ней position: fixed внутри
 //  раздела перестаёт работать.
 // ========================================================================
-import { api, saveToken } from "./api.js?v=20261202e";
-import { sToast, t, getLang } from "./app.js?v=20261202e";
-import { thumb, full } from "../img.js?v=20261202e";
-import { подходит } from "../productsearch.js?v=20261202e";
-import { компакт } from "../searchnorm.js?v=20261202e";
-import { т, задатьЯзык, язык, кол, заЕд, единица, money, dt, dtm } from "./cabinet-i18n.js?v=20261202e";
+import { api, saveToken } from "./api.js?v=20261202f";
+import { sToast, t, getLang } from "./app.js?v=20261202f";
+import { thumb, full } from "../img.js?v=20261202f";
+import { подходит } from "../productsearch.js?v=20261202f";
+import { компакт } from "../searchnorm.js?v=20261202f";
+import { т, задатьЯзык, язык, кол, заЕд, единица, money, dt, dtm } from "./cabinet-i18n.js?v=20261202f";
 
 const CURS = ["som", "usd", "yuan"];
 const MOB = matchMedia("(max-width: 760px)");
@@ -977,9 +977,9 @@ async function скачатьExcel(id, btn) {
   const main = CURS.find(c => Math.abs(inv.totals[c] || 0) >= порог(c)) || "som";
   if (btn) btn.disabled = true;
   try {
-    const { exportClientInvoiceExcel } = await import("../xlsx-export.js?v=20261202e");
+    const { exportClientInvoiceExcel } = await import("../xlsx-export.js?v=20261202f");
     await exportClientInvoiceExcel({
-      id: inv.id, date: inv.date, currency: main,
+      id: inv.id, no: inv.no, date: inv.date, currency: main,
       items: inv.items.map(it => ({ product_name: имя(it), photo: it.photo, qty: it.qty, unit_price: it.unit_price, currency: it.currency })),
       covered: inv.paid[main] || 0, remaining: inv.remaining[main] || 0,
     }, S.data.customer?.name || "", язык());

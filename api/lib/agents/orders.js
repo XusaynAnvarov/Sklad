@@ -21,6 +21,7 @@ import { вУчёте } from "../fulfillment.js";
 import { курсыИзНастроек } from "./sales-math.js";
 import { заказы, сводка, просрочен, поПриоритету, нехваткаПоТоварам, ПОРОГИ, ЭТАП_ИМЯ } from "./orders-math.js";
 import { суткиКлюч } from "./time.js";
+import { выбор } from "../schemacaps.js";
 
 const СУТКИ = 86400e3;
 // Накладные читаем за 180 дней: всё, что старше и не отправлено, —
@@ -34,8 +35,10 @@ export async function прогон(ctx) {
   const от = new Date(сейчас - ОКНО_ДНЕЙ * СУТКИ).toISOString();
   const пороги = { ...ПОРОГИ, ...(ctx.config?.просрочка || {}) };
 
+  // order_no читаем, только если миграция номеров уже применена.
+  const поляПродаж = await выбор("sales", "id,date,created_at,status,source,currency,customer_id,items", "order_no");
   const [продажи, строки, доска, конфиг, товары, настройки, клиенты] = await Promise.all([
-    ctx.читать("sales?select=id,date,created_at,status,source,currency,customer_id,items&date=gte." + encodeURIComponent(от)),
+    ctx.читать("sales?select=" + поляПродаж + "&date=gte." + encodeURIComponent(от)),
     ctx.читать("order_fulfillment?select=*").catch(() => []),
     ctx.читать("order_board?select=sale_id,urgent").catch(() => []),
     ctx.читать("fulfillment_config?id=eq.1&select=since").catch(() => []),

@@ -15,17 +15,17 @@
 //  и тот же план показывается в предпросмотре и записывается. Поэтому
 //  предпросмотр не может разойтись с тем, что произойдёт.
 // ========================================================================
-import { el, toast, modal, field, input, select, showLoader, hideLoader, setLoaderText } from "../ui.js?v=20261202e";
-import { icon } from "../icons.js?v=20261202e";
-import { thumb } from "../img.js?v=20261202e";
-import { placeholder, openForm } from "./products.js?v=20261202e";
-import { подходит } from "../productsearch.js?v=20261202e";
-import { главноеФото } from "../photo.js?v=20261202e";
-import { ЕДИНИЦЫ } from "../unit.js?v=20261202e";
-import { настройки, статус, цепочка, ПРАВИЛА_ОСТАТКА, СТАТУС, естьКолонки } from "../packing.js?v=20261202e";
-import { планПравки, сводка, строкиДляЗаписи, объяснитьПеревод, однофамильцы } from "../packingbulk.js?v=20261202e";
-import { записатьПачкой } from "../arrival.js?v=20261202e";
-import { изменениеСклада } from "../db.js?v=20261202e";
+import { el, toast, modal, field, input, select, showLoader, hideLoader, setLoaderText } from "../ui.js?v=20261202f";
+import { icon } from "../icons.js?v=20261202f";
+import { thumb } from "../img.js?v=20261202f";
+import { placeholder, openForm } from "./products.js?v=20261202f";
+import { подходит } from "../productsearch.js?v=20261202f";
+import { главноеФото } from "../photo.js?v=20261202f";
+import { ЕДИНИЦЫ } from "../unit.js?v=20261202f";
+import { настройки, статус, цепочка, ПРАВИЛА_ОСТАТКА, СТАТУС, естьКолонки } from "../packing.js?v=20261202f";
+import { планПравки, сводка, строкиДляЗаписи, объяснитьПеревод, однофамильцы } from "../packingbulk.js?v=20261202f";
+import { записатьПачкой } from "../arrival.js?v=20261202f";
+import { изменениеСклада } from "../db.js?v=20261202f";
 
 const НЕ_МЕНЯТЬ = { value: "", label: "— не менять —" };
 const вариантыЕдиниц = () => ЕДИНИЦЫ.map(e => ({ value: e.value, label: e.label }));

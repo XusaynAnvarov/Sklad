@@ -5,13 +5,13 @@
 //  сложатся. Раньше клиент об этом узнавал постфактум — и решал, что
 //  первый заказ пропал.
 // ========================================================================
-import { el } from "../../el.js?v=20261202e";
-import { icon } from "../../icons.js?v=20261202e";
-import { toast, confirmDialog } from "../../ui.js?v=20261202e";
-import { идти } from "../app.js?v=20261202e";
-import { отправитьКорзину } from "../api.js?v=20261202e";
-import { главноеФото, картинка } from "../photo.js?v=20261202e";
-import { счётчик } from "../stepper.js?v=20261202e";
+import { el } from "../../el.js?v=20261202f";
+import { icon } from "../../icons.js?v=20261202f";
+import { toast, confirmDialog } from "../../ui.js?v=20261202f";
+import { идти } from "../app.js?v=20261202f";
+import { отправитьКорзину } from "../api.js?v=20261202f";
+import { главноеФото, картинка } from "../photo.js?v=20261202f";
+import { счётчик } from "../stepper.js?v=20261202f";
 
 const дата = (d) => { const t = new Date(d); return isFinite(t) ? t.toLocaleDateString("ru-RU") : "—"; };
 

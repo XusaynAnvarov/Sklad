@@ -10,6 +10,8 @@ import { sget, supsert } from "./lib/supa.js";
 import { buildInvoicePDF, buildReconciliationPDF } from "./lib/pdf.js";
 import { getUser } from "./lib/auth.js";
 import { invoiceCoverageStatus, invoiceDebtSummary } from "./lib/debt.js";
+// Номер заказа: order_no из базы (если миграция применена), иначе короткий номер из id.
+import { номер } from "./lib/orderno.js";
 
 const safeId = (v) => (/^[\w-]+$/.test(String(v || "")) ? String(v) : null);
 
