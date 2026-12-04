@@ -1,12 +1,12 @@
 // Страница «Заказать»: товары карточками (как в каталоге) + ручной ввод количества,
 // и отдельный экран «Мои заказанные товары» (проверить / удалить / добавить ещё).
-import { api, isLoggedIn } from "./api.js?v=20261202h";
-import { sToast, t } from "./app.js?v=20261202h";
-import { openLogin } from "./auth.js?v=20261202h";
-import { поставитьСнимок } from "../img.js?v=20261202h";
-import { openGallery } from "../gallery.js?v=20261202h";
+import { api, isLoggedIn } from "./api.js?v=20261202i";
+import { sToast, t } from "./app.js?v=20261202i";
+import { openLogin } from "./auth.js?v=20261202i";
+import { поставитьСнимок } from "../img.js?v=20261202i";
+import { openGallery } from "../gallery.js?v=20261202i";
 // Главное фото выбирает владелец, оно не обязательно первое (см. js/photo.js).
-import { снимки, главноеФото, индексГлавного } from "../photo.js?v=20261202h";
+import { снимки, главноеФото, индексГлавного } from "../photo.js?v=20261202i";
 
 function mkEl(tag, cls = "") {
   const e = document.createElement(tag);

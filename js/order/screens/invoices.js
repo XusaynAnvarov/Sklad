@@ -6,12 +6,12 @@
 //  каждой накладной и фильтром «все / с долгом / оплачено».
 //  Нажал на накладную — PDF приходит в чат с ботом.
 // ========================================================================
-import { el } from "../../el.js?v=20261202h";
-import { icon } from "../../icons.js?v=20261202h";
-import { toast } from "../../ui.js?v=20261202h";
-import { fmt } from "../../fx.js?v=20261202h";
-import { getLang } from "../../i18n.js?v=20261202h";
-import { мои } from "../api.js?v=20261202h";
+import { el } from "../../el.js?v=20261202i";
+import { icon } from "../../icons.js?v=20261202i";
+import { toast } from "../../ui.js?v=20261202i";
+import { fmt } from "../../fx.js?v=20261202i";
+import { getLang } from "../../i18n.js?v=20261202i";
+import { мои } from "../api.js?v=20261202i";
 
 const ВАЛЮТЫ = ["som", "usd", "yuan"];
 const суммой = (o) => ВАЛЮТЫ.filter(c => o && o[c]).map(c => fmt(o[c], c)).join(" + ") || "0";

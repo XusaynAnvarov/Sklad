@@ -13,9 +13,9 @@
 //
 //  Галерею склада (js/ui.js) и мини-аппа (js/order/photo.js) не трогаем.
 // ========================================================================
-import { full } from "./img.js?v=20261202h";
+import { full } from "./img.js?v=20261202i";
 // Пружина, бросок, сопротивление на краю и ведение пальцем (js/spring.js).
-import { пустить, проекция, резинка, вести } from "./spring.js?v=20261202h";
+import { пустить, проекция, резинка, вести } from "./spring.js?v=20261202i";
 
 function mkEl(tag, cls = "") {
   const e = document.createElement(tag);
@@ -28,17 +28,28 @@ export function openGallery(photos, start, name) {
   if (!photos || !photos.length) return;
   let idx = start || 0;
   const ov = mkEl("div");
-  ov.style.cssText = "position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out";
+  ov.style.cssText = "position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;box-sizing:border-box";
   const img = document.createElement("img");
-  // Высота: до 92 % экрана, но не больше «экран минус 96 px». Подпись стоит
-  // внизу (bottom:18px, ~40 px вместе с текстом), и фото при таком пределе
-  // никогда не наезжает на неё — даже на низком экране телефона вбок (там
-  // 92vh дало бы наезд). На обычном экране это ~88 %.
-  img.style.cssText = "max-width:92vw;max-height:min(92vh,calc(100vh - 96px));border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain";
+  // Высота фото зависит от ФАКТИЧЕСКОЙ высоты подписи (см. fit() ниже): длинное
+  // название на узком экране переносится на 2–3 строки, и запас «на глаз» не
+  // работал. Здесь — только верхний предел 92 % экрана; остальное ставит fit().
+  img.style.cssText = "max-width:92vw;max-height:92vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain";
   // Клик (тап) по самому фото закрывает просмотр — как и клик по фону: событие
   // идёт вверх к оверлею. Перетаскивание не закрывает: после ведения оверлей
   // гасит клик в фазе перехвата (см. «вели» ниже), стрелки гасят клик сами.
-  const counter = mkEl("div"); counter.style.cssText = "position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px";
+  const counter = mkEl("div"); counter.style.cssText = "position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px;line-height:1.3;padding:0 16px;box-sizing:border-box";
+  // Подпись занимает внизу свою полосу, фото — всё оставшееся место над ней.
+  // Меряем подпись после отрисовки: снизу оставляем её высоту + отступ, и
+  // оверлей центрирует фото в оставшейся области; предел высоты картинки — та
+  // же область. Пересчитываем при смене снимка (подпись «i / N» меняется) и при
+  // повороте/изменении окна (число строк зависит от ширины).
+  const ОТСТУП_СВЕРХУ = 14, ОТСТУП_ПОДПИСИ = 18, ЗАЗОР = 12;
+  function fit() {
+    const h = counter.offsetHeight;
+    const низ = Math.max(ОТСТУП_СВЕРХУ, h ? h + ОТСТУП_ПОДПИСИ + ЗАЗОР : 0);
+    ov.style.padding = ОТСТУП_СВЕРХУ + "px 0 " + низ + "px";
+    img.style.maxHeight = "min(92vh,calc(100vh - " + (ОТСТУП_СВЕРХУ + низ) + "px))";
+  }
   // Снимок берём через свой сервер (full), а не по адресу из базы: у большей
   // части товаров там лежит адрес прежнего проекта Supabase, который уже не
   // отвечает — на телефоне вместо фото открывался значок «картинка не
@@ -48,6 +59,7 @@ export function openGallery(photos, start, name) {
     // счётчик «i / N» — только когда снимков больше одного; название — всегда
     const н = photos.length > 1 ? (idx + 1) + " / " + photos.length : "";
     counter.textContent = [name, н].filter(Boolean).join(" · ");
+    fit();
   }
 
   // Фото тянется за пальцем один к одному и долетает туда, куда брошено.
@@ -66,7 +78,7 @@ export function openGallery(photos, start, name) {
     const край = ширина();
     долететь(-d * край * 0.6, 0, () => { show(); поставить(d * край * 0.6); долететь(0, 0); });
   }
-  function close() { document.removeEventListener("keydown", onKey); ov.remove(); }
+  function close() { document.removeEventListener("keydown", onKey); window.removeEventListener("resize", fit); ov.remove(); }
   const onKey = (e) => { if (e.key === "Escape") close(); else if (photos.length > 1 && e.key === "ArrowLeft") go(-1); else if (photos.length > 1 && e.key === "ArrowRight") go(1); };
   document.addEventListener("keydown", onKey);
   ov.addEventListener("click", close);
@@ -106,5 +118,6 @@ export function openGallery(photos, start, name) {
     });
   }
   document.body.append(ov);
+  window.addEventListener("resize", fit);
   show();
 }

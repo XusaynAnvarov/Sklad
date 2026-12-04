@@ -4,12 +4,12 @@
 // Печатаем СО СТРАНИЦЫ, а не через новое окно: Telegram новые окна блокирует
 // («Разрешите открытие окна»), поэтому лист собирается тут же и уходит на
 // принтер по window.print().
-import { el } from "../app.js?v=20261202h";
-import { icon } from "../../icons.js?v=20261202h";
-import { toast } from "../../ui.js?v=20261202h";
-import { qrSvg, skuPayload } from "../../qr.js?v=20261202h";
-import { подходит } from "../../productsearch.js?v=20261202h";
-import { подписьКода } from "../../catalogcode.js?v=20261202h";
+import { el } from "../app.js?v=20261202i";
+import { icon } from "../../icons.js?v=20261202i";
+import { toast } from "../../ui.js?v=20261202i";
+import { qrSvg, skuPayload } from "../../qr.js?v=20261202i";
+import { подходит } from "../../productsearch.js?v=20261202i";
+import { подписьКода } from "../../catalogcode.js?v=20261202i";
 
 const PAGE = 24;   // сразу рисовать сотни QR — телефон не потянет
 

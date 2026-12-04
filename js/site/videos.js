@@ -3,9 +3,9 @@
 //  Воспроизведение по временной (signed) ссылке; деттеренты против
 //  скачивания/ПКМ/PiP. 100% запрет скриншота/записи в вебе невозможен.
 // ========================================================================
-import { api, isLoggedIn } from "./api.js?v=20261202h";
-import { openLogin } from "./auth.js?v=20261202h";
-import { t } from "./app.js?v=20261202h";
+import { api, isLoggedIn } from "./api.js?v=20261202i";
+import { openLogin } from "./auth.js?v=20261202i";
+import { t } from "./app.js?v=20261202i";
 
 export async function renderVideos(container) {
   container.innerHTML = "";

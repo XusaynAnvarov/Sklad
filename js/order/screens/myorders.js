@@ -9,14 +9,14 @@
 //  сразу — цена за штуку согласована. Добавит новый товар — на него нужна
 //  цена, и заказ вернётся к владельцу на расчёт.
 // ========================================================================
-import { el } from "../../el.js?v=20261202h";
-import { icon } from "../../icons.js?v=20261202h";
-import { toast, confirmDialog } from "../../ui.js?v=20261202h";
-import { fmt } from "../../fx.js?v=20261202h";
-import { идти } from "../app.js?v=20261202h";
-import { мои } from "../api.js?v=20261202h";
-import { картинка } from "../photo.js?v=20261202h";
-import { счётчик } from "../stepper.js?v=20261202h";
+import { el } from "../../el.js?v=20261202i";
+import { icon } from "../../icons.js?v=20261202i";
+import { toast, confirmDialog } from "../../ui.js?v=20261202i";
+import { fmt } from "../../fx.js?v=20261202i";
+import { идти } from "../app.js?v=20261202i";
+import { мои } from "../api.js?v=20261202i";
+import { картинка } from "../photo.js?v=20261202i";
+import { счётчик } from "../stepper.js?v=20261202i";
 
 const СОСТОЯНИЕ = {
   order:           { метка: "Считаем цену",   cls: "wait",  что: "Мы готовим цену. Пока можно поправить заказ." },

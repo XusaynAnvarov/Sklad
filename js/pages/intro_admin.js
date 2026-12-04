@@ -6,10 +6,10 @@
 //  публикация сохраняет прежнюю версию — внизу её можно вернуть.
 //  Статистика — обезличенные счётчики по дням (без IP и идентификаторов).
 // ========================================================================
-import { el, toast, confirmDialog, showLoader, hideLoader } from "../ui.js?v=20261202h";
-import { icon } from "../icons.js?v=20261202h";
-import { authHeaders, db } from "../db.js?v=20261202h";
-import { ТЕКСТЫ_ТУРА, СЦЕНЫ_ПО_УМОЛЧАНИЮ } from "../site/tour.js?v=20261202h";
+import { el, toast, confirmDialog, showLoader, hideLoader } from "../ui.js?v=20261202i";
+import { icon } from "../icons.js?v=20261202i";
+import { authHeaders, db } from "../db.js?v=20261202i";
+import { ТЕКСТЫ_ТУРА, СЦЕНЫ_ПО_УМОЛЧАНИЮ } from "../site/tour.js?v=20261202i";
 
 async function api(method, query = "", body) {
   const r = await fetch("/api/admin/intro" + query, {

@@ -3,11 +3,11 @@
 //  со склада, показывает предпросмотр (было → станет) и списывает выбранные.
 //  Повторное списание невозможно: после проведения позиции помечаются applied.
 // ========================================================================
-import { el, toast, modal, confirmDialog, showLoader, hideLoader, input } from "../ui.js?v=20261202h";
-import { icon } from "../icons.js?v=20261202h";
-import { consumeFIFO, ensureBatches, sumQty, costAfter } from "../inventory.js?v=20261202h";
-import { isUnapplied } from "../stockcheck.js?v=20261202h";
-import { номер } from "../orderno.js?v=20261202h";
+import { el, toast, modal, confirmDialog, showLoader, hideLoader, input } from "../ui.js?v=20261202i";
+import { icon } from "../icons.js?v=20261202i";
+import { consumeFIFO, ensureBatches, sumQty, costAfter } from "../inventory.js?v=20261202i";
+import { isUnapplied } from "../stockcheck.js?v=20261202i";
+import { номер } from "../orderno.js?v=20261202i";
 export { isUnapplied };
 
 // Правило одно на весь склад — js/stockcheck.js. Здесь была своя копия,

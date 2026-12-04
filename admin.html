@@ -5,7 +5,7 @@
   <!-- Версия кода. Читается из САМОЙ страницы: служебный работник (sw.js)
        подменяет адреса файлов, и версию из адреса модуля брать нельзя —
        оттуда приходит имя кэша, а не версия сборки. -->
-  <meta name="gm-build" content="20261202h" />
+  <meta name="gm-build" content="20261202i" />
   <script>
   /* Сторож устаревшего кода. Страница (HTML) приходит всегда свежей, а модули
      может подсунуть старый service worker из прошлых выкладок (так 02.12 склад
@@ -41,13 +41,13 @@
   <!-- Тема ставится до отрисовки, иначе страница мигнёт чужим цветом.
        Повторяет initTheme() из js/effects.js — менять их нужно вместе. -->
   <script>try{if(!localStorage.getItem("sklad_theme_v3")){localStorage.setItem("sklad_theme","light");localStorage.setItem("sklad_theme_v2","1");localStorage.setItem("sklad_theme_v3","1");}}catch(e){}document.documentElement.setAttribute("data-theme", localStorage.getItem("sklad_theme") || "light");</script>
-  <link rel="stylesheet" href="css/theme.css?v=20261202h" />
+  <link rel="stylesheet" href="css/theme.css?v=20261202i" />
   <!-- GlassOS: слой премиального стекла и движения ПОВЕРХ темы.
        Подключён последним — иначе его уточнения перебивались бы темой.
        Откат редизайна = убрать эту одну строку. -->
-  <link rel="stylesheet" href="css/glassos.css?v=20261202h" />
-  <link rel="stylesheet" href="css/fulfillment.css?v=20261202h" />
-  <link rel="stylesheet" href="css/agents.css?v=20261202h" />
+  <link rel="stylesheet" href="css/glassos.css?v=20261202i" />
+  <link rel="stylesheet" href="css/fulfillment.css?v=20261202i" />
+  <link rel="stylesheet" href="css/agents.css?v=20261202i" />
 </head>
 <body>
   <!-- Кнопки-гамбургера больше нет: на телефоне разделы живут в нижнем
@@ -68,7 +68,7 @@
       </svg>
       <p>Загрузка…</p></div></div>
   </div>
-  <script src="config.js?v=20261202h"></script>
-  <script type="module" src="js/app.js?v=20261202h"></script>
+  <script src="config.js?v=20261202i"></script>
+  <script type="module" src="js/app.js?v=20261202i"></script>
 </body>
 </html>

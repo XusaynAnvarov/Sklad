@@ -1,19 +1,19 @@
 // ========================================================================
 //  СТРАНИЦА «КЛИЕНТЫ» + КАРТОЧКА КЛИЕНТА (оборот, долг, оплаты, накладные)
 // ========================================================================
-import { el, $, toast, modal, confirmDialog, field, input, select, inputList, lightbox, showLoader, hideLoader } from "../ui.js?v=20261202h";
-import { fmt, toUSD, convert, CUR, sumByCur } from "../fx.js?v=20261202h";
-import { openEditor, buildText, deleteSale } from "./sales.js?v=20261202h";
-import { exportCustomerInvoice } from "../xlsx-export.js?v=20261202h";
-import { placeholder as placeholderImg } from "./products.js?v=20261202h";
-import { sendInvoice, sendInvoicePDF, sendToClient, sendInvoicePDFToClient, sendActToClient, sendActToChannel, logoutClientFromBot } from "../telegram.js?v=20261202h";
-import { authHeaders } from "../db.js?v=20261202h";
-import { icon } from "../icons.js?v=20261202h";
-import { thumb } from "../img.js?v=20261202h";
-import { methodOptions, methodText, DEFAULT_METHOD } from "../payment.js?v=20261202h";
+import { el, $, toast, modal, confirmDialog, field, input, select, inputList, lightbox, showLoader, hideLoader } from "../ui.js?v=20261202i";
+import { fmt, toUSD, convert, CUR, sumByCur } from "../fx.js?v=20261202i";
+import { openEditor, buildText, deleteSale } from "./sales.js?v=20261202i";
+import { exportCustomerInvoice } from "../xlsx-export.js?v=20261202i";
+import { placeholder as placeholderImg } from "./products.js?v=20261202i";
+import { sendInvoice, sendInvoicePDF, sendToClient, sendInvoicePDFToClient, sendActToClient, sendActToChannel, logoutClientFromBot } from "../telegram.js?v=20261202i";
+import { authHeaders } from "../db.js?v=20261202i";
+import { icon } from "../icons.js?v=20261202i";
+import { thumb } from "../img.js?v=20261202i";
+import { methodOptions, methodText, DEFAULT_METHOD } from "../payment.js?v=20261202i";
 // Расчёт долга общий со складом в телефоне — иначе цифры расходятся.
-import { debtByCur, openingDebt, onlyPositive, coverageMap, issuedOnly } from "../debt.js?v=20261202h";
-import { openRefund } from "./refund_dialog.js?v=20261202h";
+import { debtByCur, openingDebt, onlyPositive, coverageMap, issuedOnly } from "../debt.js?v=20261202i";
+import { openRefund } from "./refund_dialog.js?v=20261202i";
 
 const saleTotal = (s) => (s.items || []).reduce((t, i) => t + i.qty * i.unit_price, 0);
 const saleUSD = (s) => (s.items || []).reduce((t, i) => t + toUSD(i.qty * i.unit_price, s.currency), 0);
