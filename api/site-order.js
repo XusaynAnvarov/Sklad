@@ -21,6 +21,11 @@ function можно(id) {
   return true;
 }
 
+// Товар — только настоящий UUID в виде СТРОКИ. Раньше хватало okId(), а он
+// делает String(v), поэтому product_id: ["<uuid>"] (массив из одного элемента)
+// проходил проверку и в sales.items уезжал сам массив.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 async function notifyAdmin(text) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.ADMIN_CHAT_ID;
@@ -48,7 +53,7 @@ export default async function handler(req, res) {
   const items = сырые.filter(it => it && typeof it === "object");
   for (const it of items) {
     const q = Number(it.qty);
-    if (!okId(it.product_id)) return res.status(400).json({ error: "Неверный товар" });
+    if (typeof it.product_id !== "string" || !UUID.test(it.product_id)) return res.status(400).json({ error: "Неверный товар" });
     if (it.qty !== undefined && !(Number.isFinite(q) && q > 0 && q <= 100000)) return res.status(400).json({ error: "Неверное количество" });
   }
   if (!items.length) return res.status(400).json({ error: "Корзина пуста" });
@@ -56,16 +61,24 @@ export default async function handler(req, res) {
   // Ключ повтора. Берём из запроса (idem), но в хранилище он попадает только
   // вместе с id аккаунта ИЗ ПРОВЕРЕННОГО токена и с отпечатком корзины: чужой
   // ключ другому клиенту ничего не даст. Не прислал — запасной ключ из
-  // аккаунта и корзины на 30 секунд.
+  // аккаунта и корзины на 5 секунд (подробности — в api/lib/idem.js).
   const от = ключКлиента(body && body.idem);
   if (от.плохой) return res.status(400).json({ error: "Неверный ключ повтора" });
-  const { ключ: ключПовтора, мс } = собратьКлюч({
+  const { ключ: ключПовтора, мс, запасной, владелец } = собратьКлюч({
     область: "site-order", пользователь: client.sub, ключКлиента: от.ключ || null,
     позиции: items.map(it => [String(it.product_id), Number(it.qty) || 1]),
   });
-  const занято = занять(ключПовтора, мс);
+  const занято = занять(ключПовтора, мс, владелец);
   if (!занято.новый) {
-    // Уже было: отдаём тот же ответ и НЕ трогаем заказ (и предел «20 в час» не тратим).
+    // Места под ключ нет: отвечаем отказом, а не выбрасываем чужую обработку.
+    if (занято.отказ === "пользователь") return res.status(429).json({ error: "Слишком много заказов подряд. Попробуйте позже." });
+    if (занято.отказ) return res.status(503).json({ error: "Сервер сейчас перегружен. Повторите отправку через минуту." });
+    // Запасной ключ (клиент idem не прислал): по нему «успех» НЕ повторяем.
+    // Это может быть как двойной тап, так и осознанный второй такой же заказ —
+    // отличить нельзя, а ответ 200 без нового заказа потерял бы его молча.
+    // Честный ответ: «такой заказ только что ушёл»; корзина у клиента остаётся.
+    if (запасной && занято.результат) return res.status(409).json({ error: "Такой же заказ только что отправлен — проверьте его в кабинете. Если нужен ещё один, повторите через несколько секунд." });
+    // Ключ прислал клиент — это точно та же попытка: отдаём тот же ответ и НЕ трогаем заказ (и предел «20 в час» не тратим).
     if (занято.результат) return res.status(200).json(занято.результат);
     return res.status(409).json({ error: "Заказ уже отправляется, подождите несколько секунд." });
   }
@@ -92,7 +105,7 @@ export default async function handler(req, res) {
     if (!client.customer_id || !okId(client.customer_id)) return res.status(400).json({ error: "Клиент не привязан к складу" });
 
     const saleItems = items.map(it => ({
-      product_id: it.product_id,
+      product_id: String(it.product_id),
       qty: Number(it.qty) || 1,
       unit_price: 0,
     }));
@@ -130,6 +143,14 @@ export default async function handler(req, res) {
         return res.status(500).json({ error: "Не удалось обновить заказ" });
       }
       sale = Array.isArray(upd) ? upd[0] : upd;
+      // spatch при совпадении НУЛЯ строк отвечает 200 и пустым массивом (заказ
+      // успели закрыть или удалить между чтением и правкой). Это не запись:
+      // успех не отдаём и ключ не занимаем (он освободится в finally),
+      // чтобы клиент мог повторить — повтор создаст новый заказ.
+      if (!sale?.id) {
+        console.error("site-order patch: заказ не найден при правке", existingId);
+        return res.status(409).json({ error: "Заказ только что изменился. Нажмите «Отправить» ещё раз — товары не потеряны." });
+      }
     } else {
       let created;
       try {
@@ -147,8 +168,11 @@ export default async function handler(req, res) {
       sale = Array.isArray(created) ? created[0] : created;
     }
 
-    // Заказ записан. Ответ запоминаем сразу, до уведомления: повтор получит
-    // этот же ответ, а не создаст второй заказ.
+    // Заказ записан (вставка не бросила / правка вернула строку). Ответ
+    // запоминаем сразу, до уведомления: повтор получит этот же ответ, а не
+    // создаст второй заказ. У вставки sale может не быть: sinsert при 2xx с
+    // нечитаемым телом отдаёт [] — строка в базе есть, и освобождать ключ нельзя
+    // (повтор создал бы дубль).
     const ответ = { id: sale?.id || null, status: "order" };
     готово = завершить(ключПовтора, ответ, занято.метка);
 

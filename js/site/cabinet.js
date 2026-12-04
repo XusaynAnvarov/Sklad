@@ -13,6 +13,7 @@
 //  раздела перестаёт работать.
 // ========================================================================
 import { api, saveToken } from "./api.js?v=20261202i";
+import { ключОтправки, сбросить as сброситьКлюч, текстОшибки } from "./idem.js?v=20261202i";
 import { sToast, t, getLang } from "./app.js?v=20261202i";
 import { thumb, full } from "../img.js?v=20261202i";
 import { подходит } from "../productsearch.js?v=20261202i";
@@ -946,16 +947,19 @@ function повторТовара(id) {
 async function отправитьПовтор(btn) {
   const items = (повтор || []).filter(p => p.status === "in_stock" && Number(p.qty) > 0).map(p => ({ product_id: p.product_id, qty: Math.min(100000, Number(p.qty)) }));
   if (!items.length) { sToast(т("enterQty"), "err"); return; }
+  if (btn.disabled) return; // двойной тап: второй запрос на сервер не уходит
   btn.disabled = true; btn.textContent = т("sending");
   try {
-    await api.placeOrder(items);
+    // Ключ тот же при повторе после ошибки; после успеха сбрасывается.
+    await api.placeOrder(items, ключОтправки());
+    сброситьКлюч();
     закрыть();
     sToast(т("orderSent"), "ok");
     S.data = await данные(true); подготовить(); отметитьМеню();
     S.inv.shown = НА_СТРАНИЦЕ.inv;
     if (S.tab === "buys") нарисовать(); else go("buys");
   } catch (e) {
-    sToast(e.message || т("orderFail"), "err");
+    sToast(текстОшибки(e, т("orderFail")), "err");
     btn.disabled = false; btn.textContent = т("sendOrder");
   }
 }

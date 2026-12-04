@@ -65,7 +65,8 @@ export const api = {
   changePassword: (current, newPass) => req("POST", "/client/change-password", { current, new: newPass }),
 
   // заказ
-  placeOrder: (items) => req("POST", "/site-order", { items }),
+  // idem — ключ попытки (см. js/site/idem.js): повтор с тем же ключом не создаёт второй заказ
+  placeOrder: (items, idem) => req("POST", "/site-order", idem ? { items, idem } : { items }),
 
   // Excel в браузере (client-side)
   exportInvoiceExcel: null, // реализован в cabinet.js

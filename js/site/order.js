@@ -1,6 +1,7 @@
 // Страница «Заказать»: товары карточками (как в каталоге) + ручной ввод количества,
 // и отдельный экран «Мои заказанные товары» (проверить / удалить / добавить ещё).
 import { api, isLoggedIn } from "./api.js?v=20261202i";
+import { ключОтправки, сбросить as сброситьКлюч, текстОшибки } from "./idem.js?v=20261202i";
 import { sToast, t } from "./app.js?v=20261202i";
 import { openLogin } from "./auth.js?v=20261202i";
 import { поставитьСнимок } from "../img.js?v=20261202i";
@@ -321,14 +322,18 @@ export async function renderOrder(container) {
       const items = [];
       order.forEach((q, product_id) => { if (q > 0) items.push({ product_id, qty: q }); });
       if (!items.length) { sToast("Добавьте товары", "err"); return; }
+      if (send.disabled) return; // двойной тап: второй запрос на сервер не уходит
       send.disabled = true; const old = send.textContent; send.innerHTML = `<span class="s-spinner"></span> Отправка…`;
       try {
-        await api.placeOrder(items);
+        // Ключ тот же при повторе после ошибки; после успеха сбрасывается (ниже).
+        await api.placeOrder(items, ключОтправки());
+        сброситьКлюч();
         order.clear();
         sToast("Заказ отправлен! Мы свяжемся с вами.", "ok");
         location.hash = "#cabinet";
       } catch (e) {
-        sToast(e.message || "Не удалось отправить заказ", "err");
+        // корзину и ключ не трогаем: повторное нажатие — та же попытка
+        sToast(текстОшибки(e, "Не удалось отправить заказ"), "err");
         send.disabled = false; send.textContent = old;
       }
     });
