@@ -7,6 +7,8 @@
 //  в ней товаров и на какую сумму, и история событий.
 // ========================================================================
 
+import { номер } from "./orderno.js";
+
 export const ЭТАПЫ = ["placed", "packed", "shipped"];
 
 export const ЭТАП = {
@@ -22,7 +24,9 @@ export const ДАЛЬШЕ = {
   shipped: null,
 };
 
-export const номерЗаказа = (id) => String(id || "").replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase();
+// Номер заказа: order_no из базы, а пока его нет — короткий номер из id (js/orderno.js).
+// Принимает и объект продажи, и строку-id (тогда только прежний вариант).
+export const номерЗаказа = номер;
 
 // Та же граница, что на сервере (api/lib/fulfillment.js, вУчёте).
 export function вУчёте(sale, since, есть) {
@@ -70,7 +74,7 @@ export function собратьЗаказы(sales, state, customers = []) {
     const { totals, штук, позиций } = итогНакладной(s);
     out.push({
       id: s.id,
-      номер: номерЗаказа(s.id),
+      номер: номер(s),
       sale: s,
       клиент: c?.name || s.order_from?.name || "Без клиента",
       телефон: c?.contact || s.order_from?.phone || "",

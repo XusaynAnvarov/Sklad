@@ -73,7 +73,17 @@ async function sbPost(path, body) {
   if (!r.ok) throw new Error("DB POST " + r.status + ": " + (await r.text()).slice(0, 300));
   const txt = await r.text(); return txt ? JSON.parse(txt) : null;
 }
+// Человеческий номер заказа (sales.order_no) выдаёт база; браузер его не присылает
+// обратно. Выбрасываем поле из любого PATCH, остальные поля не трогаем.
+function безНомера(body) {
+  if (body && typeof body === "object" && !Array.isArray(body) && "order_no" in body) {
+    const { order_no: _номерВыдаётБаза, ...остальное } = body;
+    return остальное;
+  }
+  return body;
+}
 async function sbPatch(path, body) {
+  body = безНомера(body);
   if (СВОЯ_БАЗА) return pgPatch(path, body);
   const r = await fetch(SB_URL + "/rest/v1/" + path, {
     method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(body),

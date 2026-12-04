@@ -530,7 +530,7 @@ export default async function render(page, ctx) {
           el("p", { text: v.ok
             ? `Проверено записей: ${v.checked}. Каждая запись сцеплена с предыдущей, правка и удаление запрещены базой, этапы заказов совпадают с журналом.`
             : "Запись журнала изменена, вырезана или этап заказа поменяли в обход подтверждения. Ниже — что именно не сошлось." }),
-          ...(v.problems || []).slice(0, 30).map(p => el("div.ff-problem", { text: (p.kind === "hash" ? "Запись журнала #" + p.log_id : "Этап заказа") + " · № " + номерЗаказа(p.sale_id) })),
+          ...(v.problems || []).slice(0, 30).map(p => el("div.ff-problem", { text: (p.kind === "hash" ? "Запись журнала #" + p.log_id : "Этап заказа") + " · № " + номерЗаказа(sales.find(s => String(s.id) === String(p.sale_id)) || p.sale_id) })),
         ]),
         actions: [{ label: "Понятно", kind: "btn-primary", onClick: c => c() }],
       });
@@ -717,18 +717,18 @@ export default async function render(page, ctx) {
     const нарисовать = () => {
       const t = q.value.trim().toLowerCase().replace(/^№\s*/, "");
       список.innerHTML = "";
-      const видно = кандидаты.filter(s => !t || номерЗаказа(s.id).toLowerCase().includes(t) || (cmap.get(String(s.customer_id)) || s.order_from?.name || "").toLowerCase().includes(t)).slice(0, 60);
+      const видно = кандидаты.filter(s => !t || номерЗаказа(s).toLowerCase().includes(t) || (cmap.get(String(s.customer_id)) || s.order_from?.name || "").toLowerCase().includes(t)).slice(0, 60);
       if (!видно.length) { список.append(el("div.ff-empty", {}, [el("p", { text: "Нет подходящих накладных" })])); return; }
       видно.forEach(s => {
         const { totals, штук } = итогНакладной(s);
         список.append(el("div.ff-old", {}, [
           el("div", {}, [
-            el("b", { text: "№ " + номерЗаказа(s.id) + " · " + (cmap.get(String(s.customer_id)) || s.order_from?.name || "Без клиента") }),
+            el("b", { text: "№ " + номерЗаказа(s) + " · " + (cmap.get(String(s.customer_id)) || s.order_from?.name || "Без клиента") }),
             el("div.ff-item-sub", { text: `${времяДаты(s.date)} · ${штукСтрокой(штук)} · ${суммаСтрокой(totals)}` }),
           ]),
           el("button.btn.btn-outline.btn-sm", { type: "button", onclick: () => {
             m.close();
-            const z = { id: s.id, номер: номерЗаказа(s.id), клиент: cmap.get(String(s.customer_id)) || s.order_from?.name || "Без клиента", stage: "placed", штук, позиций: (s.items || []).length, totals };
+            const z = { id: s.id, номер: номерЗаказа(s), клиент: cmap.get(String(s.customer_id)) || s.order_from?.name || "Без клиента", stage: "placed", штук, позиций: (s.items || []).length, totals };
             подтвердить(z, "track");
           } }, [icon("plus", { size: 14 }), "В учёт"]),
         ]));

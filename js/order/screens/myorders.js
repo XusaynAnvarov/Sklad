@@ -25,6 +25,8 @@ const СОСТОЯНИЕ = {
   final:           { метка: "Оформлен",       cls: "done",  что: "Заказ оформлен, накладная готова." },
   canceled:        { метка: "Отменён",        cls: "off",   что: "Заказ отменён." },
 };
+// Заголовок заказа: «Заказ № 1050 от 04 декабря». Нет номера — без «№», как раньше.
+const заголовок = (o) => "Заказ " + (o.no ? "№ " + o.no + " " : "") + "от " + когда(o.date);
 const состояние = (s) => СОСТОЯНИЕ[s] || { метка: s || "—", cls: "off", что: "" };
 
 const когда = (d) => {
@@ -78,7 +80,7 @@ export default function render(box, ctx) {
       const итог = итогСтрокой(o);
       список.append(el("div.mini-row", { onclick: () => { открыт = o.id; рисовать(); } }, [
         el("div.info", {}, [
-          el("div.nm", { text: "Заказ от " + когда(o.date) }),
+          el("div.nm", { text: заголовок(o) }),
           el("div.sku", { text: (o.items || []).length + " поз." + (итог ? " · " + итог : "") }),
           el("div.ord-mark." + с.cls, { text: с.метка }),
         ]),
@@ -100,7 +102,7 @@ export default function render(box, ctx) {
         onclick: () => { открыт = null; рисовать(); },
       }, [icon("arrow-left", { size: 15 }), "Все заказы"]),
       el("div.ord-head", {}, [
-        el("div.t", { text: "Заказ от " + когда(o.date) }),
+        el("div.t", { text: заголовок(o) }),
         el("div.ord-mark." + с.cls, { text: с.метка }),
       ]),
       el("div.hint", { style: { margin: "6px 0 12px" }, text: с.что }),
